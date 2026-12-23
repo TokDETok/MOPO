@@ -12,8 +12,8 @@
 - **Bahasa Dokumen Klien:** **English** (Bahasa Inggris)
 - **Bahasa Antarmuka Aplikasi:** **Dwibahasa — English & Bahasa Indonesia** (dapat diganti di dalam aplikasi)
 - **Tanggal Mulai:** `2026-12-09`
-- **Tahap Aktif Saat Ini:** `8. Dukungan & Serah Terima (Selesai — Siap Push GitHub MOPO)`
-- **Status Umum:** `Seluruh Tahap 1–8 Selesai; Gerbang 1, 2, & 3 DISETUJUI — Menjalankan Inisialisasi & Push Repo Khusus MOPO`
+- **Tahap Aktif Saat Ini:** `Selesai (Tahap 1–8 & Push GitHub MOPO Tuntas)`
+- **Status Umum:** `Seluruh Tahap 1–8 Selesai; Gerbang 1, 2, & 3 DISETUJUI; Repo GitHub MOPO Berhasil Di-push (commit 6863970)`
 - **Repo GitHub Khusus Proyek:** `https://github.com/TokDETok/MOPO.git` *(mandiri khusus folder `proyek/2026-12-mopo/` — DILARANG push seluruh isi `D:\Kantor_Mobile`)*
 
 ---
@@ -89,10 +89,10 @@
   - `[x]` **Tahap 6 (Keamanan):** Selesai oleh Fajar Hidayat — `0 Kritis / 0 Tinggi / 0 Sedang`, 4 Rendah, 4 Info (`06-keamanan-rilis/laporan-keamanan.md`).
   - `[x]` **GERBANG PERSETUJUAN 3 (APK Debug & Izin GitHub):** **DISETUJUI** Direktur (`2026-12-23`); `git push` khusus `proyek/2026-12-mopo/` diizinkan setelah seluruh proses selesai.
   - `[x]` **Tahap 8 (Dukungan & Serah Terima):** Selesai & lolos QC — `user-guide.md`, `release-notes.md`, dan `project-handover.md` (English) di `07-dukungan/`.
-  - `[ ]` **Inisialisasi Git Lokal, Commit & Push** khusus `proyek/2026-12-mopo/` ke `https://github.com/TokDETok/MOPO.git` (setelah Tahap 8 selesai & lolos QC).
+  - `[x]` **Inisialisasi Git Lokal, Commit & Push** khusus `proyek/2026-12-mopo/` ke `https://github.com/TokDETok/MOPO.git` (`main`, commit awal `6863970`, `225` file termasuk `mopo-v1.0.0-debug.apk`).
   - `[ ]` Pengisian angka biaya jasa & estimasi waktu oleh Direktur pada salinan Word pribadi.
   - `[ ]` Menunggu data menu card & link review media sosial dari Direktur setelah riset selesai (dapat di-swap ke aset JSON katalog tanpa merusak data pengguna).
 - **Risiko / Pemblokir (Blocker):**
   - Tidak ada pemblokir keamanan (0 temuan Kritis/Tinggi/Sedang). Catatan jujur tersisa: uji perangkat Android fisik/emulator API 26+, `connectedDebugAndroidTest`, Android Keystore runtime, live sync emulator/`adb reverse` ↔ `server.py`, dan verifikasi runtime `BUG-002/003/004/005/010` masih **`belum diuji`**. 4 temuan keamanan tingkat Rendah (`SEC-001`–`SEC-004`) tercatat untuk perbaikan opsional/lanjutan.
 - **Status Pengujian Terakhir (Putaran 2, 2026-12-23):** `assembleDebug testDebugUnitTest: BUILD SUCCESSFUL, 41/41 tes LULUS, 0 warning Kotlin, app-debug.apk 26.878.592 byte; Backend test_backend.py 10/10 LULUS; preview-mopo.html node --check exit 0, 0 dummy; Skenario QA 26 LULUS, 0 GAGAL, 12 belum diuji (6 LULUS hanya via audit statis); BUG-002/003/004/005/010 terverifikasi statis, belum di runtime; UI/emulator/HP fisik: belum diuji.` *(Riwayat Putaran 1: `Unit test JVM Android (testDebugUnitTest, 9 kelas / 35 tes): 31/35 LULUS, 4 GAGAL (BUG-001, BUG-006, BUG-007, BUG-008); Backend Lokal (test_backend.py): 4/4 LULUS (+ probing ekspos BUG-011); Migrasi SQLite v1→v2 nyata: PASS; preview-mopo.html: node --check exit 0 & 0 kata dummy (+ audit ekspos BUG-012); Skenario Uji QA (38 TC): 15 LULUS, 11 GAGAL, 12 belum diuji; Uji UI instrumented (connectedDebugAndroidTest) & perangkat/emulator fisik API 26+: belum diuji`)*
-- **Status `git push` ke GitHub:** `Diizinkan Direktur (eksekusi setelah Tahap 8 selesai)` *(khusus `proyek/2026-12-mopo/` ke `https://github.com/TokDETok/MOPO.git`)*
+- **Status `git push` ke GitHub:** `Berhasil (2026-12-23, branch main, commit awal 6863970 — khusus proyek/2026-12-mopo/)`
