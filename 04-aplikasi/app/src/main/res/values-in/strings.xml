@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MOPO</string>
+    <string name="nav_solo">Solo</string>
+    <string name="nav_group">Grup</string>
+    <string name="nav_expenses">Pengeluaran</string>
+    <string name="nav_profile">Profil</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_skip">Lewati</string>
+    <string name="action_done">Selesai</string>
+    <string name="action_undo">Urungkan</string>
+    <string name="action_reset_filter">Reset Filter</string>
+    <string name="badge_offline">100% Offline</string>
+    <string name="badge_real_price">Harga Riil Warung</string>
+    <string name="badge_catalog_jogja">Katalog Kuliner Jogja</string>
+    <string name="onboarding_title">Bingung Mau Makan Apa di Jogja?</string>
+    <string name="onboarding_subtitle">Putuskan tempat makan cepat &amp; catat uang makanmu — 100% offline di ponselmu.</string>
+    <string name="onboarding_cta_start">Mulai Gunakan MOPO</string>
+    <string name="onboarding_privacy_note">Datamu tersimpan lokal di ponselmu. Masuk atau daftar akun offline agar data terpisah per akun.</string>
+    <string name="cat_all">Semua</string>
+    <string name="cat_soupy">Berkuah</string>
+    <string name="cat_fried">Gorengan</string>
+    <string name="cat_boiled">Rebusan</string>
+    <string name="cat_grilled">Bakaran</string>
+    <string name="cat_other">Lainnya</string>
+    <string name="btn_quick_pick">Pilihkan Untukku! (Acak Cepat)</string>
+    <string name="detail_title">Detail Tempat Makan</string>
+    <string name="detail_menu_section">Pilihan Menu Makanan</string>
+    <string name="detail_review_section">Review TikTok Kuliner Jogja</string>
+    <string name="group_setup_title">Group Poll (Oper Ponsel)</string>
+    <string name="expense_title">Pengeluaran Makan</string>
+    <string name="fav_history_title">Favorit &amp; Riwayat Keputusan</string>
+    <string name="profile_title">Profil &amp; Pengaturan</string>
+    <string name="footer_app_info">MOPO v1.0 • Aplikasi 100% Lokal Offline • Katalog Kuliner Jogja</string>
+</resources>

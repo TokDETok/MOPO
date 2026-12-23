@@ -1,0 +1,1844 @@
+{
+  "seedVersion": 1,
+  "dataSource": "JOGJA_CURATED_V1",
+  "isCuratedCatalog": true,
+  "replaceMode": "FULL_SWAP",
+  "restaurants": [
+    {
+      "id": "jogja_ugm_001",
+      "name": "Warung Soto Pogung Sari",
+      "primaryCategory": "SOUPY",
+      "area": "UGM_POGUNG",
+      "address": "Jl. Pogung Baru Blok C, Sleman",
+      "latitude": -7.7605,
+      "longitude": 110.3732,
+      "minPriceIdr": 10000,
+      "maxPriceIdr": 17000,
+      "openingHours": "06:30 – 16:00 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Soto Ayam Kampung",
+      "signatureMenuPriceIdr": 12000,
+      "imageAssetName": "soto_ayam.jpg",
+      "descriptionId": "Soto kuah bening gurih dengan porsi pas untuk mahasiswa sekitar UGM.",
+      "descriptionEn": "Savory clear-broth chicken soto at student-friendly warung prices near UGM.",
+      "menuItems": [
+        {
+          "id": "menu_ugm_001_a",
+          "name": "Soto Ayam Kampung",
+          "category": "SOUPY",
+          "priceIdr": 12000,
+          "descriptionId": "Kuah bening hangat, porsi pas mahasiswa",
+          "descriptionEn": "Warm clear broth, filling student portion",
+          "imageAssetName": "soto_ayam.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_ugm_001_b",
+          "name": "Soto Daging Sapi",
+          "category": "SOUPY",
+          "priceIdr": 16000,
+          "descriptionId": "Potongan daging empuk dengan nasi hangat",
+          "descriptionEn": "Tender beef slices served with warm steamed rice",
+          "imageAssetName": "soto_daging.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_ugm_001_c",
+          "name": "Tempe Mendoan + Es Teh Kampul",
+          "category": "FRIED",
+          "priceIdr": 5000,
+          "descriptionId": "Pendamping hemat favorit sarapan pagi",
+          "descriptionEn": "Affordable crispy side and fresh lime iced tea",
+          "imageAssetName": "mendoan.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_ugm_001_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@foodandtraveljogja",
+          "titleId": "Review soto ayam kampung populer Jogja",
+          "titleEn": "Popular Jogja clear chicken soto review",
+          "url": "https://www.tiktok.com/@foodandtraveljogja/photo/7634384151638035730"
+        },
+        {
+          "id": "rev_ugm_001_b",
+          "platform": "TIKTOK",
+          "creatorHandle": "@aasslliiinaa",
+          "titleId": "Review sarapan soto segar khas Jogja",
+          "titleEn": "Fresh morning soto breakfast review in Jogja",
+          "url": "https://www.tiktok.com/@aasslliiinaa/photo/7690229449102494983"
+        }
+      ]
+    },
+    {
+      "id": "jogja_gejayan_002",
+      "name": "Bakso Kuah Panas Gejayan",
+      "primaryCategory": "SOUPY",
+      "area": "GEJAYAN",
+      "address": "Gg. Alamanda, Jl. Affandi (Gejayan)",
+      "latitude": -7.7712,
+      "longitude": 110.3891,
+      "minPriceIdr": 13000,
+      "maxPriceIdr": 22000,
+      "openingHours": "10:00 – 21:00 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Bakso Urat Komplit",
+      "signatureMenuPriceIdr": 17000,
+      "imageAssetName": "bakso_urat.jpg",
+      "descriptionId": "Bakso kuah kaldu sapi gurih dan mie ayam porsi mengenyangkan di Gejayan.",
+      "descriptionEn": "Rich beef-broth meatball soup and hearty chicken noodles in Gejayan.",
+      "menuItems": [
+        {
+          "id": "menu_gejayan_002_a",
+          "name": "Bakso Urat Komplit",
+          "category": "SOUPY",
+          "priceIdr": 17000,
+          "descriptionId": "Kuah kaldu sapi gurih dengan tahu bakso",
+          "descriptionEn": "Savory beef broth with tender meatballs and stuffed tofu",
+          "imageAssetName": "bakso_urat.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_gejayan_002_b",
+          "name": "Mie Ayam Bakso",
+          "category": "SOUPY",
+          "priceIdr": 15000,
+          "descriptionId": "Topping ayam kecap melimpah dan kuah terpisah",
+          "descriptionEn": "Generous sweet-soy chicken noodles with meatball broth",
+          "imageAssetName": "mie_ayam_bakso.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_gejayan_002_c",
+          "name": "Es Jeruk Peras",
+          "category": "OTHER",
+          "priceIdr": 5000,
+          "descriptionId": "Jeruk peras segar tanpa pemanis buatan",
+          "descriptionEn": "Freshly squeezed iced orange juice",
+          "imageAssetName": "es_jeruk.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_gejayan_002_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@tamasyajogjaofficial",
+          "titleId": "Review bakso kuah gurih populer Jogja",
+          "titleEn": "Popular savory meatball soup review in Jogja",
+          "url": "https://www.tiktok.com/@tamasyajogjaofficial/video/7467052331440360711"
+        },
+        {
+          "id": "rev_gejayan_002_b",
+          "platform": "TIKTOK",
+          "creatorHandle": "@putri.nswaaa",
+          "titleId": "Review bakso urat ramah mahasiswa area Gejayan",
+          "titleEn": "Student-friendly bakso urat review around Gejayan",
+          "url": "https://notes.tiktok.com/@putri.nswaaa/7404550913471365649?region=id"
+        }
+      ]
+    },
+    {
+      "id": "jogja_jakal_003",
+      "name": "Soto Bening Jakal KM 6",
+      "primaryCategory": "SOUPY",
+      "area": "JAKAL",
+      "address": "Jl. Kaliurang KM 6,5, Depok",
+      "latitude": -7.7365,
+      "longitude": 110.3885,
+      "minPriceIdr": 11000,
+      "maxPriceIdr": 19000,
+      "openingHours": "07:00 – 17:00 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Soto Ayam Pisah",
+      "signatureMenuPriceIdr": 14000,
+      "imageAssetName": "soto_bening.jpg",
+      "descriptionId": "Soto bening rempah segar favorit sarapan dan makan siang jalur Kaliurang.",
+      "descriptionEn": "Fragrant clear-broth soto popular for breakfast and lunch along Jl. Kaliurang.",
+      "menuItems": [
+        {
+          "id": "menu_jakal_003_a",
+          "name": "Soto Ayam Pisah",
+          "category": "SOUPY",
+          "priceIdr": 14000,
+          "descriptionId": "Nasi terpisah dengan kuah rempah segar",
+          "descriptionEn": "Rice served separately with fragrant spiced broth",
+          "imageAssetName": "soto_bening.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_jakal_003_b",
+          "name": "Perkedel Kentang & Sate Telur",
+          "category": "FRIED",
+          "priceIdr": 6000,
+          "descriptionId": "Lauk tambahan harga riil warung",
+          "descriptionEn": "Potato fritter and quail egg skewers at local warung price",
+          "imageAssetName": "perkedel.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_jakal_003_c",
+          "name": "Teh Hangat Gula Batu",
+          "category": "OTHER",
+          "priceIdr": 3000,
+          "descriptionId": "Teh tubruk manis pas khas Jogja",
+          "descriptionEn": "Traditional Jogja rock-sugar hot tea",
+          "imageAssetName": "es_teh.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_jakal_003_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@susilowatiwiji.33",
+          "titleId": "Review soto bening legendaris khas Jogja",
+          "titleEn": "Classic Jogja clear soto review",
+          "url": "https://www.tiktok.com/@susilowatiwiji.33/video/7702097429260143879"
+        },
+        {
+          "id": "rev_jakal_003_b",
+          "platform": "TIKTOK",
+          "creatorHandle": "@yourganita281218",
+          "titleId": "Review soto bening & perkedel sarapan Jogja",
+          "titleEn": "Clear soto and potato fritter breakfast review",
+          "url": "https://notes.tiktok.com/@yourganita281218/7614109219272327688?region=id"
+        }
+      ]
+    },
+    {
+      "id": "jogja_umy_004",
+      "name": "Sop Iga & Rawon Kasihan",
+      "primaryCategory": "SOUPY",
+      "area": "UMY_KASIHAN",
+      "address": "Jl. Brawijaya Ringroad Barat, Kasihan",
+      "latitude": -7.8105,
+      "longitude": 110.3235,
+      "minPriceIdr": 16000,
+      "maxPriceIdr": 28000,
+      "openingHours": "09:00 – 20:30 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Rawon Daging Empuk + Nasi",
+      "signatureMenuPriceIdr": 22000,
+      "imageAssetName": "rawon.jpg",
+      "descriptionId": "Rawon kuah kluwek pekat dan sop ayam bening hangat dekat area UMY.",
+      "descriptionEn": "Rich kluwek beef rawon and clear chicken soup near UMY campus.",
+      "menuItems": [
+        {
+          "id": "menu_umy_004_a",
+          "name": "Rawon Daging Empuk + Nasi",
+          "category": "SOUPY",
+          "priceIdr": 22000,
+          "descriptionId": "Kuah kluwek gurih, tauge pendek & sambal",
+          "descriptionEn": "Savory dark kluwek beef stew with bean sprouts & chili",
+          "imageAssetName": "rawon.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_umy_004_b",
+          "name": "Sop Ayam Bening + Nasi",
+          "category": "SOUPY",
+          "priceIdr": 16000,
+          "descriptionId": "Sayur wortel kentang segar kuah hangat",
+          "descriptionEn": "Comforting clear chicken soup with carrots and potatoes",
+          "imageAssetName": "sop_ayam.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_umy_004_c",
+          "name": "Kerupuk Udang + Es Teh",
+          "category": "OTHER",
+          "priceIdr": 5000,
+          "descriptionId": "Pelengkap renyah untuk hidangan berkuah",
+          "descriptionEn": "Crispy prawn crackers with sweet iced tea",
+          "imageAssetName": "kerupuk.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_umy_004_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@sotorawonhjhermin",
+          "titleId": "Review rawon daging kuah pekat khas Bantul/Jogja",
+          "titleEn": "Rich beef rawon review around Bantul & Jogja",
+          "url": "https://www.tiktok.com/@sotorawonhjhermin/video/7655939163962838290"
+        }
+      ]
+    },
+    {
+      "id": "jogja_ugm_005",
+      "name": "Penyetan Sambal Pogung",
+      "primaryCategory": "FRIED",
+      "area": "UGM_POGUNG",
+      "address": "Jl. Pogung Dalangan No. 18, Sleman",
+      "latitude": -7.7634,
+      "longitude": 110.3718,
+      "minPriceIdr": 12000,
+      "maxPriceIdr": 21000,
+      "openingHours": "10:00 – 22:00 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Ayam Geprek Sambal Bawang",
+      "signatureMenuPriceIdr": 16000,
+      "imageAssetName": "ayam_geprek.png",
+      "descriptionId": "Ayam geprek dan penyetan sambal ulek dadakan favorit mahasiswa Pogung.",
+      "descriptionEn": "Crispy smashed chicken and freshly ground chili platters in Pogung.",
+      "menuItems": [
+        {
+          "id": "menu_ugm_005_a",
+          "name": "Ayam Geprek Sambal Bawang",
+          "category": "FRIED",
+          "priceIdr": 16000,
+          "descriptionId": "Ambil nasi & level sambal bawang sesuai selera",
+          "descriptionEn": "Crispy fried chicken with spicy garlic chili relish",
+          "imageAssetName": "ayam_geprek.png",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_ugm_005_b",
+          "name": "Telur Dadar Krispi + Nasi",
+          "category": "FRIED",
+          "priceIdr": 12000,
+          "descriptionId": "Pilihan hemat akhir bulan ramah dompet",
+          "descriptionEn": "Budget-friendly crispy omelet with rice and sambal",
+          "imageAssetName": "telur_dadar.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_ugm_005_c",
+          "name": "Tahu Tempe Penyet",
+          "category": "FRIED",
+          "priceIdr": 6000,
+          "descriptionId": "Sambal tomat segar ulek dadakan",
+          "descriptionEn": "Fried tofu and tempeh smashed with fresh tomato sambal",
+          "imageAssetName": "penyetan.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_ugm_005_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@awliapra",
+          "titleId": "Review ayam geprek & kuliner mahasiswa area Pogung",
+          "titleEn": "Pogung student favorite ayam geprek review",
+          "url": "https://notes.tiktok.com/@awliapra/7394388163982311952?region=id"
+        }
+      ]
+    },
+    {
+      "id": "jogja_seturan_006",
+      "name": "Nasi Goreng Wajan Seturan",
+      "primaryCategory": "FRIED",
+      "area": "SETURAN",
+      "address": "Jl. Seturan Raya No. 42, Depok",
+      "latitude": -7.7692,
+      "longitude": 110.4092,
+      "minPriceIdr": 14000,
+      "maxPriceIdr": 24000,
+      "openingHours": "17:00 – 23:30 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Nasi Goreng Jawa Spesial",
+      "signatureMenuPriceIdr": 18000,
+      "imageAssetName": "nasi_goreng.jpg",
+      "descriptionId": "Nasi goreng Jawa aroma wajan besi dan magelangan porsi besar di Seturan.",
+      "descriptionEn": "Smoky wok-fried Javanese rice and hearty magelangan noodles in Seturan.",
+      "menuItems": [
+        {
+          "id": "menu_seturan_006_a",
+          "name": "Nasi Goreng Jawa Spesial",
+          "category": "FRIED",
+          "priceIdr": 18000,
+          "descriptionId": "Aroma wajan besi dengan ayam suwir & telur",
+          "descriptionEn": "Wok-seared Javanese fried rice with shredded chicken & egg",
+          "imageAssetName": "nasi_goreng.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_seturan_006_b",
+          "name": "Magelangan Pedas",
+          "category": "FRIED",
+          "priceIdr": 17000,
+          "descriptionId": "Perpaduan nasi & mie goreng porsi besar",
+          "descriptionEn": "Generous mix of fried rice and stir-fried noodles",
+          "imageAssetName": "magelangan.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_seturan_006_c",
+          "name": "Es Teh Manis Jumbo",
+          "category": "OTHER",
+          "priceIdr": 4000,
+          "descriptionId": "Segar peneman makan malam",
+          "descriptionEn": "Large refreshing sweet iced tea",
+          "imageAssetName": "es_teh.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_seturan_006_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@citrapuspa11",
+          "titleId": "Review nasi goreng Jawa & kuliner malam Seturan Jogja",
+          "titleEn": "Javanese fried rice & Seturan night food review",
+          "url": "https://www.tiktok.com/@citrapuspa11/photo/7603323457207815442"
+        }
+      ]
+    },
+    {
+      "id": "jogja_conc_007",
+      "name": "Ayam Kremes Condongcatur",
+      "primaryCategory": "FRIED",
+      "area": "CONDONGCATUR",
+      "address": "Jl. Nusa Indah, Condongcatur",
+      "latitude": -7.7568,
+      "longitude": 110.4018,
+      "minPriceIdr": 15000,
+      "maxPriceIdr": 25000,
+      "openingHours": "09:30 – 21:00 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Paket Ayam Kremes + Lalapan",
+      "signatureMenuPriceIdr": 19000,
+      "imageAssetName": "ayam_kremes.jpg",
+      "descriptionId": "Ayam goreng kremes renyah gurih dengan sambal terasi segar di Condongcatur.",
+      "descriptionEn": "Crispy spiced fried chicken topped with savory crumbs and fresh lalapan.",
+      "menuItems": [
+        {
+          "id": "menu_conc_007_a",
+          "name": "Paket Ayam Kremes + Lalapan",
+          "category": "FRIED",
+          "priceIdr": 19000,
+          "descriptionId": "Kremesan renyah gurih dengan sambal terasi",
+          "descriptionEn": "Crispy spiced chicken with crunchy crumbs and shrimp-paste sambal",
+          "imageAssetName": "ayam_kremes.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_conc_007_b",
+          "name": "Lele Goreng Kremes + Nasi",
+          "category": "FRIED",
+          "priceIdr": 15000,
+          "descriptionId": "Lele goreng garing bebas bau tanah",
+          "descriptionEn": "Golden crispy catfish with steamed rice",
+          "imageAssetName": "pecel_lele.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_conc_007_c",
+          "name": "Ayam Lalapan Komplit",
+          "category": "FRIED",
+          "priceIdr": 21000,
+          "descriptionId": "Porsi komplit untuk makan siang bersama grup",
+          "descriptionEn": "Complete fried chicken platter with fresh greens",
+          "imageAssetName": "ayam_lalapan.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_conc_007_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@arameong",
+          "titleId": "Review ayam goreng kremes renyah khas Jogja",
+          "titleEn": "Crispy ayam goreng kremes review in Jogja",
+          "url": "https://www.tiktok.com/@arameong/photo/7670526752879365384"
+        },
+        {
+          "id": "rev_conc_007_b",
+          "platform": "TIKTOK",
+          "creatorHandle": "@miraangguns",
+          "titleId": "Review paket ayam kremes & sambal bawang Jogja",
+          "titleEn": "Ayam kremes & garlic sambal combo review",
+          "url": "https://notes.tiktok.com/@miraangguns/7599622984269152786?region=id"
+        }
+      ]
+    },
+    {
+      "id": "jogja_malioboro_008",
+      "name": "Pecel Lele Malioboro Selatan",
+      "primaryCategory": "FRIED",
+      "area": "MALIOBORO_KOTA",
+      "address": "Jl. Pajeksan, Area Malioboro",
+      "latitude": -7.7942,
+      "longitude": 110.3652,
+      "minPriceIdr": 14000,
+      "maxPriceIdr": 26000,
+      "openingHours": "16:30 – 23:00 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Lele Goreng Sambal Terasi + Nasi",
+      "signatureMenuPriceIdr": 16000,
+      "imageAssetName": "pecel_lele.jpg",
+      "descriptionId": "Lesehan pecel lele dengan daftar harga riil lokal tertera jelas di sekitar Malioboro.",
+      "descriptionEn": "Street-style fried catfish and chicken with transparent local pricing near Malioboro.",
+      "menuItems": [
+        {
+          "id": "menu_malioboro_008_a",
+          "name": "Lele Goreng Sambal Terasi + Nasi",
+          "category": "FRIED",
+          "priceIdr": 16000,
+          "descriptionId": "Harga riil lokal tertera jelas tanpa biaya tambahan",
+          "descriptionEn": "Crispy fried catfish with transparent local menu price",
+          "imageAssetName": "pecel_lele.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_malioboro_008_b",
+          "name": "Ayam Goreng Kampung + Nasi",
+          "category": "FRIED",
+          "priceIdr": 23000,
+          "descriptionId": "Bumbu ungkep meresap hingga ke tulang",
+          "descriptionEn": "Deeply spiced marinated free-range fried chicken",
+          "imageAssetName": "ayam_lalapan.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_malioboro_008_c",
+          "name": "Tahu Isi Goreng & Cabai Rawit",
+          "category": "FRIED",
+          "priceIdr": 8000,
+          "descriptionId": "Gorengan panas renyah langsung saji",
+          "descriptionEn": "Hot crispy stuffed tofu served with bird's eye chili",
+          "imageAssetName": "tahu_goreng.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_malioboro_008_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@yoursun_3",
+          "titleId": "Review pecel lele enak & sambal ulek Jogja",
+          "titleEn": "Tasty pecel lele and fresh sambal review in Jogja",
+          "url": "https://www.tiktok.com/@yoursun_3/video/7551801728543378699"
+        },
+        {
+          "id": "rev_malioboro_008_b",
+          "platform": "TIKTOK",
+          "creatorHandle": "@elfirakh",
+          "titleId": "Review pecel lele favorit mahasiswa Jogja",
+          "titleEn": "Student-favorite pecel lele review in Jogja",
+          "url": "https://notes.tiktok.com/@elfirakh/7663348736324502034?region=id"
+        }
+      ]
+    },
+    {
+      "id": "jogja_ugm_009",
+      "name": "Warmindo Rebusan Pogung",
+      "primaryCategory": "BOILED",
+      "area": "UGM_POGUNG",
+      "address": "Jl. Pogung Rejo, Sleman",
+      "latitude": -7.7618,
+      "longitude": 110.3752,
+      "minPriceIdr": 9000,
+      "maxPriceIdr": 16000,
+      "openingHours": "24 Jam",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Mie Rebus Telur Sawi",
+      "signatureMenuPriceIdr": 12000,
+      "imageAssetName": "mie_rebus.png",
+      "descriptionId": "Warmindo 24 jam andalan mahasiswa dengan aneka mie rebus hangat dan teh tarik.",
+      "descriptionEn": "24-hour student staple serving comforting boiled noodles and hot teh tarik.",
+      "menuItems": [
+        {
+          "id": "menu_ugm_009_a",
+          "name": "Mie Rebus Telur Sawi",
+          "category": "BOILED",
+          "priceIdr": 12000,
+          "descriptionId": "Cepat saji 5 menit, pas untuk jeda kuliah singkat",
+          "descriptionEn": "Ready in 5 minutes — ideal between tight classes",
+          "imageAssetName": "mie_rebus.png",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_ugm_009_b",
+          "name": "Mie Godog Jawa Hangat",
+          "category": "BOILED",
+          "priceIdr": 14000,
+          "descriptionId": "Kuah telur kental hangat rendah minyak",
+          "descriptionEn": "Javanese boiled noodle soup with rich egg broth",
+          "imageAssetName": "mie_rebus_jawa.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_ugm_009_c",
+          "name": "Teh Tarik Hangat",
+          "category": "OTHER",
+          "priceIdr": 5000,
+          "descriptionId": "Minuman favorit teman nugas malam",
+          "descriptionEn": "Creamy pulled milk tea favorite for late study sessions",
+          "imageAssetName": "teh_tarik.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_ugm_009_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@jogjavlog",
+          "titleId": "Review mie rebus / mie godog kuah hangat khas Jogja",
+          "titleEn": "Warm Jogja boiled noodle soup review",
+          "url": "https://notes.tiktok.com/@jogjavlog/7467486983800324626?region=id"
+        },
+        {
+          "id": "rev_ugm_009_b",
+          "platform": "TIKTOK",
+          "creatorHandle": "TikTok Kuliner",
+          "titleId": "Kumpulan review warmindo favorit mahasiswa",
+          "titleEn": "Student-favorite warmindo compilation on TikTok",
+          "url": "https://notes.tiktok.com/experience/warmindo-viral?region=id"
+        }
+      ]
+    },
+    {
+      "id": "jogja_gejayan_010",
+      "name": "Pecel Sayur & Rebusan Gejayan",
+      "primaryCategory": "BOILED",
+      "area": "GEJAYAN",
+      "address": "Jl. Moses Gatotkaca, Gejayan",
+      "latitude": -7.7734,
+      "longitude": 110.3910,
+      "minPriceIdr": 10000,
+      "maxPriceIdr": 18000,
+      "openingHours": "06:00 – 15:00 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Nasi Pecel Sayur + Telur Rebus",
+      "signatureMenuPriceIdr": 13000,
+      "imageAssetName": "nasi_pecel.jpg",
+      "descriptionId": "Sarapan sehat sayur rebus segar, bumbu kacang gurih, dan gado-gado lontong.",
+      "descriptionEn": "Healthy blanched vegetable pecel with savory peanut sauce and gado-gado.",
+      "menuItems": [
+        {
+          "id": "menu_gejayan_010_a",
+          "name": "Nasi Pecel Sayur + Telur Rebus",
+          "category": "BOILED",
+          "priceIdr": 13000,
+          "descriptionId": "Bumbu kacang gurih dengan aneka sayur rebus segar",
+          "descriptionEn": "Savory peanut sauce over fresh steamed vegetables and boiled egg",
+          "imageAssetName": "nasi_pecel.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_gejayan_010_b",
+          "name": "Gado-Gado Lontong",
+          "category": "BOILED",
+          "priceIdr": 15000,
+          "descriptionId": "Sehat, mengenyangkan, tanpa gorengan berat",
+          "descriptionEn": "Nutritious Indonesian vegetable salad with rice cakes",
+          "imageAssetName": "gado_gado.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_gejayan_010_c",
+          "name": "Wedang Jahe Gula Jawa",
+          "category": "OTHER",
+          "priceIdr": 4000,
+          "descriptionId": "Minuman jahe hangat alami",
+          "descriptionEn": "Natural warm ginger brew with palm sugar",
+          "imageAssetName": "wedang_jahe.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_gejayan_010_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@mamaeoci71",
+          "titleId": "Review nasi pecel sayur legendaris dekat Gejayan/UGM",
+          "titleEn": "Classic vegetable pecel rice review near Gejayan",
+          "url": "https://notes.tiktok.com/@mamaeoci71/7509702859047322129?region=id"
+        },
+        {
+          "id": "rev_gejayan_010_b",
+          "platform": "TIKTOK",
+          "creatorHandle": "@menu.makan.jogja",
+          "titleId": "Review sarapan nasi pecel sayur khas Jogja",
+          "titleEn": "Traditional Jogja vegetable pecel breakfast review",
+          "url": "https://notes.tiktok.com/@menu.makan.jogja/7638620099552821768?region=id"
+        }
+      ]
+    },
+    {
+      "id": "jogja_malioboro_011",
+      "name": "Gudeg Basah & Krecek Kota",
+      "primaryCategory": "BOILED",
+      "area": "MALIOBORO_KOTA",
+      "address": "Jl. Wijilan Gang II, Yogyakarta",
+      "latitude": -7.8045,
+      "longitude": 110.3669,
+      "minPriceIdr": 15000,
+      "maxPriceIdr": 28000,
+      "openingHours": "07:00 – 20:00 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Nasi Gudeg Telur Krecek",
+      "signatureMenuPriceIdr": 19000,
+      "imageAssetName": "nasi_gudeg.jpg",
+      "descriptionId": "Gudeg basah dimasak perlahan dengan areh santan gurih dan sambal goreng krecek.",
+      "descriptionEn": "Slow-simmered traditional Yogyakarta wet gudeg with spicy krecek stew.",
+      "menuItems": [
+        {
+          "id": "menu_malioboro_011_a",
+          "name": "Nasi Gudeg Telur Krecek",
+          "category": "BOILED",
+          "priceIdr": 19000,
+          "descriptionId": "Gudeg basah areh gurih dengan sambal krecek pedas",
+          "descriptionEn": "Tender jackfruit stew with coconut cream, egg, and krecek",
+          "imageAssetName": "nasi_gudeg.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_malioboro_011_b",
+          "name": "Krecek Pedas & Tahu Bacem",
+          "category": "BOILED",
+          "priceIdr": 15000,
+          "descriptionId": "Krecek empuk bumbu rempah seimbang",
+          "descriptionEn": "Spicy simmered beef-skin krecek with braised tofu",
+          "imageAssetName": "krecek.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_malioboro_011_c",
+          "name": "Es Beras Kencur",
+          "category": "OTHER",
+          "priceIdr": 6000,
+          "descriptionId": "Jamu segar tradisional khas Jogja",
+          "descriptionEn": "Refreshing traditional herbal rice-galangal drink",
+          "imageAssetName": "beras_kencur.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_malioboro_011_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@kawandapurnew",
+          "titleId": "Review gudeg basah & sambal goreng krecek Jogja",
+          "titleEn": "Authentic wet gudeg & krecek review in Jogja",
+          "url": "https://www.tiktok.com/@kawandapurnew/video/7667918687097212178"
+        }
+      ]
+    },
+    {
+      "id": "jogja_umy_012",
+      "name": "Warung Sayur Lodeh UMY",
+      "primaryCategory": "BOILED",
+      "area": "UMY_KASIHAN",
+      "address": "Jl. Tamantirto, Kasihan, Bantul",
+      "latitude": -7.8135,
+      "longitude": 110.3204,
+      "minPriceIdr": 10000,
+      "maxPriceIdr": 17000,
+      "openingHours": "07:00 – 18:00 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Nasi Sayur Lodeh + Telur Bacem",
+      "signatureMenuPriceIdr": 13000,
+      "imageAssetName": "sayur_lodeh.jpg",
+      "descriptionId": "Masakan rumahan serba rebus, sayur lodeh santan gurih, dan urap segar dekat UMY.",
+      "descriptionEn": "Homestyle Javanese coconut vegetable stew and fresh urap near UMY.",
+      "menuItems": [
+        {
+          "id": "menu_umy_012_a",
+          "name": "Nasi Sayur Lodeh + Telur Bacem",
+          "category": "BOILED",
+          "priceIdr": 13000,
+          "descriptionId": "Masakan rumahan hangat serba rebus dan bacem",
+          "descriptionEn": "Warm homestyle coconut vegetable stew with braised egg",
+          "imageAssetName": "sayur_lodeh.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_umy_012_b",
+          "name": "Urap Sayur Komplit",
+          "category": "BOILED",
+          "priceIdr": 11000,
+          "descriptionId": "Sayur rebus dengan kelapa parut bumbu kencur segar",
+          "descriptionEn": "Steamed vegetables tossed in spiced grated coconut",
+          "imageAssetName": "urap_sayur.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_umy_012_c",
+          "name": "Es Tape Singkong",
+          "category": "OTHER",
+          "priceIdr": 5000,
+          "descriptionId": "Pencuci mulut segar manis tradisional",
+          "descriptionEn": "Chilled traditional fermented cassava dessert drink",
+          "imageAssetName": "tape_singkong.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_umy_012_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@ridwansyafirin",
+          "titleId": "Review sayur lodeh rumahan populer Jogja",
+          "titleEn": "Popular homestyle sayur lodeh review in Jogja",
+          "url": "https://www.tiktok.com/@ridwansyafirin/video/7649942554045189394"
+        },
+        {
+          "id": "rev_umy_012_b",
+          "platform": "TIKTOK",
+          "creatorHandle": "@terdedie",
+          "titleId": "Review nasi sayur lodeh tradisional khas Jogja",
+          "titleEn": "Traditional Javanese sayur lodeh rice review",
+          "url": "https://notes.tiktok.com/@terdedie/7496131618130674192?region=id"
+        }
+      ]
+    },
+    {
+      "id": "jogja_jakal_013",
+      "name": "Angkringan Bakaran Jakal",
+      "primaryCategory": "GRILLED",
+      "area": "JAKAL",
+      "address": "Jl. Kaliurang KM 5,8, Sleman",
+      "latitude": -7.7418,
+      "longitude": 110.3862,
+      "minPriceIdr": 10000,
+      "maxPriceIdr": 20000,
+      "openingHours": "16:00 – 23:30 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Nasi Bakar Tuna Kemangi",
+      "signatureMenuPriceIdr": 15000,
+      "imageAssetName": "nasi_bakar.jpg",
+      "descriptionId": "Nasi bakar kemangi wangi daun pisang, aneka sate bakar arang, dan wedang uwuh.",
+      "descriptionEn": "Fragrant banana-leaf grilled rice, charcoal skewers, and warm wedang uwuh.",
+      "menuItems": [
+        {
+          "id": "menu_jakal_013_a",
+          "name": "Nasi Bakar Tuna Kemangi",
+          "category": "GRILLED",
+          "priceIdr": 15000,
+          "descriptionId": "Wangi daun pisang dengan sambal teri pedas",
+          "descriptionEn": "Charcoal-grilled basil tuna rice wrapped in banana leaf",
+          "imageAssetName": "nasi_bakar.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_jakal_013_b",
+          "name": "Paket 4 Sate Angkringan Bakar",
+          "category": "GRILLED",
+          "priceIdr": 12000,
+          "descriptionId": "Olesan kecap pedas manis panggang arang",
+          "descriptionEn": "4 charcoal-grilled angkringan skewers glazed with sweet soy",
+          "imageAssetName": "angkringan.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_jakal_013_c",
+          "name": "Wedang Uwuh Hangat",
+          "category": "OTHER",
+          "priceIdr": 6000,
+          "descriptionId": "Minuman rempah hangat khas Yogyakarta",
+          "descriptionEn": "Aromatic Yogyakarta spiced herbal infusion",
+          "imageAssetName": "wedang_uwuh.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_jakal_013_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@kolyaricebowljogja",
+          "titleId": "Review nasi bakar kemangi wangi khas Jogja",
+          "titleEn": "Fragrant basil grilled rice review in Jogja",
+          "url": "https://www.tiktok.com/@kolyaricebowljogja/video/7556176833092341003"
+        }
+      ]
+    },
+    {
+      "id": "jogja_seturan_014",
+      "name": "Sate Ayam Bakar Seturan",
+      "primaryCategory": "GRILLED",
+      "area": "SETURAN",
+      "address": "Jl. Kledokan, Seturan, Sleman",
+      "latitude": -7.7728,
+      "longitude": 110.4112,
+      "minPriceIdr": 17000,
+      "maxPriceIdr": 30000,
+      "openingHours": "15:00 – 22:30 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Sate Ayam Kecap (10 Tusuk) + Nasi",
+      "signatureMenuPriceIdr": 22000,
+      "imageAssetName": "sate_ayam.jpg",
+      "descriptionId": "Sate ayam bakar arang daging tebal dengan bumbu kacang halus dan sate kulit pedas.",
+      "descriptionEn": "Juicy charcoal-grilled chicken satay with creamy peanut sauce in Seturan.",
+      "menuItems": [
+        {
+          "id": "menu_seturan_014_a",
+          "name": "Sate Ayam Kecap (10 Tusuk) + Nasi",
+          "category": "GRILLED",
+          "priceIdr": 22000,
+          "descriptionId": "Daging tebal bumbu kacang dan kecap manis",
+          "descriptionEn": "10 thick chicken skewers with peanut & sweet soy glaze",
+          "imageAssetName": "sate_ayam.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_seturan_014_b",
+          "name": "Sate Kulit Bakar Pedas",
+          "category": "GRILLED",
+          "priceIdr": 18000,
+          "descriptionId": "Bakar arang renyah beraroma smokey",
+          "descriptionEn": "Smoky charcoal-grilled spiced chicken skin skewers",
+          "imageAssetName": "sate_bakar.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_seturan_014_c",
+          "name": "Es Jeruk Segar",
+          "category": "OTHER",
+          "priceIdr": 5000,
+          "descriptionId": "Penyeimbang segar pendamping bakaran",
+          "descriptionEn": "Refreshing iced citrus drink",
+          "imageAssetName": "es_jeruk.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_seturan_014_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@favelist.id",
+          "titleId": "Review sate ayam bakar populer Jogja",
+          "titleEn": "Popular grilled chicken satay review in Jogja",
+          "url": "https://www.tiktok.com/@favelist.id/video/7275619410633641222"
+        }
+      ]
+    },
+    {
+      "id": "jogja_conc_015",
+      "name": "Ikan Bakar Hemat Condongcatur",
+      "primaryCategory": "GRILLED",
+      "area": "CONDONGCATUR",
+      "address": "Jl. Anggajaya, Condongcatur",
+      "latitude": -7.7545,
+      "longitude": 110.4041,
+      "minPriceIdr": 18000,
+      "maxPriceIdr": 32000,
+      "openingHours": "11:00 – 21:30 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Nila Bakar Madu + Nasi + Lalap",
+      "signatureMenuPriceIdr": 24000,
+      "imageAssetName": "ikan_bakar.jpg",
+      "descriptionId": "Ikan nila bakar madu kecap dan ayam taliwang harga mahasiswa di Condongcatur.",
+      "descriptionEn": "Honey-glazed grilled tilapia and spicy Taliwang chicken at student prices.",
+      "menuItems": [
+        {
+          "id": "menu_conc_015_a",
+          "name": "Nila Bakar Madu + Nasi + Lalap",
+          "category": "GRILLED",
+          "priceIdr": 24000,
+          "descriptionId": "Ikan segar bakar madu kecap meresap",
+          "descriptionEn": "Fresh honey-soy grilled tilapia with rice and greens",
+          "imageAssetName": "ikan_bakar.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_conc_015_b",
+          "name": "Ayam Bakar Taliwang + Nasi",
+          "category": "GRILLED",
+          "priceIdr": 21000,
+          "descriptionId": "Bumbu pedas gurih meresap sempurna",
+          "descriptionEn": "Spicy grilled Taliwang-style chicken with rice",
+          "imageAssetName": "ayam_bakar_taliwang.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_conc_015_c",
+          "name": "Sambal Dabu & Es Teh",
+          "category": "OTHER",
+          "priceIdr": 6000,
+          "descriptionId": "Tambahan sambal segar dan teh dingin",
+          "descriptionEn": "Fresh tomato-chili dabu relish with iced tea",
+          "imageAssetName": "es_teh.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_conc_015_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@joe_fendy",
+          "titleId": "Review ikan bakar hemat favorit mahasiswa Jogja",
+          "titleEn": "Affordable grilled fish favorite for Jogja students",
+          "url": "https://notes.tiktok.com/@joe_fendy/7505667340068356615?region=id"
+        },
+        {
+          "id": "rev_conc_015_b",
+          "platform": "TIKTOK",
+          "creatorHandle": "@elfirakh",
+          "titleId": "Review ikan nila bakar bumbu meresap Jogja",
+          "titleEn": "Savory grilled tilapia review in Jogja",
+          "url": "https://notes.tiktok.com/@elfirakh/7663348736324502034?region=id"
+        }
+      ]
+    },
+    {
+      "id": "jogja_gejayan_016",
+      "name": "Ayam Bakar Madu Gejayan",
+      "primaryCategory": "GRILLED",
+      "area": "GEJAYAN",
+      "address": "Jl. Cenderawasih, Gejayan",
+      "latitude": -7.7704,
+      "longitude": 110.3881,
+      "minPriceIdr": 15000,
+      "maxPriceIdr": 25000,
+      "openingHours": "10:00 – 21:30 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Paket Ayam Bakar Madu + Nasi",
+      "signatureMenuPriceIdr": 19000,
+      "imageAssetName": "ayam_bakar_madu.jpg",
+      "descriptionId": "Ayam bakar bumbu madu rujak smokey dan bacem bakar kecap khas Gejayan.",
+      "descriptionEn": "Smoky honey-spiced grilled chicken and braised tofu-tempeh in Gejayan.",
+      "menuItems": [
+        {
+          "id": "menu_gejayan_016_a",
+          "name": "Paket Ayam Bakar Madu + Nasi",
+          "category": "GRILLED",
+          "priceIdr": 19000,
+          "descriptionId": "Bumbu manis gurih smokey dengan sambal terasi",
+          "descriptionEn": "Sweet-savory smoky honey grilled chicken with sambal",
+          "imageAssetName": "ayam_bakar_madu.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_gejayan_016_b",
+          "name": "Tahu Tempe Bacem Bakar",
+          "category": "GRILLED",
+          "priceIdr": 7000,
+          "descriptionId": "Olesan kecap bakar harum",
+          "descriptionEn": "Sweet braised tofu and tempeh finished on the grill",
+          "imageAssetName": "bacem_tahu.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_gejayan_016_c",
+          "name": "Es Teh Kampul",
+          "category": "OTHER",
+          "priceIdr": 4000,
+          "descriptionId": "Teh jeruk nipis segar",
+          "descriptionEn": "Chilled sweet tea with fresh lime slice",
+          "imageAssetName": "es_teh.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_gejayan_016_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@jogjatreats",
+          "titleId": "Review ayam bakar gurih & bumbu meresap di Jogja",
+          "titleEn": "Savory marinated grilled chicken review in Jogja",
+          "url": "https://www.tiktok.com/@jogjatreats/video/7372428613437550853"
+        }
+      ]
+    },
+    {
+      "id": "jogja_seturan_017",
+      "name": "Bakso & Mie Ayam Seturan Jaya",
+      "primaryCategory": "SOUPY",
+      "area": "SETURAN",
+      "address": "Jl. Babarsari – Seturan, Sleman",
+      "latitude": -7.7751,
+      "longitude": 110.4134,
+      "minPriceIdr": 12000,
+      "maxPriceIdr": 21000,
+      "openingHours": "10:00 – 21:00 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Mie Ayam Bakso Jumbo",
+      "signatureMenuPriceIdr": 16000,
+      "imageAssetName": "mie_ayam_bakso.jpg",
+      "descriptionId": "Mie ayam kenyal porsi besar dengan kuah kaldu bakso panas dekat kampus Seturan.",
+      "descriptionEn": "Springy chicken noodles with steaming beef meatball soup near Seturan campuses.",
+      "menuItems": [
+        {
+          "id": "menu_seturan_017_a",
+          "name": "Mie Ayam Bakso Jumbo",
+          "category": "SOUPY",
+          "priceIdr": 16000,
+          "descriptionId": "Mie kenyal, ayam bumbu gurih, dan bakso urat",
+          "descriptionEn": "Hearty chicken noodles paired with jumbo beef meatball",
+          "imageAssetName": "mie_ayam_bakso.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_seturan_017_b",
+          "name": "Bakso Kuah Kaldu Sapi",
+          "category": "SOUPY",
+          "priceIdr": 15000,
+          "descriptionId": "Kuah bening segar dengan bihun dan seledri",
+          "descriptionEn": "Clear beef meatball soup with glass noodles",
+          "imageAssetName": "bakso_urat.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_seturan_017_c",
+          "name": "Es Teh Manis",
+          "category": "OTHER",
+          "priceIdr": 4000,
+          "descriptionId": "Teh dingin khas warung bakso",
+          "descriptionEn": "Classic sweet iced tea",
+          "imageAssetName": "es_teh.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_seturan_017_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@tamasyajogjaofficial",
+          "titleId": "Review bakso kuah gurih populer Jogja",
+          "titleEn": "Popular savory meatball soup review in Jogja",
+          "url": "https://www.tiktok.com/@tamasyajogjaofficial/video/7467052331440360711"
+        }
+      ]
+    },
+    {
+      "id": "jogja_conc_018",
+      "name": "Warung Sop Ayam & Soto Condongcatur",
+      "primaryCategory": "SOUPY",
+      "area": "CONDONGCATUR",
+      "address": "Jl. Affandi Utara, Condongcatur",
+      "latitude": -7.7582,
+      "longitude": 110.3992,
+      "minPriceIdr": 11000,
+      "maxPriceIdr": 19000,
+      "openingHours": "06:30 – 16:30 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Sop Ayam Kampung Hangat",
+      "signatureMenuPriceIdr": 14000,
+      "imageAssetName": "sop_ayam.jpg",
+      "descriptionId": "Sop ayam kampung bening dan soto daging hangat cocok untuk makan siang cepat.",
+      "descriptionEn": "Light clear chicken soup and warm beef soto for quick lunches.",
+      "menuItems": [
+        {
+          "id": "menu_conc_018_a",
+          "name": "Sop Ayam Kampung Hangat",
+          "category": "SOUPY",
+          "priceIdr": 14000,
+          "descriptionId": "Kaldu ayam kampung jernih dengan nasi hangat",
+          "descriptionEn": "Clear free-range chicken soup served with steamed rice",
+          "imageAssetName": "sop_ayam.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_conc_018_b",
+          "name": "Soto Daging Kuah Segar",
+          "category": "SOUPY",
+          "priceIdr": 17000,
+          "descriptionId": "Daging sapi empuk dengan taburan bawang goreng",
+          "descriptionEn": "Tender beef soto topped with crispy shallots",
+          "imageAssetName": "soto_daging.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_conc_018_c",
+          "name": "Perkedel Kentang Hangat",
+          "category": "FRIED",
+          "priceIdr": 4000,
+          "descriptionId": "Lauk pendamping lembut di dalam",
+          "descriptionEn": "Golden potato fritter side dish",
+          "imageAssetName": "perkedel.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_conc_018_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@aasslliiinaa",
+          "titleId": "Review sarapan soto segar khas Jogja",
+          "titleEn": "Fresh morning soto breakfast review in Jogja",
+          "url": "https://www.tiktok.com/@aasslliiinaa/photo/7690229449102494983"
+        }
+      ]
+    },
+    {
+      "id": "jogja_malioboro_019",
+      "name": "Soto Daging Sapi Tugu Kota",
+      "primaryCategory": "SOUPY",
+      "area": "MALIOBORO_KOTA",
+      "address": "Jl. P. Mangkubumi, Dekat Tugu Jogja",
+      "latitude": -7.7862,
+      "longitude": 110.3671,
+      "minPriceIdr": 13000,
+      "maxPriceIdr": 22000,
+      "openingHours": "06:00 – 15:30 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Soto Daging Sapi Komplit",
+      "signatureMenuPriceIdr": 16000,
+      "imageAssetName": "soto_daging.jpg",
+      "descriptionId": "Soto daging sapi legendaris kuah gurih dekat kawasan Tugu dan Malioboro.",
+      "descriptionEn": "Classic savory beef soto stall near Tugu and Malioboro.",
+      "menuItems": [
+        {
+          "id": "menu_malioboro_019_a",
+          "name": "Soto Daging Sapi Komplit",
+          "category": "SOUPY",
+          "priceIdr": 16000,
+          "descriptionId": "Kuah kaldu bening dengan potongan daging melimpah",
+          "descriptionEn": "Clear aromatic beef broth with generous beef chunks",
+          "imageAssetName": "soto_daging.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_malioboro_019_b",
+          "name": "Soto Ayam Bening",
+          "category": "SOUPY",
+          "priceIdr": 13000,
+          "descriptionId": "Soto ayam segar dengan jeruk nipis",
+          "descriptionEn": "Fresh chicken soto with lime wedge",
+          "imageAssetName": "soto_ayam.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_malioboro_019_c",
+          "name": "Tempe Mendoan Hangat",
+          "category": "FRIED",
+          "priceIdr": 5000,
+          "descriptionId": "Tempe goreng tepung hangat isi 3",
+          "descriptionEn": "3 warm battered tempeh fritters",
+          "imageAssetName": "mendoan.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_malioboro_019_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@susilowatiwiji.33",
+          "titleId": "Review soto bening legendaris khas Jogja",
+          "titleEn": "Classic Jogja clear soto review",
+          "url": "https://www.tiktok.com/@susilowatiwiji.33/video/7702097429260143879"
+        }
+      ]
+    },
+    {
+      "id": "jogja_gejayan_020",
+      "name": "Ayam Geprek & Lalapan Gejayan",
+      "primaryCategory": "FRIED",
+      "area": "GEJAYAN",
+      "address": "Jl. Sorowajan – Gejayan, Depok",
+      "latitude": -7.7765,
+      "longitude": 110.3924,
+      "minPriceIdr": 13000,
+      "maxPriceIdr": 22000,
+      "openingHours": "10:00 – 22:00 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Ayam Lalapan Sambal Ulek",
+      "signatureMenuPriceIdr": 17000,
+      "imageAssetName": "ayam_lalapan.jpg",
+      "descriptionId": "Ayam goreng lalapan komplit dan penyetan pedas harga pas kantong mahasiswa Gejayan.",
+      "descriptionEn": "Complete fried chicken lalapan and spicy penyetan at student-friendly prices.",
+      "menuItems": [
+        {
+          "id": "menu_gejayan_020_a",
+          "name": "Ayam Lalapan Sambal Ulek",
+          "category": "FRIED",
+          "priceIdr": 17000,
+          "descriptionId": "Ayam goreng bumbu kuning dengan lalapan segar",
+          "descriptionEn": "Turmeric-spiced fried chicken with fresh greens & sambal",
+          "imageAssetName": "ayam_lalapan.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_gejayan_020_b",
+          "name": "Ayam Geprek Keju Pedas",
+          "category": "FRIED",
+          "priceIdr": 18000,
+          "descriptionId": "Geprek renyah dengan sambal bawang segar",
+          "descriptionEn": "Crispy smashed chicken with garlic sambal",
+          "imageAssetName": "ayam_geprek.png",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_gejayan_020_c",
+          "name": "Tahu Goreng Isi Renyah",
+          "category": "FRIED",
+          "priceIdr": 6000,
+          "descriptionId": "Lauk pendamping hangat isi sayur",
+          "descriptionEn": "Crispy vegetable-stuffed fried tofu",
+          "imageAssetName": "tahu_goreng.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_gejayan_020_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@miraangguns",
+          "titleId": "Review paket ayam & sambal bawang Jogja",
+          "titleEn": "Fried chicken & garlic sambal combo review in Jogja",
+          "url": "https://notes.tiktok.com/@miraangguns/7599622984269152786?region=id"
+        }
+      ]
+    },
+    {
+      "id": "jogja_jakal_021",
+      "name": "Nasi Goreng & Magelangan Jakal",
+      "primaryCategory": "FRIED",
+      "area": "JAKAL",
+      "address": "Jl. Kaliurang KM 7,2, Sleman",
+      "latitude": -7.7295,
+      "longitude": 110.3914,
+      "minPriceIdr": 13000,
+      "maxPriceIdr": 21000,
+      "openingHours": "16:30 – 23:30 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Magelangan Spesial Telur",
+      "signatureMenuPriceIdr": 16000,
+      "imageAssetName": "magelangan.jpg",
+      "descriptionId": "Magelangan porsi kenyang dan nasi goreng wajan panas andalan makan malam Jakal.",
+      "descriptionEn": "Filling magelangan noodle-rice stir-fry and wok fried rice along Jakal.",
+      "menuItems": [
+        {
+          "id": "menu_jakal_021_a",
+          "name": "Magelangan Spesial Telur",
+          "category": "FRIED",
+          "priceIdr": 16000,
+          "descriptionId": "Nasi dan mie goreng pedas manis porsi mantap",
+          "descriptionEn": "Savory spicy fried rice and noodle mix with egg",
+          "imageAssetName": "magelangan.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_jakal_021_b",
+          "name": "Nasi Goreng Kampung",
+          "category": "FRIED",
+          "priceIdr": 15000,
+          "descriptionId": "Bumbu bawang merah ulek dengan kerupuk",
+          "descriptionEn": "Traditional village-style fried rice with crackers",
+          "imageAssetName": "nasi_goreng.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_jakal_021_c",
+          "name": "Telur Dadar Bawang",
+          "category": "FRIED",
+          "priceIdr": 7000,
+          "descriptionId": "Tambahan lauk telur dadar garing",
+          "descriptionEn": "Crispy shallot omelet add-on",
+          "imageAssetName": "telur_dadar.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_jakal_021_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@citrapuspa11",
+          "titleId": "Review nasi goreng Jawa & kuliner malam Jogja",
+          "titleEn": "Javanese fried rice & Jogja night culinary review",
+          "url": "https://www.tiktok.com/@citrapuspa11/photo/7603323457207815442"
+        }
+      ]
+    },
+    {
+      "id": "jogja_umy_022",
+      "name": "Penyetan & Kremesan Tamantirto",
+      "primaryCategory": "FRIED",
+      "area": "UMY_KASIHAN",
+      "address": "Jl. Lingkar Selatan, Dekat UMY",
+      "latitude": -7.8142,
+      "longitude": 110.3248,
+      "minPriceIdr": 11000,
+      "maxPriceIdr": 20000,
+      "openingHours": "10:00 – 21:30 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Ayam Penyet Sambal Terasi",
+      "signatureMenuPriceIdr": 15000,
+      "imageAssetName": "penyetan.jpg",
+      "descriptionId": "Warung penyetan hemat favorit mahasiswa UMY dengan sambal ulek segar.",
+      "descriptionEn": "Budget-friendly smashed chicken & crispy kremes stall near UMY.",
+      "menuItems": [
+        {
+          "id": "menu_umy_022_a",
+          "name": "Ayam Penyet Sambal Terasi",
+          "category": "FRIED",
+          "priceIdr": 15000,
+          "descriptionId": "Ayam goreng empuk dipenyet sambal terasi segar",
+          "descriptionEn": "Tender fried chicken smashed over fresh terasi sambal",
+          "imageAssetName": "penyetan.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_umy_022_b",
+          "name": "Ayam Kremes Hemat + Nasi",
+          "category": "FRIED",
+          "priceIdr": 16000,
+          "descriptionId": "Kremesan renyah porsi pas makan siang",
+          "descriptionEn": "Crispy spiced crumbs chicken with steamed rice",
+          "imageAssetName": "ayam_kremes.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_umy_022_c",
+          "name": "Tempe Mendoan Hangat",
+          "category": "FRIED",
+          "priceIdr": 5000,
+          "descriptionId": "Gorengan tempe hangat pendamping sambal",
+          "descriptionEn": "Warm battered tempeh fritters",
+          "imageAssetName": "mendoan.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_umy_022_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@arameong",
+          "titleId": "Review ayam goreng kremes renyah khas Jogja",
+          "titleEn": "Crispy ayam kremes review in Jogja",
+          "url": "https://www.tiktok.com/@arameong/photo/7670526752879365384"
+        }
+      ]
+    },
+    {
+      "id": "jogja_jakal_023",
+      "name": "Mie Godog & Rebusan Jakal KM 5",
+      "primaryCategory": "BOILED",
+      "area": "JAKAL",
+      "address": "Jl. Kaliurang KM 5,2, Depok",
+      "latitude": -7.7478,
+      "longitude": 110.3845,
+      "minPriceIdr": 11000,
+      "maxPriceIdr": 19000,
+      "openingHours": "16:00 – 23:00 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Mie Godog Jawa Asli",
+      "signatureMenuPriceIdr": 15000,
+      "imageAssetName": "mie_rebus_jawa.jpg",
+      "descriptionId": "Mie godog Jawa dimasak anglo arang dengan kuah kaldu gurih dan wedang jahe.",
+      "descriptionEn": "Charcoal-simmered Javanese boiled noodles with rich savory broth.",
+      "menuItems": [
+        {
+          "id": "menu_jakal_023_a",
+          "name": "Mie Godog Jawa Asli",
+          "category": "BOILED",
+          "priceIdr": 15000,
+          "descriptionId": "Kuah kaldu ayam kampung, kol segar & tomat",
+          "descriptionEn": "Javanese boiled noodles in rich chicken-egg broth",
+          "imageAssetName": "mie_rebus_jawa.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_jakal_023_b",
+          "name": "Mie Rebus Kuah Pedas",
+          "category": "BOILED",
+          "priceIdr": 12000,
+          "descriptionId": "Mie kuah hangat dengan sawi dan telur",
+          "descriptionEn": "Warm spiced boiled noodles with greens and egg",
+          "imageAssetName": "mie_rebus.png",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_jakal_023_c",
+          "name": "Wedang Jahe Hangat",
+          "category": "OTHER",
+          "priceIdr": 5000,
+          "descriptionId": "Jahe geprek gula jawa penghangat malam",
+          "descriptionEn": "Crushed ginger tea with Javanese palm sugar",
+          "imageAssetName": "wedang_jahe.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_jakal_023_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@jogjavlog",
+          "titleId": "Review mie rebus / mie godog kuah hangat khas Jogja",
+          "titleEn": "Warm Jogja mie godog review",
+          "url": "https://notes.tiktok.com/@jogjavlog/7467486983800324626?region=id"
+        }
+      ]
+    },
+    {
+      "id": "jogja_seturan_024",
+      "name": "Gado-Gado & Pecel Sehat Seturan",
+      "primaryCategory": "BOILED",
+      "area": "SETURAN",
+      "address": "Jl. Perumnas Seturan, Sleman",
+      "latitude": -7.7681,
+      "longitude": 110.4075,
+      "minPriceIdr": 11000,
+      "maxPriceIdr": 19000,
+      "openingHours": "07:30 – 16:30 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Gado-Gado Lontong Telur",
+      "signatureMenuPriceIdr": 15000,
+      "imageAssetName": "gado_gado.jpg",
+      "descriptionId": "Pilihan makan sehat serba sayur rebus segar, gado-gado siram kacang, dan urap.",
+      "descriptionEn": "Wholesome steamed vegetable dishes, peanut-dressed gado-gado, and urap.",
+      "menuItems": [
+        {
+          "id": "menu_seturan_024_a",
+          "name": "Gado-Gado Lontong Telur",
+          "category": "BOILED",
+          "priceIdr": 15000,
+          "descriptionId": "Sayur rebus segar, lontong, telur & saus kacang",
+          "descriptionEn": "Steamed vegetables, rice cake, boiled egg & peanut dressing",
+          "imageAssetName": "gado_gado.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_seturan_024_b",
+          "name": "Nasi Pecel Sayur Komplit",
+          "category": "BOILED",
+          "priceIdr": 13000,
+          "descriptionId": "Bumbu pecel ulek gurih dengan rempeyek",
+          "descriptionEn": "Steamed vegetable rice with savory peanut sauce",
+          "imageAssetName": "nasi_pecel.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_seturan_024_c",
+          "name": "Es Beras Kencur Segar",
+          "category": "OTHER",
+          "priceIdr": 5000,
+          "descriptionId": "Minuman herbal segar buatan sendiri",
+          "descriptionEn": "Homemade chilled herbal rice-galangal drink",
+          "imageAssetName": "beras_kencur.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_seturan_024_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@menu.makan.jogja",
+          "titleId": "Review sarapan nasi pecel sayur khas Jogja",
+          "titleEn": "Traditional Jogja vegetable pecel review",
+          "url": "https://notes.tiktok.com/@menu.makan.jogja/7638620099552821768?region=id"
+        }
+      ]
+    },
+    {
+      "id": "jogja_conc_025",
+      "name": "Dapur Urap & Lodeh Condongcatur",
+      "primaryCategory": "BOILED",
+      "area": "CONDONGCATUR",
+      "address": "Jl. Ringroad Utara, Condongcatur",
+      "latitude": -7.7528,
+      "longitude": 110.4005,
+      "minPriceIdr": 10000,
+      "maxPriceIdr": 18000,
+      "openingHours": "07:00 – 17:30 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Nasi Urap Sayur & Bacem",
+      "signatureMenuPriceIdr": 13000,
+      "imageAssetName": "urap_sayur.jpg",
+      "descriptionId": "Masakan Jawa serba rebus & kukus yang ringan, sehat, dan hemat di Condongcatur.",
+      "descriptionEn": "Light, healthy, budget-friendly steamed Javanese dishes in Condongcatur.",
+      "menuItems": [
+        {
+          "id": "menu_conc_025_a",
+          "name": "Nasi Urap Sayur & Bacem",
+          "category": "BOILED",
+          "priceIdr": 13000,
+          "descriptionId": "Urap kelapa parut wangi kencur dengan tahu bacem",
+          "descriptionEn": "Steamed greens with spiced coconut & sweet braised tofu",
+          "imageAssetName": "urap_sayur.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_conc_025_b",
+          "name": "Sayur Lodeh Nangka Muda",
+          "category": "BOILED",
+          "priceIdr": 12000,
+          "descriptionId": "Kuah santan gurih rumahan tanpa pengawet",
+          "descriptionEn": "Homestyle young jackfruit coconut vegetable stew",
+          "imageAssetName": "sayur_lodeh.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_conc_025_c",
+          "name": "Teh Tarik Hangat",
+          "category": "OTHER",
+          "priceIdr": 5000,
+          "descriptionId": "Minuman hangat manis lembut",
+          "descriptionEn": "Warm smooth pulled milk tea",
+          "imageAssetName": "teh_tarik.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_conc_025_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@ridwansyafirin",
+          "titleId": "Review sayur lodeh rumahan populer Jogja",
+          "titleEn": "Popular homestyle sayur lodeh review in Jogja",
+          "url": "https://www.tiktok.com/@ridwansyafirin/video/7649942554045189394"
+        }
+      ]
+    },
+    {
+      "id": "jogja_ugm_026",
+      "name": "Angkringan & Sate Bakar Pogung",
+      "primaryCategory": "GRILLED",
+      "area": "UGM_POGUNG",
+      "address": "Jl. Pogung Kidul, Dekat Kampus UGM",
+      "latitude": -7.7642,
+      "longitude": 110.3765,
+      "minPriceIdr": 10000,
+      "maxPriceIdr": 21000,
+      "openingHours": "16:30 – 23:30 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Sate Angkringan Bakar + Nasi Kucing",
+      "signatureMenuPriceIdr": 14000,
+      "imageAssetName": "angkringan.jpg",
+      "descriptionId": "Tongkrongan santai mahasiswa UGM dengan sate bakar arang, nasi bakar, dan wedang uwuh.",
+      "descriptionEn": "Cozy student hangout near UGM serving charcoal skewers and grilled rice.",
+      "menuItems": [
+        {
+          "id": "menu_ugm_026_a",
+          "name": "Sate Angkringan Bakar + Nasi Kucing",
+          "category": "GRILLED",
+          "priceIdr": 14000,
+          "descriptionId": "2 nasi kucing dan 4 tusuk sate bakar kecap pedas",
+          "descriptionEn": "2 mini rice packs with 4 charcoal-glazed skewers",
+          "imageAssetName": "angkringan.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_ugm_026_b",
+          "name": "Nasi Bakar Ayam Suwir",
+          "category": "GRILLED",
+          "priceIdr": 15000,
+          "descriptionId": "Isian ayam suwir kemangi gurih wangi",
+          "descriptionEn": "Fragrant grilled rice stuffed with basil shredded chicken",
+          "imageAssetName": "nasi_bakar.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_ugm_026_c",
+          "name": "Wedang Uwuh Gula Batu",
+          "category": "OTHER",
+          "priceIdr": 6000,
+          "descriptionId": "Rempah secang dan jahe hangat",
+          "descriptionEn": "Warm spiced sappanwood and ginger herbal drink",
+          "imageAssetName": "wedang_uwuh.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_ugm_026_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@kolyaricebowljogja",
+          "titleId": "Review nasi bakar kemangi wangi khas Jogja",
+          "titleEn": "Fragrant basil grilled rice review in Jogja",
+          "url": "https://www.tiktok.com/@kolyaricebowljogja/video/7556176833092341003"
+        }
+      ]
+    },
+    {
+      "id": "jogja_umy_027",
+      "name": "Ayam Bakar Taliwang Kasihan",
+      "primaryCategory": "GRILLED",
+      "area": "UMY_KASIHAN",
+      "address": "Jl. Ringroad Barat Kasihan, Bantul",
+      "latitude": -7.8091,
+      "longitude": 110.3195,
+      "minPriceIdr": 16000,
+      "maxPriceIdr": 27000,
+      "openingHours": "11:00 – 21:30 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Ayam Bakar Taliwang Pedas + Nasi",
+      "signatureMenuPriceIdr": 20000,
+      "imageAssetName": "ayam_bakar_taliwang.jpg",
+      "descriptionId": "Ayam bakar bumbu pedas gurih meresap dengan pilihan nila bakar hemat area UMY.",
+      "descriptionEn": "Spiced grilled Taliwang chicken and budget grilled fish near UMY.",
+      "menuItems": [
+        {
+          "id": "menu_umy_027_a",
+          "name": "Ayam Bakar Taliwang Pedas + Nasi",
+          "category": "GRILLED",
+          "priceIdr": 20000,
+          "descriptionId": "Bakar arang dengan bumbu rempah pedas meresap",
+          "descriptionEn": "Charcoal-grilled spicy Taliwang chicken with steamed rice",
+          "imageAssetName": "ayam_bakar_taliwang.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_umy_027_b",
+          "name": "Ikan Nila Bakar Kecap + Nasi",
+          "category": "GRILLED",
+          "priceIdr": 22000,
+          "descriptionId": "Ikan nila segar bakar kecap manis gurih",
+          "descriptionEn": "Fresh sweet-soy glazed grilled tilapia with rice",
+          "imageAssetName": "ikan_bakar.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_umy_027_c",
+          "name": "Es Jeruk Peras",
+          "category": "OTHER",
+          "priceIdr": 5000,
+          "descriptionId": "Segar pereda pedas bumbu taliwang",
+          "descriptionEn": "Freshly squeezed iced orange juice",
+          "imageAssetName": "es_jeruk.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_umy_027_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@jogjatreats",
+          "titleId": "Review ayam bakar gurih & bumbu meresap di Jogja",
+          "titleEn": "Savory grilled chicken review in Jogja",
+          "url": "https://www.tiktok.com/@jogjatreats/video/7372428613437550853"
+        }
+      ]
+    },
+    {
+      "id": "jogja_malioboro_028",
+      "name": "Sate Bakar & Baceman Malioboro",
+      "primaryCategory": "GRILLED",
+      "area": "MALIOBORO_KOTA",
+      "address": "Jl. Sosrowijayan, Kawasan Malioboro",
+      "latitude": -7.7908,
+      "longitude": 110.3638,
+      "minPriceIdr": 15000,
+      "maxPriceIdr": 28000,
+      "openingHours": "16:00 – 23:00 WIB",
+      "hasRealPriceBadge": true,
+      "signatureMenuName": "Sate Ayam Bakar Arang + Lontong",
+      "signatureMenuPriceIdr": 20000,
+      "imageAssetName": "sate_bakar.jpg",
+      "descriptionId": "Sate ayam bakar arang beraroma smokey dengan tahu bacem bakar di pusat kota Jogja.",
+      "descriptionEn": "Smoky charcoal-grilled chicken satay and grilled sweet tofu in central Jogja.",
+      "menuItems": [
+        {
+          "id": "menu_malioboro_028_a",
+          "name": "Sate Ayam Bakar Arang + Lontong",
+          "category": "GRILLED",
+          "priceIdr": 20000,
+          "descriptionId": "Sate daging empuk dengan bumbu kacang dan bawang merah",
+          "descriptionEn": "Charcoal chicken skewers with rice cake and peanut sauce",
+          "imageAssetName": "sate_bakar.jpg",
+          "isSignature": true,
+          "sortOrder": 1
+        },
+        {
+          "id": "menu_malioboro_028_b",
+          "name": "Ayam Bakar Madu Kota",
+          "category": "GRILLED",
+          "priceIdr": 21000,
+          "descriptionId": "Ayam bakar bumbu manis gurih khas Jogja",
+          "descriptionEn": "Sweet-savory Yogyakarta style honey grilled chicken",
+          "imageAssetName": "ayam_bakar_madu.jpg",
+          "isSignature": false,
+          "sortOrder": 2
+        },
+        {
+          "id": "menu_malioboro_028_c",
+          "name": "Bacem Tahu Tempe Bakar",
+          "category": "GRILLED",
+          "priceIdr": 7000,
+          "descriptionId": "Tahu dan tempe bacem dibakar arang sebentar",
+          "descriptionEn": "Sweet braised tofu & tempeh lightly charred on coals",
+          "imageAssetName": "bacem_tahu.jpg",
+          "isSignature": false,
+          "sortOrder": 3
+        }
+      ],
+      "reviewLinks": [
+        {
+          "id": "rev_malioboro_028_a",
+          "platform": "TIKTOK",
+          "creatorHandle": "@favelist.id",
+          "titleId": "Review sate ayam bakar populer Jogja",
+          "titleEn": "Popular grilled chicken satay review in Jogja",
+          "url": "https://www.tiktok.com/@favelist.id/video/7275619410633641222"
+        }
+      ]
+    }
+  ]
+}

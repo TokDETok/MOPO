@@ -1,0 +1,4293 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOPO — Prototipe Visual Interaktif (Material 3 • Offline)</title>
+  <style>
+    /* =====================================================================
+       MOPO Design System Tokens (Selaras panduan-desain.md — Material 3)
+       ===================================================================== */
+    :root,
+    [data-theme="light"] {
+      --md-primary: #C84B1D;
+      --md-on-primary: #FFFFFF;
+      --md-primary-container: #FFDBD0;
+      --md-on-primary-container: #3A0B00;
+      --md-secondary: #2E6B46;
+      --md-on-secondary: #FFFFFF;
+      --md-secondary-container: #B2F1C5;
+      --md-on-secondary-container: #00210E;
+      --md-tertiary: #8C5000;
+      --md-on-tertiary: #FFFFFF;
+      --md-tertiary-container: #FFDCBC;
+      --md-on-tertiary-container: #2D1600;
+      --md-background: #FFFBF9;
+      --md-on-background: #201A18;
+      --md-surface: #FFFBF9;
+      --md-surface-low: #FAF1ED;
+      --md-surface-variant: #F4E0D8;
+      --md-on-surface: #201A18;
+      --md-on-surface-variant: #53433E;
+      --md-outline: #85736D;
+      --md-outline-variant: #D8C2BA;
+      --md-error: #BA1A1A;
+      --md-on-error: #FFFFFF;
+      --md-error-container: #FFDAD6;
+      --md-on-error-container: #410002;
+
+      /* Semantic Tokens (Light) */
+      --sem-safe-bg: #E4F5E8;
+      --sem-safe-fg: #1E5631;
+      --sem-warn-bg: #FFF3D6;
+      --sem-warn-fg: #7A4D00;
+      --sem-over-bg: #FFDAD6;
+      --sem-over-fg: #BA1A1A;
+
+      --cat-soupy-bg: #E0F2F1;
+      --cat-soupy-fg: #004D40;
+      --cat-fried-bg: #FFF3D6;
+      --cat-fried-fg: #6D4200;
+      --cat-boiled-bg: #E4F5E8;
+      --cat-boiled-fg: #1B5E20;
+      --cat-grilled-bg: #FFE5DC;
+      --cat-grilled-fg: #8B2600;
+      --cat-other-bg: #F1E9E6;
+      --cat-other-fg: #4E403B;
+
+      --dummy-bg: #EDE7F6;
+      --dummy-fg: #4527A0;
+
+      /* Desktop Stage */
+      --stage-bg: #EFE7E2;
+      --stage-card: #FFFFFF;
+      --stage-border: #DFD1C9;
+      --phone-bezel: #1F1B19;
+      --shadow-card: 0 1px 3px rgba(32, 26, 24, 0.08), 0 1px 2px rgba(32, 26, 24, 0.05);
+      --shadow-phone: 0 24px 60px rgba(32, 20, 14, 0.24), 0 6px 18px rgba(32, 20, 14, 0.14);
+    }
+
+    [data-theme="dark"] {
+      --md-primary: #FFB59C;
+      --md-on-primary: #5E1700;
+      --md-primary-container: #872704;
+      --md-on-primary-container: #FFDBD0;
+      --md-secondary: #96D5AA;
+      --md-on-secondary: #00391C;
+      --md-secondary-container: #125230;
+      --md-on-secondary-container: #B2F1C5;
+      --md-tertiary: #FFB86B;
+      --md-on-tertiary: #4A2800;
+      --md-tertiary-container: #6A3B00;
+      --md-on-tertiary-container: #FFDCBC;
+      --md-background: #1A120F;
+      --md-on-background: #F0DFD9;
+      --md-surface: #1A120F;
+      --md-surface-low: #251C19;
+      --md-surface-variant: #443530;
+      --md-on-surface: #F0DFD9;
+      --md-on-surface-variant: #D8C2BA;
+      --md-outline: #A08C85;
+      --md-outline-variant: #53433E;
+      --md-error: #FFB4AB;
+      --md-on-error: #690005;
+      --md-error-container: #93000A;
+      --md-on-error-container: #FFDAD6;
+
+      /* Semantic Tokens (Dark — kontras tinggi) */
+      --sem-safe-bg: #123D25;
+      --sem-safe-fg: #A8E6BA;
+      --sem-warn-bg: #4E3100;
+      --sem-warn-fg: #FFD18D;
+      --sem-over-bg: #690005;
+      --sem-over-fg: #FFDAD6;
+
+      --cat-soupy-bg: #0D3B36;
+      --cat-soupy-fg: #9CE0D8;
+      --cat-fried-bg: #4A3000;
+      --cat-fried-fg: #FFD68A;
+      --cat-boiled-bg: #133B1D;
+      --cat-boiled-fg: #A8E5B3;
+      --cat-grilled-bg: #541B08;
+      --cat-grilled-fg: #FFC3AE;
+      --cat-other-bg: #3A2E2A;
+      --cat-other-fg: #E2CFC8;
+
+      --dummy-bg: #322459;
+      --dummy-fg: #D5C4FA;
+
+      /* Desktop Stage */
+      --stage-bg: #120D0B;
+      --stage-card: #211916;
+      --stage-border: #3A2D28;
+      --phone-bezel: #0B0908;
+      --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.35);
+      --shadow-phone: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background: var(--stage-bg);
+      color: var(--md-on-background);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* =====================================================================
+       Desktop Review Stage & Director Control Panel
+       ===================================================================== */
+    .stage {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 28px;
+      padding: 20px 24px 28px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .control-panel {
+      width: 330px;
+      flex-shrink: 0;
+      background: var(--stage-card);
+      border: 1px solid var(--stage-border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      position: sticky;
+      top: 18px;
+    }
+
+    .panel-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .panel-brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--md-on-surface);
+    }
+
+    .panel-brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--md-on-surface-variant);
+    }
+
+    .panel-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .panel-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--md-on-surface-variant);
+      margin: 14px 0 8px;
+    }
+
+    .panel-toggles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      min-height: 40px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--md-outline-variant);
+      background: var(--md-surface-low);
+      color: var(--md-on-surface);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--md-primary);
+    }
+
+    .ctrl-btn.active {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      border-color: var(--md-primary);
+    }
+
+    .screen-jump-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .jump-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 36px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--md-on-surface);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      font-family: inherit;
+    }
+
+    .jump-btn:hover {
+      background: var(--md-surface-low);
+    }
+
+    .jump-btn.active {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      border-color: var(--md-primary);
+      font-weight: 700;
+    }
+
+    .jump-code {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--md-surface-variant);
+      color: var(--md-on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .jump-btn.active .jump-code {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+    }
+
+    .panel-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .panel-note {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--dummy-bg);
+      color: var(--dummy-fg);
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+
+    /* =====================================================================
+       Android Phone Bezel Frame (390 x 820)
+       ===================================================================== */
+    .phone-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .phone-frame {
+      width: 390px;
+      height: 820px;
+      max-height: calc(100vh - 36px);
+      background: var(--phone-bezel);
+      border-radius: 40px;
+      padding: 11px;
+      box-shadow: var(--shadow-phone);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-screen {
+      flex: 1;
+      background: var(--md-background);
+      color: var(--md-on-background);
+      border-radius: 30px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .android-statusbar {
+      height: 32px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--md-on-surface);
+      background: var(--md-surface);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 5;
+    }
+
+    .camera-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #0F0D0C;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--md-on-surface-variant);
+    }
+
+    .offline-pill-mini {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+    }
+
+    .app-viewport {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .screen-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-bottom: 20px;
+      scroll-behavior: smooth;
+    }
+
+    .screen-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .screen-scroll::-webkit-scrollbar-thumb {
+      background: var(--md-outline-variant);
+      border-radius: 10px;
+    }
+
+    .android-gesturebar {
+      height: 18px;
+      background: var(--md-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .gesture-pill {
+      width: 112px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--md-outline);
+      opacity: 0.55;
+    }
+
+    /* =====================================================================
+       Material 3 Core Components Inside App
+       ===================================================================== */
+    .topbar {
+      min-height: 56px;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--md-surface);
+      border-bottom: 1px solid var(--md-outline-variant);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .topbar-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--md-on-surface);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--md-on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--md-surface-variant);
+    }
+
+    .icon-btn.fav-active {
+      color: #D8315B;
+    }
+
+    .pad {
+      padding: 14px 16px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .scroll-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .scroll-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Typography helpers */
+    .t-h1 { font-size: 26px; font-weight: 700; line-height: 1.2; margin: 0; }
+    .t-h2 { font-size: 21px; font-weight: 700; line-height: 1.25; margin: 0; }
+    .t-title { font-size: 15.5px; font-weight: 700; line-height: 1.3; margin: 0; }
+    .t-sub { font-size: 13.5px; font-weight: 600; line-height: 1.35; margin: 0; }
+    .t-body { font-size: 13.5px; line-height: 1.45; margin: 0; color: var(--md-on-surface); }
+    .t-muted { font-size: 12px; line-height: 1.4; margin: 0; color: var(--md-on-surface-variant); }
+    .t-section { font-size: 12.5px; font-weight: 700; color: var(--md-on-surface-variant); margin: 0 0 6px; }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .badge-real { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+    .badge-dummy { background: var(--dummy-bg); color: var(--dummy-fg); }
+    .badge-primary { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+    .badge-warn { background: var(--sem-warn-bg); color: var(--sem-warn-fg); }
+    .badge-over { background: var(--sem-over-bg); color: var(--sem-over-fg); }
+    .badge-safe { background: var(--sem-safe-bg); color: var(--sem-safe-fg); }
+    .badge-neutral { background: var(--md-surface-variant); color: var(--md-on-surface-variant); }
+
+    .cat-soupy { background: var(--cat-soupy-bg); color: var(--cat-soupy-fg); }
+    .cat-fried { background: var(--cat-fried-bg); color: var(--cat-fried-fg); }
+    .cat-boiled { background: var(--cat-boiled-bg); color: var(--cat-boiled-fg); }
+    .cat-grilled { background: var(--cat-grilled-bg); color: var(--cat-grilled-fg); }
+    .cat-other { background: var(--cat-other-bg); color: var(--cat-other-fg); }
+
+    /* Material 3 Cards */
+    .card {
+      background: var(--md-surface-low);
+      border-radius: 14px;
+      padding: 13px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--md-outline-variant);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .card-clickable {
+      cursor: pointer;
+    }
+
+    .card-clickable:hover {
+      border-color: var(--md-primary);
+    }
+
+    .card-selected {
+      border: 2px solid var(--md-primary);
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+
+    .card-highlight {
+      border-radius: 16px;
+      padding: 16px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      border: 1px solid var(--md-primary);
+    }
+
+    .card-info {
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    /* Buttons (Minimum touch target >= 48px for primary actions) */
+    .btn {
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      transition: opacity 0.15s ease, transform 0.1s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-full { width: 100%; }
+    .btn-sm { min-height: 38px; padding: 6px 12px; font-size: 12.5px; }
+
+    .btn-primary {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+    }
+
+    .btn-tonal {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+
+    .btn-secondary {
+      background: var(--md-secondary);
+      color: var(--md-on-secondary);
+    }
+
+    .btn-tertiary {
+      background: var(--md-tertiary);
+      color: var(--md-on-tertiary);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--md-primary);
+      border: 1.5px solid var(--md-outline);
+    }
+
+    .btn-text {
+      background: transparent;
+      color: var(--md-primary);
+      min-height: 40px;
+      padding: 6px 10px;
+    }
+
+    .btn-danger {
+      background: var(--md-error);
+      color: var(--md-on-error);
+    }
+
+    /* Chips */
+    .chip {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--md-outline-variant);
+      background: var(--md-surface);
+      color: var(--md-on-surface-variant);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      border-color: var(--md-primary);
+    }
+
+    .chip-remove {
+      background: var(--md-surface-variant);
+      color: var(--md-on-surface);
+      border-color: transparent;
+    }
+
+    /* Segmented Control */
+    .segmented {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      border: 1px solid var(--md-outline);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--md-surface);
+    }
+
+    .seg-btn {
+      min-height: 40px;
+      padding: 6px 10px;
+      border: none;
+      border-right: 1px solid var(--md-outline-variant);
+      background: transparent;
+      color: var(--md-on-surface);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-family: inherit;
+    }
+
+    .seg-btn:last-child { border-right: none; }
+    .seg-btn.active {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      font-weight: 700;
+    }
+
+    /* Inputs */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--md-on-surface-variant);
+    }
+
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--md-outline);
+      border-radius: 12px;
+      background: var(--md-surface);
+      padding: 0 12px;
+      min-height: 48px;
+      transition: border-color 0.15s ease;
+    }
+
+    .input-wrap:focus-within {
+      border-color: var(--md-primary);
+      border-width: 2px;
+    }
+
+    .input-wrap.error {
+      border-color: var(--md-error);
+    }
+
+    .input-prefix {
+      font-weight: 700;
+      color: var(--md-on-surface-variant);
+      margin-right: 6px;
+      font-size: 14px;
+    }
+
+    .input-el {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--md-on-surface);
+      font-size: 14.5px;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    .input-lg {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .field-error {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--md-error);
+    }
+
+    /* Slider */
+    input[type="range"].m3-slider {
+      width: 100%;
+      accent-color: var(--md-primary);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--md-surface-variant);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--md-primary);
+      transition: width 0.25s ease;
+    }
+
+    .progress-safe { background: var(--md-secondary); }
+    .progress-warn { background: #C47F00; }
+    .progress-over { background: var(--md-error); }
+
+    /* Bottom Navigation Bar Material 3 */
+    .bottom-nav {
+      height: 68px;
+      background: var(--md-surface-low);
+      border-top: 1px solid var(--md-outline-variant);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px 4px;
+      flex-shrink: 0;
+      z-index: 12;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--md-on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 0;
+    }
+
+    .nav-pill {
+      width: 56px;
+      height: 30px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .nav-item.active .nav-pill {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+
+    .nav-item.active {
+      color: var(--md-on-surface);
+    }
+
+    .nav-label {
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Sticky Bottom Action Bar (SCR-03, SCR-05) */
+    .sticky-footer {
+      padding: 10px 14px;
+      background: var(--md-surface);
+      border-top: 1px solid var(--md-outline-variant);
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+      z-index: 12;
+    }
+
+    /* FAB */
+    .fab {
+      position: absolute;
+      right: 16px;
+      bottom: 82px;
+      min-height: 52px;
+      padding: 0 18px;
+      border-radius: 16px;
+      border: none;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(200, 75, 29, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      z-index: 15;
+      font-family: inherit;
+    }
+
+    /* Hero Quick Pick Button */
+    .hero-pick {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, var(--md-primary), #A83A12);
+      color: #FFFFFF;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 16px rgba(200, 75, 29, 0.25);
+      font-family: inherit;
+      transition: transform 0.12s ease;
+    }
+
+    [data-theme="dark"] .hero-pick {
+      background: linear-gradient(135deg, #B84217, #872704);
+      color: #FFF3EE;
+    }
+
+    .hero-pick:active { transform: scale(0.985); }
+    .hero-pick:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    .hero-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Mini Budget Banner */
+    .budget-strip {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--md-outline-variant);
+      background: var(--sem-safe-bg);
+      color: var(--sem-safe-fg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .budget-strip.warn { background: var(--sem-warn-bg); color: var(--sem-warn-fg); }
+    .budget-strip.over { background: var(--sem-over-bg); color: var(--sem-over-fg); }
+
+    /* Restaurant Card Avatar & Real Food Photos with Offline Fallback */
+    .cat-thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .food-img-wrap {
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(133, 115, 109, 0.22);
+    }
+
+    .food-img-el {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .food-img-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .food-thumb-lg { width: 90px; height: 90px; border-radius: 14px; }
+    .food-thumb-md { width: 64px; height: 64px; border-radius: 12px; }
+    .food-thumb-sm { width: 52px; height: 52px; border-radius: 10px; }
+    .food-thumb-xs { width: 42px; height: 42px; border-radius: 10px; }
+    .food-hero { width: 100%; height: 176px; border-radius: 16px; }
+    .food-hero-compact { width: 100%; height: 152px; border-radius: 14px; }
+
+    .detail-hero-box {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .detail-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 11, 9, 0.56) 0%, rgba(16, 11, 9, 0.08) 45%, rgba(16, 11, 9, 0.68) 100%);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    /* TikTok Review Badges, Chips & CTA */
+    .badge-tiktok {
+      background: #161823;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .tiktok-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      min-height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(254, 44, 85, 0.35);
+      background: #161823;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .tiktok-chip:active { transform: scale(0.96); }
+
+    .btn-tiktok {
+      background: #161823;
+      color: #FFFFFF;
+      border: 1.5px solid #FE2C55;
+      text-decoration: none;
+    }
+
+    .btn-tiktok:hover { opacity: 0.92; }
+
+    /* Empty State */
+    .empty-box {
+      text-align: center;
+      padding: 28px 18px;
+      border-radius: 16px;
+      border: 1.5px dashed var(--md-outline-variant);
+      background: var(--md-surface-low);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--md-surface-variant);
+      color: var(--md-on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Privacy Hand-off Screen (SCR-05A) */
+    .handoff-box {
+      min-height: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 20px;
+      gap: 16px;
+    }
+
+    .handoff-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      font-size: 34px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid var(--md-primary);
+    }
+
+    /* Sub-Tabs (SCR-08) */
+    .tab-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--md-outline-variant);
+      background: var(--md-surface);
+    }
+
+    .tab-btn {
+      min-height: 46px;
+      border: none;
+      background: transparent;
+      color: var(--md-on-surface-variant);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      font-family: inherit;
+    }
+
+    .tab-btn.active {
+      color: var(--md-primary);
+    }
+
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 20%;
+      right: 20%;
+      bottom: 0;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: var(--md-primary);
+    }
+
+    /* Profile Avatar */
+    .profile-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Modal Bottom Sheet & Alert Dialog (scoped inside phone-screen) */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 10, 8, 0.56);
+      z-index: 40;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      animation: fadeIn 0.16s ease;
+    }
+
+    .overlay.center {
+      align-items: center;
+      padding: 20px;
+    }
+
+    .bottom-sheet {
+      width: 100%;
+      max-height: 86%;
+      overflow-y: auto;
+      background: var(--md-surface);
+      color: var(--md-on-surface);
+      border-radius: 24px 24px 0 0;
+      padding: 12px 18px 22px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.28);
+      animation: slideUp 0.2s ease;
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--md-outline-variant);
+      margin: 0 auto 14px;
+    }
+
+    .dialog-card {
+      width: 100%;
+      max-width: 334px;
+      max-height: 86%;
+      overflow-y: auto;
+      background: var(--md-surface);
+      color: var(--md-on-surface);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--md-outline-variant);
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    /* Snackbar */
+    .snackbar {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 80px;
+      z-index: 50;
+      background: #2C2320;
+      color: #FFF5F0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      animation: slideUp 0.18s ease;
+    }
+
+    .snackbar.low { bottom: 20px; }
+
+    .snack-action {
+      border: none;
+      background: transparent;
+      color: #FFB59C;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px 6px;
+      font-family: inherit;
+    }
+
+    /* Bar Chart Row */
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(18px); opacity: 0.5; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 820px) {
+      .stage {
+        flex-direction: column;
+        align-items: center;
+        padding: 12px;
+      }
+      .control-panel {
+        width: 100%;
+        max-width: 390px;
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <!-- =================================================================
+         PANEL KONTROL PRATINJAU DIREKTUR (DI LUAR BINGKAI HP)
+         ================================================================= -->
+    <aside class="control-panel" id="controlPanel"></aside>
+
+    <!-- =================================================================
+         BINGKAI HP ANDROID MATERIAL 3 (390 x 820)
+         ================================================================= -->
+    <main class="phone-wrap">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="android-statusbar">
+            <span>12:30</span>
+            <div class="camera-dot" aria-hidden="true"></div>
+            <div class="status-icons">
+              <span class="offline-pill-mini">OFFLINE</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <rect x="2" y="7" width="18" height="10" rx="2"></rect>
+                <line x1="22" y1="10" x2="22" y2="14"></line>
+                <rect x="4.5" y="9.5" width="11" height="5" rx="1" fill="currentColor" stroke="none"></rect>
+              </svg>
+            </div>
+          </div>
+
+          <div class="app-viewport" id="appViewport"></div>
+
+          <div class="android-gesturebar">
+            <div class="gesture-pill"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    "use strict";
+
+    /* =====================================================================
+       1. INLINE SVG ICONS (100% Mandiri — Tanpa CDN / Eksternal)
+       ===================================================================== */
+    const ICONS = {
+      bowl: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M9 6c0-1 .8-1.5.8-2.5"/><path d="M12 6c0-1 .8-1.5.8-2.5"/><path d="M15 6c0-1 .8-1.5.8-2.5"/><path d="M7 20h10"/></svg>',
+      fried: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="12" r="6"/><line x1="15" y1="12" x2="21" y2="12"/><circle cx="8.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="11.5" cy="13" r="1.2" fill="currentColor" stroke="none"/></svg>',
+      boiled: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-6Z"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M10 6h4"/></svg>',
+      grilled: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a7 7 0 0 1-14 0"/><line x1="9" y1="17" x2="7" y2="21"/><line x1="15" y1="17" x2="17" y2="21"/><path d="M8 7c0-1 1-1.5 1-2.5"/><path d="M12 7c0-1 1-1.5 1-2.5"/><path d="M16 7c0-1 1-1.5 1-2.5"/></svg>',
+      other: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>',
+      solo: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v7a3 3 0 0 0 6 0V3"/><line x1="9" y1="13" x2="9" y2="21"/><path d="M17 3v18"/><path d="M17 3c2 2 2 6 0 8"/></svg>',
+      group: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 19h5a4 4 0 0 0-4-4"/></svg>',
+      wallet: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h5"/><circle cx="16.5" cy="12.5" r="1" fill="currentColor" stroke="none"/></svg>',
+      profile: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>',
+      heart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-8.5-9A5 5 0 0 1 12 6.5 5 5 0 0 1 20.5 11C19 15.5 12 20 12 20Z"/></svg>',
+      heartFill: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.5-8.5-9A5 5 0 0 1 12 6.5 5 5 0 0 1 20.5 11C19 15.5 12 20 12 20Z"/></svg>',
+      dice: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.2" fill="currentColor" stroke="none"/></svg>',
+      back: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="11 6 5 12 11 18"/></svg>',
+      close: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>',
+      pin: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.6-6-10.5a6 6 0 1 1 12 0C18 15.4 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2"/></svg>',
+      clock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',
+      external: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><line x1="10" y1="14" x2="20" y2="4"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>',
+      plus: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+      trash: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 20 7"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg>',
+      trophy: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a3 3 0 0 0 3 3"/><path d="M17 6h3v2a3 3 0 0 1-3 3"/><line x1="12" y1="14" x2="12" y2="19"/><line x1="8" y1="19" x2="16" y2="19"/></svg>',
+      check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 13 10 18 19 6"/></svg>',
+      chevron: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>',
+      sun: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="7" y2="7"/><line x1="17" y1="17" x2="19.1" y2="19.1"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>',
+      moon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>',
+      history: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><polyline points="12 8 12 12 15 14"/></svg>',
+      reset: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 2.4 5.7"/><polyline points="4 17 4 12 9 12"/></svg>',
+      tiktok: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.5a3.5 3.5 0 1 1-2.6-3.4"/><path d="M14 5c1.2 2.2 3.1 3.3 5 3.5"/></svg>'
+    };
+
+    /* =====================================================================
+       2. KAMUS DWIBAHASA LENGKAP (ID & EN — Selaras panduan-desain.md)
+       ===================================================================== */
+    const TEXT = {
+      id: {
+        panelTitle: "Prototipe Visual MOPO",
+        panelSub: "Tahap 3 Desain • Gerbang Persetujuan 2",
+        panelLangTheme: "Bahasa & Tema Pratinjau",
+        panelScreens: "Lompat Cepat ke 9 Layar",
+        panelDemo: "Pintasan Uji Cepat",
+        panelTieBtn: "Uji Seri (Tie-Breaker)",
+        panelResetBtn: "Reset Demo",
+        panelNote: "Prototipe UI Tahap 3 mandiri (HTML/CSS/JS). Foto menu dari Wikimedia Commons (dengan fallback SVG offline) & link ulasan TikTok kuliner Jogja bersifat [DUMMY] pratinjau. Di APK Android final, foto dibundel lokal & dapat ditukar dengan riset final Direktur.",
+        light: "Terang",
+        dark: "Gelap",
+        scrNames: {
+          "SCR-01": "Onboarding & Profil Awal",
+          "SCR-02": "Solo — Filter & Acak Cepat",
+          "SCR-03": "Detail Tempat & Menu",
+          "SCR-04": "Grup — Setup Group Poll",
+          "SCR-05": "Grup — Voting Estafet",
+          "SCR-06": "Grup — Pemenang & Seri",
+          "SCR-07": "Pengeluaran & Bujet",
+          "SCR-08": "Favorit & Riwayat",
+          "SCR-09": "Profil & Pengaturan"
+        },
+        navSolo: "Solo",
+        navGroup: "Grup",
+        navExpense: "Pengeluaran",
+        navProfile: "Profil",
+        catAll: "Semua",
+        catSoupy: "Berkuah",
+        catFried: "Gorengan",
+        catBoiled: "Rebusan",
+        catGrilled: "Bakaran",
+        catOther: "Lainnya",
+        areaAll: "Semua DIY",
+        badgeOffline: "100% Offline",
+        badgeReal: "Harga Riil • Tanpa Mark-up",
+        badgeDummy: "[DUMMY]",
+        skip: "Lewati",
+        save: "Simpan",
+        cancel: "Batal",
+        delete: "Hapus",
+        done: "Selesai",
+        undo: "Urungkan",
+        edit: "Edit",
+        onbTitle: "Bingung Mau Makan Apa di Jogja?",
+        onbSub: "Putuskan tempat makan cepat & catat uang makanmu — 100% offline di ponselmu.",
+        onbLang: "Pilih Bahasa / Choose Language",
+        onbName: "Nama Panggilan Lokal",
+        onbNamePh: "Contoh: Rina",
+        onbBudget: "Batas Bujet Makan Harian (Rp)",
+        onbArea: "Pilih 1 Area Kampus / DIY Default",
+        onbCta: "Mulai Gunakan MOPO",
+        onbNote: "Tanpa login server atau Firebase. Data tersimpan lokal di perangkat.",
+        hiUser: "Halo",
+        budgetLeft: "Sisa bujet hari ini",
+        budgetOver: "Bujet hari ini terlampaui",
+        filterCat: "Kategori Makanan",
+        filterBudget: "Anggaran Maks / Porsi",
+        anyBudget: "Semua Bujet",
+        filterArea: "Area DIY & Urutan",
+        sortNearest: "Terdekat",
+        sortCheapest: "Termurah",
+        quickPickTitle: "Pilihkan Untukku! (Acak Cepat)",
+        quickPickSub: "Keputusan solo < 60 detik sesuai filter aktif",
+        quickPickSheet: "Rekomendasi Cepat Untukmu!",
+        reroll: "Acak Lagi",
+        viewDetail: "Lihat Detail",
+        pickAndLog: "Pilih Ini & Catat Pengeluaran",
+        pickOnly: "Pilih Makan di Sini",
+        resultCount: "Rekomendasi Jogja",
+        spotsUnit: "tempat",
+        reviewsUnit: "Review Sosmed",
+        emptyHomeTitle: "Belum ada tempat cocok dengan filtermu",
+        emptyHomeDesc: "Coba naikkan batas bujet atau ganti area Yogyakarta.",
+        resetFilter: "Reset Filter",
+        raiseBudget: "Bujet +Rp 10rb",
+        detailTitle: "Detail Tempat Makan",
+        openHours: "Buka",
+        priceRange: "Kisaran harga riil",
+        menuSection: "Card Pilihan Menu Makanan [DUMMY]",
+        menuHint: "Ketuk menu untuk menjumlahkan nominal otomatis saat catat pengeluaran",
+        signature: "Unggulan",
+        reviewSection: "Review TikTok Kuliner Jogja [DUMMY]",
+        reviewHint: "Ketuk kartu untuk melihat detail & membuka ulasan langsung di TikTok",
+        reviewModalTitle: "Review TikTok Terkait [DUMMY]",
+        reviewModalDesc: "Ketuk tombol di bawah untuk langsung membuka ulasan TikTok asli di tab baru. Pada aplikasi Android final (Kotlin/Compose), tautan dibuka eksternal via Android Intent.ACTION_VIEW tanpa panggilan API dari MOPO, dan seluruh data dummy ini dapat ditukar dengan hasil riset final Direktur.",
+        openSimulated: "Tutup",
+        tiktokBtn: "Review TikTok",
+        openOnTiktok: "Buka Video di TikTok ↗",
+        groupTitle: "Group Poll (Pass-the-Phone)",
+        groupInfo: "Mode estafet 1 ponsel (100% offline)! Tiap teman memilih bergantian tanpa melihat suara sebelumnya. Selesai < 3 menit.",
+        groupRecent: "Riwayat Sesi Grup Terakhir",
+        groupNewTitle: "Buat Sesi Group Poll Baru",
+        groupSessionName: "Nama Sesi / Acara",
+        groupSessionPh: "Contoh: Makan Siang Panitia",
+        groupMembersLabel: "Anggota Grup (2–12 orang)",
+        groupMemberPh: "Ketik nama teman lalu +",
+        groupAddMember: "+ Tambah",
+        groupCountQuick: "Atau atur jumlah cepat:",
+        groupBudget: "Batas Bujet Grup / Orang",
+        groupCategories: "Filter Kategori Grup",
+        groupCandidates: "Pilih 3–5 Kandidat Tempat Makan",
+        groupNeedCand: "Pilih minimal 2 kandidat (disarankan 3–5) untuk memulai voting.",
+        groupStartBtn: "Mulai Voting Bergilir",
+        groupTurnOf: "dari",
+        groupHandoffTop: "Serahkan ponsel sekarang ke:",
+        groupHandoffDesc: "Pilihan anggota sebelumnya sudah tersimpan dan disembunyikan agar voting tetap adil.",
+        groupReadyBtn: "Siap Memilih",
+        groupVotePrompt: "Pilih 1 sampai 2 tempat yang kamu setujui:",
+        groupSurprise: "Terserah / Acak Untukku",
+        groupSubmitNext: "Kirim & Oper ke",
+        groupSubmitFinish: "Kirim & Lihat Pemenang",
+        groupCancelTitle: "Batalkan Sesi Group Poll?",
+        groupCancelDesc: "Suara yang sudah masuk pada sesi ini tidak akan disimpan.",
+        groupKeepVoting: "Lanjut Voting",
+        groupYesCancel: "Ya, Batal",
+        winnerTitle: "Hasil Group Poll",
+        winnerBanner: "PEMENANG VOTING GRUP!",
+        winnerVotes: "anggota menyetujui",
+        winnerSaved: "Otomatis tersimpan ke Riwayat Keputusan",
+        tieBanner: "HASIL SERI! (Suara Tertinggi Imbang)",
+        tieDesc: "Gunakan undian acak adil atau ketuk kandidat seri untuk menetapkan 1 pemenang.",
+        tieBtn: "Putar Tie-Breaker (Acak Adil)",
+        voteBreakdown: "Rekap Perolehan Suara",
+        logMyExpense: "Catat Pengeluaran Saya",
+        newPoll: "Poll Baru",
+        expTitle: "Pengeluaran Makan",
+        expEditBudget: "Ubah Bujet",
+        daily: "Harian",
+        weekly: "Mingguan",
+        monthly: "Bulanan",
+        totalDaily: "Total Pengeluaran Hari Ini",
+        totalWeekly: "Total Pengeluaran 7 Hari",
+        totalMonthly: "Total Pengeluaran Bulan Ini",
+        limitLabel: "Batas",
+        leftLabel: "Sisa",
+        statusSafe: "Bujet makanmu masih aman",
+        statusWarn: "Mendekati batas bujet makan!",
+        statusOver: "Melebihi batas bujet sebesar",
+        catBreakdown: "Ringkasan per Kategori",
+        expListTitle: "Riwayat Pengeluaran",
+        entriesUnit: "catatan",
+        fabAddExp: "Catat Pengeluaran",
+        emptyExpTitle: "Belum ada pengeluaran tercatat",
+        emptyExpDesc: "Catat makanan yang kamu beli agar uang saku selalu terkontrol.",
+        addExpTitle: "Catat Pengeluaran Makan",
+        editExpTitle: "Edit Pengeluaran Makan",
+        amountLabel: "Nominal Harga Dibayar (Rp • Wajib)",
+        foodLabel: "Nama Makanan / Warung (Wajib)",
+        foodPh: "Contoh: Soto Ayam — Warung Pogung",
+        notesLabel: "Catatan Tambahan (Opsional)",
+        notesPh: "Contoh: Tambah es teh + gorengan",
+        sourceSolo: "Solo",
+        sourceGroup: "Grup",
+        sourceManual: "Manual",
+        delExpTitle: "Hapus Catatan Pengeluaran?",
+        delExpDesc: "Catatan ini akan dihapus permanen dari penyimpanan lokal.",
+        favHistTitle: "Favorit & Riwayat Keputusan",
+        tabFavorites: "Favorit",
+        tabHistory: "Riwayat Keputusan",
+        clearAll: "Hapus Semua",
+        emptyFavTitle: "Belum ada tempat favorit",
+        emptyFavDesc: "Ketuk ikon hati di layar Solo untuk menyimpan warung langgananmu.",
+        exploreBtn: "Jelajahi Tempat Makan",
+        emptyHistTitle: "Belum ada riwayat keputusan",
+        emptyHistDesc: "Coba Solo Acak Cepat atau Group Poll untuk memulai.",
+        logFromHist: "+ Catat Pengeluaran",
+        loggedBadge: "Sudah dicatat",
+        clearHistTitle: "Hapus Semua Riwayat Keputusan?",
+        clearHistDesc: "Seluruh riwayat Solo & Grup akan dihapus. Catatan pengeluaranmu tetap aman.",
+        profTitle: "Profil & Pengaturan",
+        profBadge: "100% Lokal / Offline — Data Dummy Jogja",
+        profFormTitle: "Edit Profil & Batas Bujet",
+        profMonthly: "Batas Bujet Bulanan (Rp)",
+        profLangTitle: "Pengalih Bahasa (Real-time)",
+        profThemeTitle: "Pengalih Tema Tampilan",
+        profShortcutTitle: "Favorit & Riwayat Keputusan",
+        profShortcutSub: "Lihat tempat tersimpan & histori Solo/Grup",
+        saveProfile: "Simpan Profil",
+        errAmount: "Masukkan nominal angka bulat positif lebih dari Rp 0.",
+        errAmountHuge: "Nominal terlalu besar, periksa kembali angka Rupiah.",
+        errFoodReq: "Nama makanan atau warung wajib diisi.",
+        errBudgetMin: "Masukkan batas bujet minimal Rp 5.000.",
+        errNameReq: "Nama panggilan wajib diisi minimal 1 karakter.",
+        errMinMembers: "Minimal 2 anggota diperlukan untuk Group Poll.",
+        errDupMember: "Nama anggota sudah ada di daftar.",
+        errMaxPick: "Maksimal 2 pilihan per anggota.",
+        errMinPick: "Pilih minimal 1 tempat atau ketuk 'Terserah / Acak'.",
+        snackFavAdd: "Disimpan ke Favorit",
+        snackFavRem: "Dihapus dari Favorit",
+        snackDecSaved: "Keputusan disimpan ke Riwayat!",
+        snackExpSaved: "Pengeluaran berhasil dicatat!",
+        snackExpUpdated: "Pengeluaran diperbarui.",
+        snackExpDeleted: "Catatan pengeluaran dihapus.",
+        snackProfSaved: "Profil & batas bujet disimpan!",
+        snackTieDone: "Pemenang Tie-Breaker ditetapkan!"
+      },
+      en: {
+        panelTitle: "MOPO Visual Prototype",
+        panelSub: "Stage 3 Design • Approval Gate 2",
+        panelLangTheme: "Preview Language & Theme",
+        panelScreens: "Quick Jump — 9 Screens",
+        panelDemo: "Quick Test Shortcuts",
+        panelTieBtn: "Test Tie-Breaker",
+        panelResetBtn: "Reset Demo",
+        panelNote: "Standalone Stage 3 UI prototype (HTML/CSS/JS). Menu photos (Wikimedia Commons with offline SVG fallback) & Jogja TikTok review links are [DUMMY] preview samples. In the final Android APK, photos are bundled locally and swappable with Director's final dataset.",
+        light: "Light",
+        dark: "Dark",
+        scrNames: {
+          "SCR-01": "Onboarding & Local Profile",
+          "SCR-02": "Solo — Filter & Quick Pick",
+          "SCR-03": "Eatery Detail & Menu",
+          "SCR-04": "Group — Poll Setup",
+          "SCR-05": "Group — Pass-the-Phone Vote",
+          "SCR-06": "Group — Winner & Tie-Breaker",
+          "SCR-07": "Expenses & Budget Summary",
+          "SCR-08": "Favorites & Decision History",
+          "SCR-09": "Profile & Settings"
+        },
+        navSolo: "Solo",
+        navGroup: "Group",
+        navExpense: "Expenses",
+        navProfile: "Profile",
+        catAll: "All",
+        catSoupy: "Soupy",
+        catFried: "Fried",
+        catBoiled: "Boiled",
+        catGrilled: "Grilled",
+        catOther: "Other",
+        areaAll: "All DIY",
+        badgeOffline: "100% Offline",
+        badgeReal: "Real Price • No Mark-up",
+        badgeDummy: "[DUMMY]",
+        skip: "Skip",
+        save: "Save",
+        cancel: "Cancel",
+        delete: "Delete",
+        done: "Done",
+        undo: "Undo",
+        edit: "Edit",
+        onbTitle: "Not Sure What to Eat in Jogja?",
+        onbSub: "Decide where to eat fast & track your food spending — 100% offline on your phone.",
+        onbLang: "Choose Language / Pilih Bahasa",
+        onbName: "Local Nickname",
+        onbNamePh: "e.g., Rina",
+        onbBudget: "Daily Food Budget Limit (Rp)",
+        onbArea: "Pick 1 Default Campus / DIY Area",
+        onbCta: "Start Using MOPO",
+        onbNote: "No server login or Firebase. All data stays locally on your device.",
+        hiUser: "Hi",
+        budgetLeft: "Today's remaining budget",
+        budgetOver: "Today's budget exceeded by",
+        filterCat: "Food Category",
+        filterBudget: "Max Budget / Meal",
+        anyBudget: "Any Budget",
+        filterArea: "DIY Area & Sort",
+        sortNearest: "Nearest",
+        sortCheapest: "Cheapest",
+        quickPickTitle: "Pick For Me! (Quick Random)",
+        quickPickSub: "Solo decision in < 60s matching active filters",
+        quickPickSheet: "Quick Recommendation for You!",
+        reroll: "Pick Again",
+        viewDetail: "View Details",
+        pickAndLog: "Pick This & Log Expense",
+        pickOnly: "Pick This Place",
+        resultCount: "Jogja Picks",
+        spotsUnit: "spots",
+        reviewsUnit: "Social Reviews",
+        emptyHomeTitle: "No spots match your current filters",
+        emptyHomeDesc: "Try raising your budget limit or picking another Jogja area.",
+        resetFilter: "Reset Filters",
+        raiseBudget: "Budget +Rp 10k",
+        detailTitle: "Eatery Details",
+        openHours: "Open",
+        priceRange: "Real price range",
+        menuSection: "Food Menu Choice Cards [DUMMY]",
+        menuHint: "Tap menu items to auto-sum your amount when logging expenses",
+        signature: "Signature",
+        reviewSection: "Jogja Food TikTok Reviews [DUMMY]",
+        reviewHint: "Tap any card to preview & open directly on TikTok",
+        reviewModalTitle: "Related TikTok Review [DUMMY]",
+        reviewModalDesc: "Tap the button below to open the real TikTok review directly in a new tab. In the native Android app (Kotlin/Compose), tapping opens the URL externally via Android Intent.ACTION_VIEW with zero API calls inside MOPO, and all dummy data can be swapped with the Director's final research.",
+        openSimulated: "Close",
+        tiktokBtn: "TikTok Review",
+        openOnTiktok: "Open Video on TikTok ↗",
+        groupTitle: "Group Poll (Pass-the-Phone)",
+        groupInfo: "Single-device offline relay! Each friend votes privately in turns. Reach agreement in < 3 min.",
+        groupRecent: "Recent Group Poll Sessions",
+        groupNewTitle: "Create New Group Poll",
+        groupSessionName: "Session / Event Name",
+        groupSessionPh: "e.g., Committee Lunch",
+        groupMembersLabel: "Group Members (2–12 people)",
+        groupMemberPh: "Type friend's name & tap +",
+        groupAddMember: "+ Add",
+        groupCountQuick: "Or quick-set member count:",
+        groupBudget: "Group Max Budget / Person",
+        groupCategories: "Group Category Filter",
+        groupCandidates: "Select 3–5 Candidate Eateries",
+        groupNeedCand: "Select at least 2 candidates (3–5 recommended) to start voting.",
+        groupStartBtn: "Start Pass-the-Phone Poll",
+        groupTurnOf: "of",
+        groupHandoffTop: "Pass the phone now to:",
+        groupHandoffDesc: "Previous voter's choices are saved and hidden to keep voting fair.",
+        groupReadyBtn: "Ready to Vote",
+        groupVotePrompt: "Pick 1 to 2 spots you'd love to eat at:",
+        groupSurprise: "Any / Surprise Me",
+        groupSubmitNext: "Submit & Pass to",
+        groupSubmitFinish: "Submit & See Winner",
+        groupCancelTitle: "Cancel Group Poll Session?",
+        groupCancelDesc: "Votes entered in this session will not be saved.",
+        groupKeepVoting: "Keep Voting",
+        groupYesCancel: "Yes, Cancel",
+        winnerTitle: "Group Poll Result",
+        winnerBanner: "GROUP POLL WINNER!",
+        winnerVotes: "members agreed",
+        winnerSaved: "Automatically saved to Decision History",
+        tieBanner: "IT'S A TIE! (Top Votes Tied)",
+        tieDesc: "Spin the fair tie-breaker or tap any tied spot to choose 1 winner.",
+        tieBtn: "Spin Tie-Breaker (Fair Random)",
+        voteBreakdown: "Vote Breakdown",
+        logMyExpense: "Log My Expense Here",
+        newPoll: "New Poll",
+        expTitle: "Food Expenses",
+        expEditBudget: "Edit Budget",
+        daily: "Daily",
+        weekly: "Weekly",
+        monthly: "Monthly",
+        totalDaily: "Today's Total Spending",
+        totalWeekly: "7-Day Total Spending",
+        totalMonthly: "Monthly Total Spending",
+        limitLabel: "Limit",
+        leftLabel: "Left",
+        statusSafe: "Your food budget is on track",
+        statusWarn: "Approaching your budget limit!",
+        statusOver: "Over budget by",
+        catBreakdown: "Spending by Category",
+        expListTitle: "Expense History",
+        entriesUnit: "entries",
+        fabAddExp: "Log Expense",
+        emptyExpTitle: "No food expenses logged yet",
+        emptyExpDesc: "Log every meal you buy so your pocket money stays under control.",
+        addExpTitle: "Log Food Expense",
+        editExpTitle: "Edit Food Expense",
+        amountLabel: "Amount Paid (Rp • Required)",
+        foodLabel: "Meal / Eatery Name (Required)",
+        foodPh: "e.g., Chicken Soto — Pogung Stall",
+        notesLabel: "Additional Notes (Optional)",
+        notesPh: "e.g., Extra iced tea + fritter",
+        sourceSolo: "Solo",
+        sourceGroup: "Group",
+        sourceManual: "Manual",
+        delExpTitle: "Delete Expense Entry?",
+        delExpDesc: "This record will be permanently deleted from local storage.",
+        favHistTitle: "Favorites & Decision History",
+        tabFavorites: "Favorites",
+        tabHistory: "Decision History",
+        clearAll: "Clear All",
+        emptyFavTitle: "No favorite spots yet",
+        emptyFavDesc: "Tap the heart icon in Solo to save your go-to eateries.",
+        exploreBtn: "Explore Eateries",
+        emptyHistTitle: "No decision history yet",
+        emptyHistDesc: "Try Solo Quick Pick or Group Poll to get started.",
+        logFromHist: "+ Log Expense",
+        loggedBadge: "Logged",
+        clearHistTitle: "Clear All Decision History?",
+        clearHistDesc: "All Solo & Group history will be deleted. Your food expenses stay safe.",
+        profTitle: "Profile & Settings",
+        profBadge: "100% Local / Offline — Jogja Dummy Data",
+        profFormTitle: "Edit Profile & Budget Limits",
+        profMonthly: "Monthly Budget Limit (Rp)",
+        profLangTitle: "Language Switcher (Real-time)",
+        profThemeTitle: "Theme Switcher",
+        profShortcutTitle: "Favorites & Decision History",
+        profShortcutSub: "View saved spots & Solo/Group logs",
+        saveProfile: "Save Profile",
+        errAmount: "Enter a positive whole number greater than Rp 0.",
+        errAmountHuge: "Amount is too large, please check your Rupiah figure.",
+        errFoodReq: "Meal or eatery name is required.",
+        errBudgetMin: "Enter a budget limit of at least Rp 5,000.",
+        errNameReq: "Nickname must be at least 1 character.",
+        errMinMembers: "At least 2 members are needed for a Group Poll.",
+        errDupMember: "Member name is already in the list.",
+        errMaxPick: "Maximum 2 picks per member.",
+        errMinPick: "Pick at least 1 spot or tap 'Any / Surprise Me'.",
+        snackFavAdd: "Saved to Favorites",
+        snackFavRem: "Removed from Favorites",
+        snackDecSaved: "Decision saved to History!",
+        snackExpSaved: "Expense saved successfully!",
+        snackExpUpdated: "Expense updated.",
+        snackExpDeleted: "Expense entry deleted.",
+        snackProfSaved: "Profile & budget limits saved!",
+        snackTieDone: "Tie-Breaker winner selected!"
+      }
+    };
+
+    const AREAS = [
+      "UGM / Pogung",
+      "Gejayan",
+      "Jakal",
+      "Seturan",
+      "UMY / Kasihan",
+      "Condongcatur",
+      "Malioboro / Kota"
+    ];
+
+    /* =====================================================================
+       3. DATASET 16 TEMPAT MAKAN YOGYAKARTA [DUMMY] (4 Kategori × 7 Area)
+       ===================================================================== */
+    const EATERIES = [
+      // --- BERKUAH (Soupy) ---
+      {
+        id: "e1",
+        name: "Warung Soto Pogung Sari [DUMMY]",
+        category: "soupy",
+        area: "UGM / Pogung",
+        address: "Jl. Pogung Baru Blok C, Sleman",
+        distKm: 0.5,
+        minPrice: 10000,
+        maxPrice: 17000,
+        avgPrice: 12000,
+        hours: "06:30 – 16:00 WIB",
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Soto_ayam.JPG/500px-Soto_ayam.JPG",
+        menus: [
+          { id: "m1a", name: "Soto Ayam Kampung", price: 12000, sig: true, desc: "Kuah bening hangat, porsi pas mahasiswa", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Soto_ayam.JPG/500px-Soto_ayam.JPG" },
+          { id: "m1b", name: "Soto Daging Sapi", price: 16000, sig: false, desc: "Potongan daging empuk + nasi hangat", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Soto_Ayam_Kudus.jpg/500px-Soto_Ayam_Kudus.jpg" },
+          { id: "m1c", name: "Tempe Garit + Es Teh Kampul", price: 5000, sig: false, desc: "Pendamping hemat favorit sarapan", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Mendoan.jpg/500px-Mendoan.jpg" }
+        ],
+        reviews: [
+          { platform: "TikTok", handle: "@foodandtraveljogja", note: "Review soto ayam kampung populer Jogja", url: "https://www.tiktok.com/@foodandtraveljogja/photo/7634384151638035730" },
+          { platform: "TikTok", handle: "@aasslliiinaa", note: "Review sarapan soto segar khas Jogja", url: "https://www.tiktok.com/@aasslliiinaa/photo/7690229449102494983" }
+        ]
+      },
+      {
+        id: "e2",
+        name: "Bakso Kuah Panas Gejayan [DUMMY]",
+        category: "soupy",
+        area: "Gejayan",
+        address: "Gg. Alamanda, Jl. Affandi (Gejayan)",
+        distKm: 1.1,
+        minPrice: 13000,
+        maxPrice: 22000,
+        avgPrice: 17000,
+        hours: "10:00 – 21:00 WIB",
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Bakso_Indonesian_Meatball_Soup_from_Solo.jpg/500px-Bakso_Indonesian_Meatball_Soup_from_Solo.jpg",
+        menus: [
+          { id: "m2a", name: "Bakso Urat Komplit", price: 17000, sig: true, desc: "Kuah kaldu sapi gurih + tahu bakso", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Bakso_Indonesian_Meatball_Soup_from_Solo.jpg/500px-Bakso_Indonesian_Meatball_Soup_from_Solo.jpg" },
+          { id: "m2b", name: "Mie Ayam Bakso", price: 15000, sig: false, desc: "Topping ayam kecap melimpah", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Mie_Ayam_Ekstra_Telur_Bakso.jpg/500px-Mie_Ayam_Ekstra_Telur_Bakso.jpg" },
+          { id: "m2c", name: "Es Jeruk Peras", price: 5000, sig: false, desc: "Segar tanpa pemanis buatan", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Orange_juice_without_any_fruits.jpg/500px-Orange_juice_without_any_fruits.jpg" }
+        ],
+        reviews: [
+          { platform: "TikTok", handle: "@tamasyajogjaofficial", note: "Review bakso kuah gurih populer Jogja", url: "https://www.tiktok.com/@tamasyajogjaofficial/video/7467052331440360711" },
+          { platform: "TikTok", handle: "@putri.nswaaa", note: "Review bakso urat ramah mahasiswa area Gejayan", url: "https://notes.tiktok.com/@putri.nswaaa/7404550913471365649?region=id" }
+        ]
+      },
+      {
+        id: "e3",
+        name: "Soto Bening Jakal KM 6 [DUMMY]",
+        category: "soupy",
+        area: "Jakal",
+        address: "Jl. Kaliurang KM 6,5, Depok",
+        distKm: 2.3,
+        minPrice: 11000,
+        maxPrice: 19000,
+        avgPrice: 14000,
+        hours: "07:00 – 17:00 WIB",
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Soto_Kudus_nasi.JPG/500px-Soto_Kudus_nasi.JPG",
+        menus: [
+          { id: "m3a", name: "Soto Ayam Pisah", price: 14000, sig: true, desc: "Nasi terpisah, kuah rempah segar", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Soto_Kudus_nasi.JPG/500px-Soto_Kudus_nasi.JPG" },
+          { id: "m3b", name: "Sate Telur Puyuh & Perkedel", price: 6000, sig: false, desc: "Lauk tambahan harga riil warung", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Perkedel_kentang.JPG/500px-Perkedel_kentang.JPG" },
+          { id: "m3c", name: "Teh Hangat Gula Batu", price: 3000, sig: false, desc: "Manis pas khas Jogja", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/ES_TEH_MANIS.jpg/500px-ES_TEH_MANIS.jpg" }
+        ],
+        reviews: [
+          { platform: "TikTok", handle: "@susilowatiwiji.33", note: "Review soto bening legendaris khas Jogja", url: "https://www.tiktok.com/@susilowatiwiji.33/video/7702097429260143879" },
+          { platform: "TikTok", handle: "@yourganita281218", note: "Review soto bening & perkedel sarapan Jogja", url: "https://notes.tiktok.com/@yourganita281218/7614109219272327688?region=id" }
+        ]
+      },
+      {
+        id: "e4",
+        name: "Sop Iga & Rawon Kasihan [DUMMY]",
+        category: "soupy",
+        area: "UMY / Kasihan",
+        address: "Jl. Brawijaya Ringroad Barat, Kasihan",
+        distKm: 3.2,
+        minPrice: 16000,
+        maxPrice: 28000,
+        avgPrice: 22000,
+        hours: "09:00 – 20:30 WIB",
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Rawon_Setan.jpg/500px-Rawon_Setan.jpg",
+        menus: [
+          { id: "m4a", name: "Rawon Daging Empuk + Nasi", price: 22000, sig: true, desc: "Kluwek gurih + tauge pendek & sambal", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Rawon_Setan.jpg/500px-Rawon_Setan.jpg" },
+          { id: "m4b", name: "Sop Ayam Bening + Nasi", price: 16000, sig: false, desc: "Sayur wortel kentang segar", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Qi_Guoji.jpg/500px-Qi_Guoji.jpg" },
+          { id: "m4c", name: "Kerupuk Udang + Es Teh", price: 5000, sig: false, desc: "Pelengkap renyah", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Kerupuk_dalam_kaleng.jpg/500px-Kerupuk_dalam_kaleng.jpg" }
+        ],
+        reviews: [
+          { platform: "TikTok", handle: "@sotorawonhjhermin", note: "Review rawon daging kuah pekat khas Bantul/Jogja", url: "https://www.tiktok.com/@sotorawonhjhermin/video/7655939163962838290" }
+        ]
+      },
+
+      // --- GORENGAN (Fried) ---
+      {
+        id: "e5",
+        name: "Penyetan Sambal Pogung [DUMMY]",
+        category: "fried",
+        area: "UGM / Pogung",
+        address: "Jl. Pogung Dalangan No. 18, Sleman",
+        distKm: 0.7,
+        minPrice: 12000,
+        maxPrice: 21000,
+        avgPrice: 16000,
+        hours: "10:00 – 22:00 WIB",
+        img: "https://upload.wikimedia.org/wikipedia/commons/2/24/Ayam_geprek.png",
+        menus: [
+          { id: "m5a", name: "Ayam Geprek Sambal Bawang", price: 16000, sig: true, desc: "Ambil nasi & sambal sesuai selera", img: "https://upload.wikimedia.org/wikipedia/commons/2/24/Ayam_geprek.png" },
+          { id: "m5b", name: "Telur Dadar Krispi + Nasi", price: 12000, sig: false, desc: "Pilihan tanggal tua ramah dompet", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Blond_unbrowned_omelet_with_mushrooms_and_herbs.jpg/500px-Blond_unbrowned_omelet_with_mushrooms_and_herbs.jpg" },
+          { id: "m5c", name: "Tahu Tempe Penyet", price: 6000, sig: false, desc: "Sambal tomat segar ulek dadakan", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Ayam_penyet.JPG/500px-Ayam_penyet.JPG" }
+        ],
+        reviews: [
+          { platform: "TikTok", handle: "@awliapra", note: "Review ayam geprek & kuliner mahasiswa area Pogung", url: "https://notes.tiktok.com/@awliapra/7394388163982311952?region=id" }
+        ]
+      },
+      {
+        id: "e6",
+        name: "Nasi Goreng Wajan Seturan [DUMMY]",
+        category: "fried",
+        area: "Seturan",
+        address: "Jl. Seturan Raya No. 42, Depok",
+        distKm: 2.0,
+        minPrice: 14000,
+        maxPrice: 24000,
+        avgPrice: 18000,
+        hours: "17:00 – 23:30 WIB",
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Nasi_Goreng_Breakfast_in_Solo.JPG/500px-Nasi_Goreng_Breakfast_in_Solo.JPG",
+        menus: [
+          { id: "m6a", name: "Nasi Goreng Jawa Spesial", price: 18000, sig: true, desc: "Aroma wajan besi + ayam suwir & telur", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Nasi_Goreng_Breakfast_in_Solo.JPG/500px-Nasi_Goreng_Breakfast_in_Solo.JPG" },
+          { id: "m6b", name: "Magelangan Pedas", price: 17000, sig: false, desc: "Perpaduan nasi & mie goreng porsi besar", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Mi_Goreng_GM.jpg/500px-Mi_Goreng_GM.jpg" },
+          { id: "m6c", name: "Es Teh Manis Jumbo", price: 4000, sig: false, desc: "Segar peneman makan malam", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/ES_TEH_MANIS.jpg/500px-ES_TEH_MANIS.jpg" }
+        ],
+        reviews: [
+          { platform: "TikTok", handle: "@citrapuspa11", note: "Review nasi goreng Jawa & kuliner malam Seturan Jogja", url: "https://www.tiktok.com/@citrapuspa11/photo/7603323457207815442" }
+        ]
+      },
+      {
+        id: "e7",
+        name: "Ayam Kremes Condongcatur [DUMMY]",
+        category: "fried",
+        area: "Condongcatur",
+        address: "Jl. Nusa Indah, Condongcatur",
+        distKm: 1.8,
+        minPrice: 15000,
+        maxPrice: 25000,
+        avgPrice: 19000,
+        hours: "09:30 – 21:00 WIB",
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Ayam_Goreng_Kremes.jpg/500px-Ayam_Goreng_Kremes.jpg",
+        menus: [
+          { id: "m7a", name: "Paket Ayam Kremes + Lalapan", price: 19000, sig: true, desc: "Kremesan renyah gurih + sambal terasi", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Ayam_Goreng_Kremes.jpg/500px-Ayam_Goreng_Kremes.jpg" },
+          { id: "m7b", name: "Lele Goreng Kremes + Nasi", price: 15000, sig: false, desc: "Lele garing bebas amis", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Pecel_Lele_1.JPG/500px-Pecel_Lele_1.JPG" },
+          { id: "m7c", name: "Kol Goreng Renyah", price: 5000, sig: false, desc: "Lauk pendamping favorit grup", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Ayam_Goreng_Lalapan_Komplit.jpg/500px-Ayam_Goreng_Lalapan_Komplit.jpg" }
+        ],
+        reviews: [
+          { platform: "TikTok", handle: "@arameong", note: "Review ayam goreng kremes renyah khas Jogja", url: "https://www.tiktok.com/@arameong/photo/7670526752879365384" },
+          { platform: "TikTok", handle: "@miraangguns", note: "Review paket ayam kremes & sambal bawang Jogja", url: "https://notes.tiktok.com/@miraangguns/7599622984269152786?region=id" }
+        ]
+      },
+      {
+        id: "e8",
+        name: "Pecel Lele Malioboro Selatan [DUMMY]",
+        category: "fried",
+        area: "Malioboro / Kota",
+        address: "Jl. Pajeksan, Area Malioboro",
+        distKm: 3.8,
+        minPrice: 14000,
+        maxPrice: 26000,
+        avgPrice: 17000,
+        hours: "16:30 – 23:00 WIB",
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Pecel_Lele_1.JPG/500px-Pecel_Lele_1.JPG",
+        menus: [
+          { id: "m8a", name: "Lele Goreng Sambal Terasi + Nasi", price: 16000, sig: true, desc: "Harga riil lokal tertera jelas", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Pecel_Lele_1.JPG/500px-Pecel_Lele_1.JPG" },
+          { id: "m8b", name: "Ayam Goreng Kampung + Nasi", price: 23000, sig: false, desc: "Bumbu ungkep meresap", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Ayam_Goreng_Lalapan_Komplit.jpg/500px-Ayam_Goreng_Lalapan_Komplit.jpg" },
+          { id: "m8c", name: "Cah Kangkung Terasi", price: 9000, sig: false, desc: "Masak panas langsung saji", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Tahu_isi_goreng_plus_cabe_rawit.jpg/500px-Tahu_isi_goreng_plus_cabe_rawit.jpg" }
+        ],
+        reviews: [
+          { platform: "TikTok", handle: "@yoursun_3", note: "Review pecel lele enak & sambal ulek Jogja", url: "https://www.tiktok.com/@yoursun_3/video/7551801728543378699" },
+          { platform: "TikTok", handle: "@elfirakh", note: "Review pecel lele favorit mahasiswa Jogja", url: "https://notes.tiktok.com/@elfirakh/7663348736324502034?region=id" }
+        ]
+      },
+
+      // --- REBUSAN (Boiled) ---
+      {
+        id: "e9",
+        name: "Warmindo Rebusan Pogung [DUMMY]",
+        category: "boiled",
+        area: "UGM / Pogung",
+        address: "Jl. Pogung Rejo, Sleman",
+        distKm: 0.4,
+        minPrice: 9000,
+        maxPrice: 16000,
+        avgPrice: 12000,
+        hours: "24 Jam",
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Indomie_Kuah_Soto_Mie_%28dgn_telur%29.png/500px-Indomie_Kuah_Soto_Mie_%28dgn_telur%29.png",
+        menus: [
+          { id: "m9a", name: "Mie Rebus Telur Sawi", price: 12000, sig: true, desc: "Cepat saji 5 menit, pas jeda kuliah", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Indomie_Kuah_Soto_Mie_%28dgn_telur%29.png/500px-Indomie_Kuah_Soto_Mie_%28dgn_telur%29.png" },
+          { id: "m9b", name: "Nasi Sayur Sop + Telur Rebus", price: 13000, sig: false, desc: "Menu ringan rendah minyak", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Mie_Rebus_Jawa.jpg/500px-Mie_Rebus_Jawa.jpg" },
+          { id: "m9c", name: "Teh Tarik Hangat", price: 5000, sig: false, desc: "Minuman favorit begadang tugas", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Teh_Tarik.jpg/500px-Teh_Tarik.jpg" }
+        ],
+        reviews: [
+          { platform: "TikTok", handle: "@jogjavlog", note: "Review mie rebus / mie godog kuah hangat khas Jogja", url: "https://notes.tiktok.com/@jogjavlog/7467486983800324626?region=id" },
+          { platform: "TikTok", handle: "TikTok Kuliner", note: "Kumpulan review warmindo viral favorit mahasiswa", url: "https://notes.tiktok.com/experience/warmindo-viral?region=id" }
+        ]
+      },
+      {
+        id: "e10",
+        name: "Pecel Sayur & Rebusan Gejayan [DUMMY]",
+        category: "boiled",
+        area: "Gejayan",
+        address: "Jl. Moses Gatotkaca, Gejayan",
+        distKm: 1.3,
+        minPrice: 10000,
+        maxPrice: 18000,
+        avgPrice: 13000,
+        hours: "06:00 – 15:00 WIB",
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Nasi_Pecel_Surabaya.jpg/500px-Nasi_Pecel_Surabaya.jpg",
+        menus: [
+          { id: "m10a", name: "Nasi Pecel Sayur + Telur Rebus", price: 13000, sig: true, desc: "Bumbu kacang gurih + sayur rebus segar", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Nasi_Pecel_Surabaya.jpg/500px-Nasi_Pecel_Surabaya.jpg" },
+          { id: "m10b", name: "Gado-Gado Lontong", price: 15000, sig: false, desc: "Sehat, mengenyangkan, tanpa gorengan berat", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Gado_gado.jpg/500px-Gado_gado.jpg" },
+          { id: "m10c", name: "Wedang Jahe Gula Jawa", price: 4000, sig: false, desc: "Hangat alami", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Ginger_tea-01.jpg/500px-Ginger_tea-01.jpg" }
+        ],
+        reviews: [
+          { platform: "TikTok", handle: "@mamaeoci71", note: "Review nasi pecel sayur legendaris dekat Gejayan/UGM", url: "https://notes.tiktok.com/@mamaeoci71/7509702859047322129?region=id" },
+          { platform: "TikTok", handle: "@menu.makan.jogja", note: "Review sarapan nasi pecel sayur khas Jogja", url: "https://notes.tiktok.com/@menu.makan.jogja/7638620099552821768?region=id" }
+        ]
+      },
+      {
+        id: "e11",
+        name: "Gudeg Basah & Krecek Kota [DUMMY]",
+        category: "boiled",
+        area: "Malioboro / Kota",
+        address: "Jl. Wijilan Gang II, Yogyakarta",
+        distKm: 3.5,
+        minPrice: 15000,
+        maxPrice: 28000,
+        avgPrice: 19000,
+        hours: "07:00 – 20:00 WIB",
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Nasi_Gudeg.jpg/500px-Nasi_Gudeg.jpg",
+        menus: [
+          { id: "m11a", name: "Nasi Gudeg Telur Krecek", price: 19000, sig: true, desc: "Gudeg basah areh gurih + sambal krecek", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Nasi_Gudeg.jpg/500px-Nasi_Gudeg.jpg" },
+          { id: "m11b", name: "Bubur Gudeg Ayam Suwir", price: 15000, sig: false, desc: "Lembut & manis seimbang", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Krecek_Yogyakarta.jpg/500px-Krecek_Yogyakarta.jpg" },
+          { id: "m11c", name: "Es Beras Kencur", price: 6000, sig: false, desc: "Jamu segar tradisional", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Sebagian_Bahan_Baku_Jamu_Beras_Kencur.jpg/500px-Sebagian_Bahan_Baku_Jamu_Beras_Kencur.jpg" }
+        ],
+        reviews: [
+          { platform: "TikTok", handle: "@kawandapurnew", note: "Review gudeg basah & sambal goreng krecek Jogja", url: "https://www.tiktok.com/@kawandapurnew/video/7667918687097212178" }
+        ]
+      },
+      {
+        id: "e12",
+        name: "Warung Sayur Lodeh UMY [DUMMY]",
+        category: "boiled",
+        area: "UMY / Kasihan",
+        address: "Jl. Tamantirto, Kasihan, Bantul",
+        distKm: 3.0,
+        minPrice: 10000,
+        maxPrice: 17000,
+        avgPrice: 13000,
+        hours: "07:00 – 18:00 WIB",
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Sayur_lodeh.JPG/500px-Sayur_lodeh.JPG",
+        menus: [
+          { id: "m12a", name: "Nasi Sayur Lodeh + Telur Bacem", price: 13000, sig: true, desc: "Masakan rumahan hangat serba rebus/bacem", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Sayur_lodeh.JPG/500px-Sayur_lodeh.JPG" },
+          { id: "m12b", name: "Urap Sayur Komplit", price: 11000, sig: false, desc: "Kelapa parut bumbu kencur segar", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Urap.JPG/500px-Urap.JPG" },
+          { id: "m12c", name: "Es Tape Singkong", price: 5000, sig: false, desc: "Segar manis tradisional", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Peuyeum_for_sale_in_a_kiosk_in_West_Java.jpg/500px-Peuyeum_for_sale_in_a_kiosk_in_West_Java.jpg" }
+        ],
+        reviews: [
+          { platform: "TikTok", handle: "@ridwansyafirin", note: "Review sayur lodeh rumahan viral Jogja", url: "https://www.tiktok.com/@ridwansyafirin/video/7649942554045189394" },
+          { platform: "TikTok", handle: "@terdedie", note: "Review nasi sayur lodeh tradisional khas Jogja", url: "https://notes.tiktok.com/@terdedie/7496131618130674192?region=id" }
+        ]
+      },
+
+      // --- BAKARAN (Grilled) ---
+      {
+        id: "e13",
+        name: "Angkringan Bakaran Jakal [DUMMY]",
+        category: "grilled",
+        area: "Jakal",
+        address: "Jl. Kaliurang KM 5,8, Sleman",
+        distKm: 1.9,
+        minPrice: 10000,
+        maxPrice: 20000,
+        avgPrice: 15000,
+        hours: "16:00 – 23:30 WIB",
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Nasi_Bakar_Ayam.JPG/500px-Nasi_Bakar_Ayam.JPG",
+        menus: [
+          { id: "m13a", name: "Nasi Bakar Tuna Kemangi", price: 15000, sig: true, desc: "Wangi daun pisang + sambal teri", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Nasi_Bakar_Ayam.JPG/500px-Nasi_Bakar_Ayam.JPG" },
+          { id: "m13b", name: "Paket 4 Sate Angkringan Bakar", price: 12000, sig: false, desc: "Oles kecap pedas manis arang", img: "https://upload.wikimedia.org/wikipedia/commons/5/55/ANGKRINGAN_PAK_BAGONG.jpg" },
+          { id: "m13c", name: "Wedang Uwuh Hangat", price: 6000, sig: false, desc: "Rempah khas Jogja", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Wedang_Uwuh_Jawa.jpg/500px-Wedang_Uwuh_Jawa.jpg" }
+        ],
+        reviews: [
+          { platform: "TikTok", handle: "@kolyaricebowljogja", note: "Review nasi bakar kemangi wangi khas Jogja", url: "https://www.tiktok.com/@kolyaricebowljogja/video/7556176833092341003" }
+        ]
+      },
+      {
+        id: "e14",
+        name: "Sate Ayam Bakar Seturan [DUMMY]",
+        category: "grilled",
+        area: "Seturan",
+        address: "Jl. Kledokan, Seturan, Sleman",
+        distKm: 2.2,
+        minPrice: 17000,
+        maxPrice: 30000,
+        avgPrice: 22000,
+        hours: "15:00 – 22:30 WIB",
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Sate_ayam-1.JPG/500px-Sate_ayam-1.JPG",
+        menus: [
+          { id: "m14a", name: "Sate Ayam Kecap (10 Tusuk) + Nasi", price: 22000, sig: true, desc: "Daging tebal bumbu kacang/kecap", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Sate_ayam-1.JPG/500px-Sate_ayam-1.JPG" },
+          { id: "m14b", name: "Sate Kulit Bakar Pedas", price: 18000, sig: false, desc: "Bakar arang renyah smokey", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Sate_Ayam_Al-Huda_Jember.jpg/500px-Sate_Ayam_Al-Huda_Jember.jpg" },
+          { id: "m14c", name: "Es Jeruk Segar", price: 5000, sig: false, desc: "Penyeimbang rasa bakaran", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Orange_juice_without_any_fruits.jpg/500px-Orange_juice_without_any_fruits.jpg" }
+        ],
+        reviews: [
+          { platform: "TikTok", handle: "@favelist.id", note: "Review sate ayam bakar populer Jogja", url: "https://www.tiktok.com/@favelist.id/video/7275619410633641222" }
+        ]
+      },
+      {
+        id: "e15",
+        name: "Ikan Bakar Hemat Condongcatur [DUMMY]",
+        category: "grilled",
+        area: "Condongcatur",
+        address: "Jl. Anggajaya, Condongcatur",
+        distKm: 1.7,
+        minPrice: 18000,
+        maxPrice: 32000,
+        avgPrice: 24000,
+        hours: "11:00 – 21:30 WIB",
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Gurame_bakar_kecap_1.JPG/500px-Gurame_bakar_kecap_1.JPG",
+        menus: [
+          { id: "m15a", name: "Nila Bakar Madu + Nasi + Lalap", price: 24000, sig: true, desc: "Ikan segar bakar madu kecap", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Gurame_bakar_kecap_1.JPG/500px-Gurame_bakar_kecap_1.JPG" },
+          { id: "m15b", name: "Ayam Bakar Taliwang + Nasi", price: 21000, sig: false, desc: "Pedas gurih meresap", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Ayam_bakar_paha.jpg/500px-Ayam_bakar_paha.jpg" },
+          { id: "m15c", name: "Sambal Dabu & Es Teh", price: 6000, sig: false, desc: "Tambahan segar", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/ES_TEH_MANIS.jpg/500px-ES_TEH_MANIS.jpg" }
+        ],
+        reviews: [
+          { platform: "TikTok", handle: "@joe_fendy", note: "Review ikan bakar hemat favorit mahasiswa Jogja", url: "https://notes.tiktok.com/@joe_fendy/7505667340068356615?region=id" },
+          { platform: "TikTok", handle: "@elfirakh", note: "Review ikan nila bakar bumbu meresap Jogja", url: "https://notes.tiktok.com/@elfirakh/7663348736324502034?region=id" }
+        ]
+      },
+      {
+        id: "e16",
+        name: "Ayam Bakar Madu Gejayan [DUMMY]",
+        category: "grilled",
+        area: "Gejayan",
+        address: "Jl. Cenderawasih, Gejayan",
+        distKm: 1.0,
+        minPrice: 15000,
+        maxPrice: 25000,
+        avgPrice: 19000,
+        hours: "10:00 – 21:30 WIB",
+        img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Ayam_bakar_bumbu_rujak.jpg/500px-Ayam_bakar_bumbu_rujak.jpg",
+        menus: [
+          { id: "m16a", name: "Paket Ayam Bakar Madu + Nasi", price: 19000, sig: true, desc: "Bumbu manis gurih smokey + sambal terasi", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Ayam_bakar_bumbu_rujak.jpg/500px-Ayam_bakar_bumbu_rujak.jpg" },
+          { id: "m16b", name: "Tahu Tempe Bacem Bakar", price: 7000, sig: false, desc: "Oles kecap bakar harum", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Bacem_tahu.jpg/500px-Bacem_tahu.jpg" },
+          { id: "m16c", name: "Es Teh Kampul", price: 4000, sig: false, desc: "Teh jeruk nipis segar", img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/ES_TEH_MANIS.jpg/500px-ES_TEH_MANIS.jpg" }
+        ],
+        reviews: [
+          { platform: "TikTok", handle: "@jogjatreats", note: "Review ayam bakar gurih & bumbu meresap di Jogja", url: "https://www.tiktok.com/@jogjatreats/video/7372428613437550853" }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       4. APPLICATION STATE (100% Lokal di Memori Browser — Resettable)
+       ===================================================================== */
+    function createInitialState() {
+      return {
+        lang: "id",
+        theme: "light",
+        screen: "SCR-02",       // Default buka di SCR-02 agar Direktur langsung lihat layar utama
+        prevScreen: "SCR-02",
+        profile: {
+          name: "Rina",
+          area: "UGM / Pogung",
+          dailyBudget: 50000,
+          monthlyBudget: 1500000
+        },
+        profileDraft: {
+          name: "Rina",
+          area: "UGM / Pogung",
+          dailyBudget: "50000",
+          monthlyBudget: "1500000"
+        },
+        // SCR-02 Solo Filters
+        soloFilter: {
+          category: "all",
+          maxBudget: 0,          // 0 = semua bujet
+          area: "all",           // "all" atau salah satu dari AREAS
+          sort: "nearest"        // "nearest" | "cheapest"
+        },
+        // SCR-03 Detail State
+        selectedEateryId: "e1",
+        selectedMenuIds: [],
+        // SCR-04 / SCR-05 / SCR-06 Group Poll State
+        groupSetup: {
+          sessionName: "Makan Siang Panitia",
+          members: ["Andi", "Bela", "Candra", "Dina"],
+          memberDraft: "",
+          memberError: "",
+          maxBudget: 25000,
+          categories: ["soupy", "fried", "boiled", "grilled"],
+          candidateIds: ["e1", "e5", "e9", "e16"]
+        },
+        activePoll: null,        // { sessionName, members, candidateIds, currentIdx, phase: 'handoff'|'vote', tempPicks:[], votes:{}, voteError:'' }
+        pollResult: {
+          sessionName: "Makan Siang Panitia",
+          membersCount: 4,
+          candidateIds: ["e1", "e5", "e9", "e16"],
+          counts: { e1: 3, e5: 2, e9: 1, e16: 1 },
+          tiedIds: [],
+          winnerId: "e1",
+          tieResolvedBy: ""
+        },
+        groupSessionsHistory: [
+          {
+            id: "gs1",
+            sessionName: "Rapat Himpunan [DUMMY]",
+            daysAgo: 1,
+            time: "18:30",
+            membersCount: 5,
+            winnerId: "e5",
+            winnerVotes: 4,
+            counts: { e5: 4, e1: 2, e13: 1 },
+            candidateIds: ["e5", "e1", "e13"]
+          }
+        ],
+        // SCR-07 Expenses State (4 contoh awal [DUMMY] agar Harian/Mingguan/Bulanan hidup)
+        expensePeriod: "daily",  // "daily" | "weekly" | "monthly"
+        expenses: [
+          { id: "ex1", title: "Soto Ayam Kampung — Warung Soto Pogung Sari [DUMMY]", amount: 12000, category: "soupy", source: "solo", daysAgo: 0, time: "12:15", note: "Tambah es teh" },
+          { id: "ex2", title: "Ayam Geprek — Penyetan Sambal Pogung [DUMMY]", amount: 16000, category: "fried", source: "group", daysAgo: 0, time: "18:10", note: "Makan bareng panitia" },
+          { id: "ex3", title: "Mie Rebus Telur Sawi — Warmindo Pogung [DUMMY]", amount: 12000, category: "boiled", source: "manual", daysAgo: 0, time: "07:45", note: "Sarapan sebelum kelas" },
+          { id: "ex4", title: "Nasi Bakar Tuna — Angkringan Jakal [DUMMY]", amount: 19000, category: "grilled", source: "solo", daysAgo: 2, time: "19:20", note: "Plus wedang uwuh" },
+          { id: "ex5", title: "Nasi Gudeg Krecek — Gudeg Kota [DUMMY]", amount: 25000, category: "boiled", source: "manual", daysAgo: 9, time: "13:00", note: "Akhir pekan" }
+        ],
+        // SCR-08 Favorites & Decision History
+        favorites: ["e1", "e5"],
+        favHistTab: "favorites", // "favorites" | "history"
+        decisionHistory: [
+          { id: "dh1", mode: "group", eateryId: "e5", label: "Rapat Himpunan", daysAgo: 1, time: "18:30", logged: true },
+          { id: "dh2", mode: "solo", eateryId: "e1", label: "Solo Quick Pick", daysAgo: 0, time: "12:10", logged: true },
+          { id: "dh3", mode: "solo", eateryId: "e13", label: "Solo", daysAgo: 2, time: "19:00", logged: false }
+        ],
+        // Modals, Dialogs, Snackbar
+        modal: null,             // { type: 'quickPick'|'expenseForm'|'reviewPreview'|'editBudget'|'confirmDialog', data: ... }
+        snackbar: null,          // { text, actionLabel?, onAction? }
+        lastQuickPickId: null,
+        onboardingError: "",
+        profileError: ""
+      };
+    }
+
+    let state = createInitialState();
+    let snackTimer = null;
+    let lastRenderedScreen = null;
+
+    /* =====================================================================
+       5. HELPER UTILITIES
+       ===================================================================== */
+    function formatDayTime(daysAgo, time) {
+      const dayTxt = daysAgo === 0
+        ? (state.lang === "id" ? "Hari ini" : "Today")
+        : daysAgo === 1
+          ? (state.lang === "id" ? "Kemarin" : "Yesterday")
+          : (state.lang === "id" ? `${daysAgo} hari lalu` : `${daysAgo}d ago`);
+      return `${dayTxt} • ${time || "12:30"}`;
+    }
+
+    function syncProfileDraft() {
+      state.profileDraft = {
+        name: state.profile.name,
+        area: state.profile.area,
+        dailyBudget: String(state.profile.dailyBudget),
+        monthlyBudget: String(state.profile.monthlyBudget)
+      };
+    }
+    function t(key) {
+      return TEXT[state.lang][key] || key;
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatRp(num) {
+      const n = Math.round(Number(num) || 0);
+      const sep = state.lang === "id" ? "." : ",";
+      return "Rp " + Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+    }
+
+    function formatDist(km) {
+      const s = Number(km).toFixed(1);
+      return (state.lang === "id" ? s.replace(".", ",") : s) + " km";
+    }
+
+    function getCatMeta(cat) {
+      const map = {
+        soupy:   { label: t("catSoupy"),   cls: "cat-soupy",   icon: ICONS.bowl },
+        fried:   { label: t("catFried"),   cls: "cat-fried",   icon: ICONS.fried },
+        boiled:  { label: t("catBoiled"),  cls: "cat-boiled",  icon: ICONS.boiled },
+        grilled: { label: t("catGrilled"), cls: "cat-grilled", icon: ICONS.grilled },
+        other:   { label: t("catOther"),   cls: "cat-other",   icon: ICONS.other }
+      };
+      return map[cat] || map.other;
+    }
+
+    function renderFoodImg(url, alt, cat, cls) {
+      const meta = getCatMeta(cat);
+      const sizeCls = cls || "food-thumb-md";
+      return `
+        <div class="food-img-wrap ${meta.cls} ${sizeCls}">
+          <img class="food-img-el" src="${esc(url)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer"
+            onerror="this.style.display='none'; if(this.nextElementSibling){this.nextElementSibling.style.display='flex';}" />
+          <div class="food-img-fallback" aria-hidden="true">${meta.icon}</div>
+        </div>
+      `;
+    }
+
+    function getEatery(id) {
+      return EATERIES.find((e) => e.id === id) || EATERIES[0];
+    }
+
+    function getFilteredEateries() {
+      const f = state.soloFilter;
+      let list = EATERIES.filter((e) => {
+        if (f.category !== "all" && e.category !== f.category) return false;
+        if (f.area !== "all" && e.area !== f.area) return false;
+        if (f.maxBudget > 0 && e.minPrice > f.maxBudget) return false;
+        return true;
+      });
+      if (f.sort === "cheapest") {
+        list.sort((a, b) => a.avgPrice - b.avgPrice);
+      } else {
+        list.sort((a, b) => a.distKm - b.distKm);
+      }
+      return list;
+    }
+
+    function getExpensesByPeriod(period) {
+      const maxDays = period === "daily" ? 0 : period === "weekly" ? 6 : 30;
+      return state.expenses.filter((ex) => ex.daysAgo <= maxDays);
+    }
+
+    function getTodaySpent() {
+      return state.expenses
+        .filter((ex) => ex.daysAgo === 0)
+        .reduce((sum, ex) => sum + ex.amount, 0);
+    }
+
+    function showSnackbar(text, actionLabel, onAction) {
+      if (snackTimer) clearTimeout(snackTimer);
+      state.snackbar = { text, actionLabel: actionLabel || null, onAction: onAction || null };
+      render();
+      snackTimer = setTimeout(() => {
+        state.snackbar = null;
+        render();
+      }, 3400);
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      render();
+    }
+
+    function setTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      render();
+    }
+
+    function navigate(screenId) {
+      if (state.screen !== screenId) {
+        state.prevScreen = state.screen;
+      }
+      state.screen = screenId;
+      state.modal = null;
+      if (screenId === "SCR-09") {
+        syncProfileDraft();
+        state.profileError = "";
+      }
+      // Jika melompat ke SCR-05 tanpa sesi aktif, buat sesi siap pakai otomatis
+      if (screenId === "SCR-05" && !state.activePoll) {
+        startGroupPollSession(true);
+        return;
+      }
+      render();
+      const scroller = document.querySelector(".screen-scroll");
+      if (scroller) scroller.scrollTop = 0;
+    }
+
+    /* =====================================================================
+       6. BUSINESS ACTIONS (Interaktif 100%)
+       ===================================================================== */
+    function toggleFavorite(eateryId, ev) {
+      if (ev) ev.stopPropagation();
+      const idx = state.favorites.indexOf(eateryId);
+      if (idx >= 0) {
+        state.favorites.splice(idx, 1);
+        showSnackbar(t("snackFavRem"), t("undo"), () => {
+          if (!state.favorites.includes(eateryId)) state.favorites.push(eateryId);
+          state.snackbar = null;
+          render();
+        });
+      } else {
+        state.favorites.push(eateryId);
+        showSnackbar(t("snackFavAdd"));
+      }
+    }
+
+    function openDetail(eateryId) {
+      state.selectedEateryId = eateryId;
+      state.selectedMenuIds = [];
+      navigate("SCR-03");
+    }
+
+    function triggerQuickPick() {
+      const list = getFilteredEateries();
+      if (list.length === 0) return;
+      let pool = list.filter((e) => e.id !== state.lastQuickPickId);
+      if (pool.length === 0) pool = list;
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      state.lastQuickPickId = picked.id;
+      state.modal = { type: "quickPick", eateryId: picked.id };
+      render();
+    }
+
+    function recordDecision(mode, eateryId, label, logged) {
+      state.decisionHistory.unshift({
+        id: "dh_" + Date.now(),
+        mode,
+        eateryId,
+        label,
+        daysAgo: 0,
+        time: "12:30",
+        logged: !!logged
+      });
+    }
+
+    function openExpenseForm(prefill) {
+      const data = prefill || {};
+      state.screen = "SCR-07";
+      state.modal = {
+        type: "expenseForm",
+        editId: data.editId || null,
+        title: data.title || "",
+        amount: data.amount ? String(data.amount) : "",
+        category: data.category || "soupy",
+        source: data.source || "manual",
+        note: data.note || "",
+        historyId: data.historyId || null,
+        errors: {}
+      };
+      render();
+    }
+
+    function submitExpenseForm() {
+      const m = state.modal;
+      if (!m || m.type !== "expenseForm") return;
+      const rawTrim = String(m.amount || "").trim();
+      const isPositiveInt = /^\d+$/.test(rawTrim);
+      const parsed = isPositiveInt ? parseInt(rawTrim, 10) : 0;
+      const titleClean = (m.title || "").trim();
+      const errors = {};
+
+      if (!isPositiveInt || parsed <= 0) {
+        errors.amount = t("errAmount");
+      } else if (parsed > 50000000) {
+        errors.amount = t("errAmountHuge");
+      }
+      if (!titleClean) {
+        errors.title = t("errFoodReq");
+      }
+
+      if (Object.keys(errors).length > 0) {
+        m.errors = errors;
+        render();
+        return;
+      }
+
+      if (m.editId) {
+        const target = state.expenses.find((ex) => ex.id === m.editId);
+        if (target) {
+          target.title = titleClean;
+          target.amount = parsed;
+          target.category = m.category;
+          target.note = (m.note || "").trim();
+        }
+        state.modal = null;
+        showSnackbar(t("snackExpUpdated"));
+      } else {
+        state.expenses.unshift({
+          id: "ex_" + Date.now(),
+          title: titleClean,
+          amount: parsed,
+          category: m.category,
+          source: m.source || "manual",
+          daysAgo: 0,
+          time: "12:30",
+          note: (m.note || "").trim()
+        });
+        if (m.historyId) {
+          const dh = state.decisionHistory.find((d) => d.id === m.historyId);
+          if (dh) dh.logged = true;
+        }
+        state.modal = null;
+        state.expensePeriod = "daily";
+        showSnackbar(t("snackExpSaved"));
+      }
+    }
+
+    function askDeleteExpense(expId, ev) {
+      if (ev) ev.stopPropagation();
+      const item = state.expenses.find((ex) => ex.id === expId);
+      if (!item) return;
+      state.modal = {
+        type: "confirmDialog",
+        title: t("delExpTitle"),
+        desc: `"${item.title}" (${formatRp(item.amount)}) — ${t("delExpDesc")}`,
+        confirmLabel: t("delete"),
+        danger: true,
+        onConfirm: () => {
+          state.expenses = state.expenses.filter((ex) => ex.id !== expId);
+          state.modal = null;
+          showSnackbar(t("snackExpDeleted"));
+        }
+      };
+      render();
+    }
+
+    // --- Group Poll Actions ---
+    function getGroupEligibleEateries() {
+      const g = state.groupSetup;
+      return EATERIES.filter((e) => {
+        if (g.categories.length > 0 && !g.categories.includes(e.category)) return false;
+        if (g.maxBudget > 0 && e.minPrice > g.maxBudget) return false;
+        return true;
+      });
+    }
+
+    function startGroupPollSession(forceDefault) {
+      const g = state.groupSetup;
+      if (!forceDefault) {
+        if (g.members.length < 2) {
+          g.memberError = t("errMinMembers");
+          render();
+          return;
+        }
+        const validCands = g.candidateIds.filter((id) => EATERIES.some((e) => e.id === id));
+        if (validCands.length < 2) {
+          g.memberError = t("groupNeedCand");
+          render();
+          return;
+        }
+      }
+      g.memberError = "";
+      const members = g.members.length >= 2 ? [...g.members] : ["Andi", "Bela", "Candra", "Dina"];
+      const cands = g.candidateIds.length >= 2 ? [...g.candidateIds] : ["e1", "e5", "e9", "e16"];
+      state.activePoll = {
+        sessionName: (g.sessionName || "").trim() || (state.lang === "id" ? "Sesi Grup MOPO" : "MOPO Group Session"),
+        members,
+        candidateIds: cands,
+        currentIdx: 0,
+        phase: "handoff",
+        tempPicks: [],
+        votes: {},
+        voteError: ""
+      };
+      state.screen = "SCR-05";
+      state.modal = null;
+      render();
+    }
+
+    function submitCurrentMemberVote() {
+      const p = state.activePoll;
+      if (!p) return;
+      if (p.tempPicks.length === 0) {
+        p.voteError = t("errMinPick");
+        render();
+        return;
+      }
+      p.votes[p.members[p.currentIdx]] = [...p.tempPicks];
+      p.tempPicks = [];
+      p.voteError = "";
+
+      if (p.currentIdx + 1 < p.members.length) {
+        p.currentIdx += 1;
+        p.phase = "handoff";
+        render();
+      } else {
+        // Hitung hasil
+        const counts = {};
+        p.candidateIds.forEach((cid) => { counts[cid] = 0; });
+        Object.values(p.votes).forEach((picks) => {
+          picks.forEach((cid) => { counts[cid] = (counts[cid] || 0) + 1; });
+        });
+        const maxVote = Math.max(...Object.values(counts));
+        const leaders = Object.keys(counts).filter((cid) => counts[cid] === maxVote);
+
+        state.pollResult = {
+          sessionName: p.sessionName,
+          membersCount: p.members.length,
+          candidateIds: [...p.candidateIds],
+          counts,
+          tiedIds: leaders.length > 1 ? leaders : [],
+          winnerId: leaders.length === 1 ? leaders[0] : null,
+          tieResolvedBy: ""
+        };
+
+        if (leaders.length === 1) {
+          finalizeGroupWinner(leaders[0], counts, p.sessionName, p.members.length, p.candidateIds);
+        }
+        state.activePoll = null;
+        state.screen = "SCR-06";
+        render();
+      }
+    }
+
+    function finalizeGroupWinner(winnerId, counts, sessionName, membersCount, candidateIds) {
+      const exists = state.groupSessionsHistory.some(
+        (s) => s.sessionName === sessionName && s.winnerId === winnerId && s.daysAgo === 0
+      );
+      if (!exists) {
+        state.groupSessionsHistory.unshift({
+          id: "gs_" + Date.now(),
+          sessionName,
+          daysAgo: 0,
+          time: "12:30",
+          membersCount,
+          winnerId,
+          winnerVotes: counts[winnerId] || 0,
+          counts: { ...counts },
+          candidateIds: [...candidateIds]
+        });
+        recordDecision("group", winnerId, sessionName, false);
+      }
+    }
+
+    function spinTieBreaker() {
+      const r = state.pollResult;
+      if (!r || !r.tiedIds || r.tiedIds.length < 2) return;
+      const chosen = r.tiedIds[Math.floor(Math.random() * r.tiedIds.length)];
+      r.winnerId = chosen;
+      r.tiedIds = [];
+      r.tieResolvedBy = state.lang === "id" ? "Undian Tie-Breaker Adil" : "Fair Tie-Breaker Draw";
+      finalizeGroupWinner(chosen, r.counts, r.sessionName, r.membersCount, r.candidateIds);
+      showSnackbar(t("snackTieDone"));
+    }
+
+    function demoTieBreaker() {
+      state.pollResult = {
+        sessionName: state.lang === "id" ? "Demo Seri Panitia [DUMMY]" : "Demo Committee Tie [DUMMY]",
+        membersCount: 4,
+        candidateIds: ["e1", "e5", "e13", "e16"],
+        counts: { e1: 2, e5: 2, e13: 1, e16: 1 },
+        tiedIds: ["e1", "e5"],
+        winnerId: null,
+        tieResolvedBy: ""
+      };
+      state.screen = "SCR-06";
+      state.modal = null;
+      render();
+    }
+
+    function resetDemoAll() {
+      const keepLang = state.lang;
+      const keepTheme = state.theme;
+      state = createInitialState();
+      state.lang = keepLang;
+      state.theme = keepTheme;
+      render();
+      showSnackbar(state.lang === "id" ? "Demo dikembalikan ke kondisi awal." : "Demo reset to initial state.");
+    }
+
+    /* =====================================================================
+       7. RENDER CONTROL PANEL (DESKTOP SIDEBAR)
+       ===================================================================== */
+    function renderControlPanel() {
+      const panel = document.getElementById("controlPanel");
+      const screenIds = ["SCR-01", "SCR-02", "SCR-03", "SCR-04", "SCR-05", "SCR-06", "SCR-07", "SCR-08", "SCR-09"];
+      panel.innerHTML = `
+        <div class="panel-brand">
+          <div class="brand-mark">${ICONS.bowl}</div>
+          <div>
+            <h1>${esc(t("panelTitle"))}</h1>
+            <p>${esc(t("panelSub"))}</p>
+          </div>
+        </div>
+        <div class="panel-badges">
+          <span class="badge badge-real">${esc(t("badgeOffline"))}</span>
+          <span class="badge badge-primary">Material 3 • Android 8+</span>
+        </div>
+
+        <div class="panel-section-title">${esc(t("panelLangTheme"))}</div>
+        <div class="panel-toggles">
+          <button class="ctrl-btn ${state.lang === "id" ? "active" : ""}" onclick="setLanguage('id')">ID • Indonesia</button>
+          <button class="ctrl-btn ${state.lang === "en" ? "active" : ""}" onclick="setLanguage('en')">EN • English</button>
+          <button class="ctrl-btn ${state.theme === "light" ? "active" : ""}" onclick="setTheme('light')">${ICONS.sun} ${esc(t("light"))}</button>
+          <button class="ctrl-btn ${state.theme === "dark" ? "active" : ""}" onclick="setTheme('dark')">${ICONS.moon} ${esc(t("dark"))}</button>
+        </div>
+
+        <div class="panel-section-title">${esc(t("panelScreens"))}</div>
+        <div class="screen-jump-list">
+          ${screenIds.map((id) => `
+            <button class="jump-btn ${state.screen === id ? "active" : ""}" onclick="navigate('${id}')">
+              <span class="jump-code">${id}</span>
+              <span>${esc(TEXT[state.lang].scrNames[id])}</span>
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="panel-section-title">${esc(t("panelDemo"))}</div>
+        <div class="panel-actions">
+          <button class="ctrl-btn" onclick="demoTieBreaker()">${ICONS.dice} ${esc(t("panelTieBtn"))}</button>
+          <button class="ctrl-btn" onclick="resetDemoAll()">${ICONS.reset} ${esc(t("panelResetBtn"))}</button>
+        </div>
+
+        <div class="panel-note">${esc(t("panelNote"))}</div>
+      `;
+    }
+
+    /* =====================================================================
+       8. RENDER 9 SCREENS INSIDE PHONE VIEWPORT
+       ===================================================================== */
+    function renderSCR01() {
+      const p = state.profile;
+      return `
+        <div class="topbar">
+          <div class="topbar-left">
+            <span class="badge badge-primary" style="font-size:13px;padding:5px 10px;">MOPO</span>
+          </div>
+          <button class="btn btn-text" onclick="navigate('SCR-02')">${esc(t("skip"))}</button>
+        </div>
+        <div class="screen-scroll">
+          <div class="pad stack" style="gap:16px;">
+            <div style="text-align:center;padding:8px 4px 0;">
+              <div class="brand-mark" style="width:58px;height:58px;border-radius:18px;margin:0 auto 12px;">${ICONS.bowl}</div>
+              <h2 class="t-h2">${esc(t("onbTitle"))}</h2>
+              <p class="t-muted" style="margin-top:6px;">${esc(t("onbSub"))}</p>
+            </div>
+
+            <div class="field">
+              <label class="field-label">${esc(t("onbLang"))}</label>
+              <div class="segmented">
+                <button class="seg-btn ${state.lang === "id" ? "active" : ""}" onclick="setLanguage('id')">Bahasa Indonesia</button>
+                <button class="seg-btn ${state.lang === "en" ? "active" : ""}" onclick="setLanguage('en')">English</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="onbNameInput">${esc(t("onbName"))}</label>
+              <div class="input-wrap">
+                <input id="onbNameInput" class="input-el" type="text" maxlength="30" placeholder="${esc(t("onbNamePh"))}" value="${esc(p.name)}" oninput="state.profile.name=this.value" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="onbBudgetInput">${esc(t("onbBudget"))}</label>
+              <div class="input-wrap ${state.onboardingError ? "error" : ""}">
+                <span class="input-prefix">Rp</span>
+                <input id="onbBudgetInput" class="input-el" type="number" min="5000" step="5000" value="${esc(p.dailyBudget)}" oninput="state.profile.dailyBudget=parseInt(this.value,10)||0; state.onboardingError='';" />
+              </div>
+              ${state.onboardingError ? `<span class="field-error">${esc(state.onboardingError)}</span>` : ""}
+              <div class="row-wrap" style="margin-top:4px;">
+                ${[30000, 50000, 75000].map((v) => `
+                  <button class="chip ${p.dailyBudget === v ? "active" : ""}" onclick="state.profile.dailyBudget=${v}; state.profile.monthlyBudget=${v * 30}; state.onboardingError=''; render();">Rp ${v / 1000}rb</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label">${esc(t("onbArea"))}</label>
+              <div class="row-wrap">
+                ${AREAS.map((a) => `
+                  <button class="chip ${p.area === a ? "active" : ""}" onclick="state.profile.area='${a}'; render();">${ICONS.pin} ${esc(a)}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-full" onclick="saveOnboarding()">${esc(t("onbCta"))}</button>
+            <p class="t-muted" style="text-align:center;">${esc(t("onbNote"))}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveOnboarding() {
+      if (!state.profile.dailyBudget || state.profile.dailyBudget < 5000) {
+        state.onboardingError = t("errBudgetMin");
+        render();
+        return;
+      }
+      if (!state.profile.name.trim()) state.profile.name = state.lang === "id" ? "Pengguna MOPO" : "MOPO User";
+      state.profile.monthlyBudget = Math.max(state.profile.monthlyBudget, state.profile.dailyBudget * 30);
+      state.onboardingError = "";
+      navigate("SCR-02");
+      showSnackbar(t("snackProfSaved"));
+    }
+
+    function renderSCR02() {
+      const f = state.soloFilter;
+      const list = getFilteredEateries();
+      const spentToday = getTodaySpent();
+      const limit = state.profile.dailyBudget;
+      const diff = limit - spentToday;
+      const ratio = limit > 0 ? spentToday / limit : 0;
+      const stripCls = ratio >= 1 ? "over" : ratio >= 0.75 ? "warn" : "";
+      const sliderVal = f.maxBudget > 0 ? f.maxBudget : 40000;
+
+      return `
+        <div class="topbar">
+          <div class="topbar-left">
+            <h1 class="topbar-title">${esc(t("hiUser"))}, ${esc(state.profile.name)}!</h1>
+          </div>
+          <div class="row" style="gap:2px;">
+            <button class="icon-btn" title="${esc(t("tabFavorites"))}" onclick="state.favHistTab='favorites'; navigate('SCR-08');">
+              ${state.favorites.length > 0 ? `<span style="color:#D8315B;">${ICONS.heartFill}</span>` : ICONS.heart}
+            </button>
+            <button class="icon-btn" title="${esc(t("tabHistory"))}" onclick="state.favHistTab='history'; navigate('SCR-08');">
+              ${ICONS.history}
+            </button>
+          </div>
+        </div>
+
+        <div class="screen-scroll">
+          <div class="pad stack">
+            <!-- Ringkasan Sisa Bujet Harian -->
+            <button class="budget-strip ${stripCls}" onclick="navigate('SCR-07')">
+              <span>
+                ${diff >= 0
+                  ? `${esc(t("budgetLeft"))}: ${formatRp(diff)} / ${formatRp(limit)}`
+                  : `${esc(t("budgetOver"))} ${formatRp(Math.abs(diff))}`}
+              </span>
+              ${ICONS.chevron}
+            </button>
+
+            <!-- Hero Quick Pick (< 60 detik) -->
+            <button id="soloQuickPickBtn" class="hero-pick" onclick="triggerQuickPick()" ${list.length === 0 ? "disabled" : ""}>
+              <div>
+                <div style="font-size:15.5px;font-weight:800;line-height:1.25;">${esc(t("quickPickTitle"))}</div>
+                <div style="font-size:12px;opacity:0.92;margin-top:3px;">${esc(t("quickPickSub"))}</div>
+              </div>
+              <div class="hero-icon-box">${ICONS.dice}</div>
+            </button>
+
+            <!-- Filter 1: Kategori Makanan -->
+            <div>
+              <p class="t-section">${esc(t("filterCat"))}</p>
+              <div class="scroll-row">
+                ${[
+                  { id: "all", label: t("catAll") },
+                  { id: "soupy", label: t("catSoupy") },
+                  { id: "fried", label: t("catFried") },
+                  { id: "boiled", label: t("catBoiled") },
+                  { id: "grilled", label: t("catGrilled") }
+                ].map((c) => `
+                  <button class="chip ${f.category === c.id ? "active" : ""}" onclick="state.soloFilter.category='${c.id}'; render();">${esc(c.label)}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <!-- Filter 2: Anggaran Presisi (Chip + Slider Halus Real-time) -->
+            <div class="card" style="padding:11px 12px;">
+              <div class="row-between" style="margin-bottom:6px;">
+                <span class="t-section" style="margin:0;">${esc(t("filterBudget"))}</span>
+                <span id="soloBudgetBadge" class="badge badge-primary">${f.maxBudget === 0 ? esc(t("anyBudget")) : "≤ " + formatRp(f.maxBudget)}</span>
+              </div>
+              <div class="scroll-row" style="margin-bottom:8px;">
+                ${[0, 15000, 20000, 25000, 35000].map((v) => `
+                  <button class="chip ${f.maxBudget === v ? "active" : ""}" onclick="state.soloFilter.maxBudget=${v}; render();">
+                    ${v === 0 ? esc(t("anyBudget")) : "≤ " + (v / 1000) + "rb"}
+                  </button>
+                `).join("")}
+              </div>
+              <input class="m3-slider" type="range" min="10000" max="40000" step="1000" value="${sliderVal}"
+                oninput="onSoloBudgetSliderInput(this.value)"
+                onchange="render()" />
+              <div class="row-between t-muted" style="font-size:10.5px;">
+                <span>Rp 10rb</span><span>Rp 25rb</span><span>${esc(t("anyBudget"))}</span>
+              </div>
+            </div>
+
+            <!-- Filter 3: Area DIY & Urutkan -->
+            <div>
+              <div class="row-between" style="margin-bottom:6px;">
+                <p class="t-section" style="margin:0;">${esc(t("filterArea"))}</p>
+                <div class="row" style="gap:4px;">
+                  <button class="chip ${f.sort === "nearest" ? "active" : ""}" style="min-height:28px;padding:3px 9px;font-size:11px;" onclick="state.soloFilter.sort='nearest'; render();">${esc(t("sortNearest"))}</button>
+                  <button class="chip ${f.sort === "cheapest" ? "active" : ""}" style="min-height:28px;padding:3px 9px;font-size:11px;" onclick="state.soloFilter.sort='cheapest'; render();">${esc(t("sortCheapest"))}</button>
+                </div>
+              </div>
+              <div class="scroll-row">
+                <button class="chip ${f.area === "all" ? "active" : ""}" onclick="state.soloFilter.area='all'; render();">${esc(t("areaAll"))}</button>
+                ${AREAS.map((a) => `
+                  <button class="chip ${f.area === a ? "active" : ""}" onclick="state.soloFilter.area='${a}'; render();">${esc(a)}</button>
+                `).join("")}
+              </div>
+            </div>
+
+            <!-- Daftar Kartu Tempat Makan Jogja [DUMMY] -->
+            <div id="soloCardsContainer" class="stack">
+              ${renderSoloCardsBlock(list)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSoloCardsBlock(list) {
+      const f = state.soloFilter;
+      return `
+        <div class="row-between">
+          <span class="t-sub">${esc(t("resultCount"))} (${list.length} ${esc(t("spotsUnit"))})</span>
+          <span class="badge badge-dummy">${esc(t("badgeDummy"))} Jogja</span>
+        </div>
+        ${list.length === 0 ? `
+          <div class="empty-box">
+            <div class="empty-icon">${ICONS.bowl}</div>
+            <p class="t-title">${esc(t("emptyHomeTitle"))}</p>
+            <p class="t-muted">${esc(t("emptyHomeDesc"))}</p>
+            <div class="row-wrap" style="justify-content:center;margin-top:4px;">
+              <button class="btn btn-primary btn-sm" onclick="state.soloFilter={category:'all',maxBudget:0,area:'all',sort:'nearest'}; render();">${esc(t("resetFilter"))}</button>
+              ${f.maxBudget > 0 ? `<button class="btn btn-outline btn-sm" onclick="state.soloFilter.maxBudget=${f.maxBudget + 10000 >= 40000 ? 0 : f.maxBudget + 10000}; render();">${esc(t("raiseBudget"))}</button>` : ""}
+            </div>
+          </div>
+        ` : list.map((e) => renderEateryCard(e)).join("")}
+      `;
+    }
+
+    function onSoloBudgetSliderInput(val) {
+      const num = Number(val);
+      state.soloFilter.maxBudget = num >= 40000 ? 0 : num;
+      const badge = document.getElementById("soloBudgetBadge");
+      if (badge) {
+        badge.textContent = state.soloFilter.maxBudget === 0 ? t("anyBudget") : "≤ " + formatRp(state.soloFilter.maxBudget);
+      }
+      const list = getFilteredEateries();
+      const box = document.getElementById("soloCardsContainer");
+      if (box) box.innerHTML = renderSoloCardsBlock(list);
+      const qp = document.getElementById("soloQuickPickBtn");
+      if (qp) qp.disabled = list.length === 0;
+    }
+
+    function renderEateryCard(e) {
+      const cat = getCatMeta(e.category);
+      const isFav = state.favorites.includes(e.id);
+      const sigMenu = e.menus[0];
+      return `
+        <div class="card card-clickable" onclick="openDetail('${e.id}')">
+          <div class="row" style="align-items:flex-start;gap:11px;">
+            ${renderFoodImg(e.img, e.name, e.category, "food-thumb-lg")}
+            <div style="flex:1;min-width:0;">
+              <div class="row-between" style="align-items:flex-start;gap:4px;">
+                <p class="t-title" style="font-size:14px;">${esc(e.name)}</p>
+                <button class="icon-btn ${isFav ? "fav-active" : ""}" style="width:34px;height:34px;min-width:34px;margin:-6px -8px 0 0;" onclick="toggleFavorite('${e.id}', event)" aria-label="Favorite">
+                  ${isFav ? ICONS.heartFill : ICONS.heart}
+                </button>
+              </div>
+              <p class="t-muted" style="margin-top:2px;">
+                <span class="badge ${cat.cls}" style="padding:2px 6px;font-size:10.5px;">${esc(cat.label)}</span>
+                &nbsp;• ${formatDist(e.distKm)} • ${esc(e.area)}
+              </p>
+              <p class="t-body" style="margin-top:5px;font-size:12.5px;font-weight:600;">
+                ${esc(sigMenu.name)} — <span style="color:var(--md-primary);">${formatRp(sigMenu.price)}</span>
+              </p>
+              <div class="row-wrap" style="margin-top:7px;gap:6px;align-items:center;">
+                <span class="badge badge-real">${esc(t("badgeReal"))}</span>
+                <button class="tiktok-chip" onclick="openReviewModal('${e.id}', 0, event)">
+                  ${ICONS.tiktok} ${esc(t("tiktokBtn"))} (${e.reviews.length})
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSCR03() {
+      const e = getEatery(state.selectedEateryId);
+      const cat = getCatMeta(e.category);
+      const isFav = state.favorites.includes(e.id);
+      const chosenMenus = e.menus.filter((m) => state.selectedMenuIds.includes(m.id));
+      const selectedSum = chosenMenus.reduce((s, m) => s + m.price, 0);
+      const logAmount = selectedSum > 0 ? selectedSum : e.avgPrice;
+      const logTitle = chosenMenus.length > 0
+        ? `${chosenMenus.map((m) => m.name).join(" + ")} — ${e.name}`
+        : `${e.menus[0].name} — ${e.name}`;
+
+      return `
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="icon-btn" onclick="navigate('${state.prevScreen === "SCR-03" ? "SCR-02" : state.prevScreen}')" aria-label="Back">${ICONS.back}</button>
+            <h1 class="topbar-title">${esc(t("detailTitle"))}</h1>
+          </div>
+          <button class="icon-btn ${isFav ? "fav-active" : ""}" onclick="toggleFavorite('${e.id}', event)" aria-label="Favorite">
+            ${isFav ? ICONS.heartFill : ICONS.heart}
+          </button>
+        </div>
+
+        <div class="screen-scroll">
+          <div class="pad stack">
+            <!-- Hero Foto Makanan Utama (dengan fallback offline) -->
+            <div class="detail-hero-box">
+              ${renderFoodImg(e.img, e.name, e.category, "food-hero")}
+              <div class="detail-hero-overlay">
+                <div class="row-between">
+                  <span class="badge ${cat.cls}">${esc(cat.label)}</span>
+                  <span class="badge badge-dummy">${esc(t("badgeDummy"))} Jogja</span>
+                </div>
+                <div class="row-between" style="color:#FFFFFF;font-size:12.5px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,0.6);">
+                  <span class="row" style="gap:4px;">${ICONS.pin} ${esc(e.area)}</span>
+                  <span>${formatDist(e.distKm)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h2 class="t-h2" style="font-size:19px;">${esc(e.name)}</h2>
+              <div class="row-wrap" style="margin-top:8px;">
+                <span class="badge ${cat.cls}">${esc(cat.label)}</span>
+                <span class="badge badge-real">${esc(t("badgeReal"))}</span>
+              </div>
+              <div class="stack" style="gap:5px;margin-top:10px;">
+                <p class="t-muted row">${ICONS.pin} ${esc(e.address)} (${esc(e.area)})</p>
+                <p class="t-muted row">${ICONS.clock} ${esc(t("openHours"))}: ${esc(e.hours)}</p>
+                <p class="t-body" style="font-weight:700;">${esc(t("priceRange"))}: ${formatRp(e.minPrice)} – ${formatRp(e.maxPrice)}</p>
+              </div>
+            </div>
+
+            <!-- Card Pilihan Menu Makanan [DUMMY] dengan Foto Masing-Masing -->
+            <div>
+              <p class="t-sub">${esc(t("menuSection"))}</p>
+              <p class="t-muted" style="margin:2px 0 8px;">${esc(t("menuHint"))}</p>
+              <div class="stack" style="gap:8px;">
+                ${e.menus.map((m) => {
+                  const sel = state.selectedMenuIds.includes(m.id);
+                  return `
+                    <div class="card card-clickable ${sel ? "card-selected" : ""}" style="padding:10px 11px;" onclick="toggleDetailMenu('${m.id}')">
+                      <div class="row" style="align-items:center;gap:10px;">
+                        ${renderFoodImg(m.img || e.img, m.name, e.category, "food-thumb-md")}
+                        <div style="flex:1;min-width:0;">
+                          <div class="row-between" style="align-items:flex-start;gap:6px;">
+                            <span class="t-sub" style="font-size:13px;">${esc(m.name)}</span>
+                            <span style="font-weight:800;font-size:13px;white-space:nowrap;">${formatRp(m.price)}</span>
+                          </div>
+                          <p class="t-muted" style="margin-top:3px;font-size:11.5px;${sel ? "color:inherit;opacity:0.85;" : ""}">${esc(m.desc)}</p>
+                          <div class="row" style="margin-top:4px;gap:6px;">
+                            ${m.sig ? `<span class="badge badge-primary" style="font-size:10px;">${esc(t("signature"))}</span>` : ""}
+                            ${sel ? `<span class="badge badge-safe" style="font-size:10px;">✓ ${state.lang === "id" ? "Dipilih" : "Selected"}</span>` : ""}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <!-- Link Review TikTok Kuliner Jogja [DUMMY] -->
+            <div>
+              <p class="t-sub">${esc(t("reviewSection"))}</p>
+              <p class="t-muted" style="margin:2px 0 8px;">${esc(t("reviewHint"))}</p>
+              <div class="stack" style="gap:8px;">
+                ${e.reviews.map((rv, idx) => `
+                  <div class="card card-clickable" style="padding:11px 12px;" onclick="openReviewModal('${e.id}', ${idx}, event)">
+                    <div class="row-between">
+                      <div style="min-width:0;">
+                        <div class="row" style="gap:6px;flex-wrap:wrap;">
+                          <span class="badge badge-tiktok">${ICONS.tiktok} ${esc(rv.platform)}</span>
+                          <span class="t-sub" style="font-size:12.5px;">${esc(rv.handle)}</span>
+                        </div>
+                        <p class="t-muted" style="margin-top:4px;">"${esc(rv.note)}"</p>
+                      </div>
+                      <span style="color:var(--md-primary);flex-shrink:0;">${ICONS.external}</span>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sticky-footer">
+          <button class="btn btn-outline" style="flex:1;font-size:12.5px;padding:8px 10px;" onclick="pickPlaceOnly('${e.id}')">${esc(t("pickOnly"))}</button>
+          <button class="btn btn-primary" style="flex:1.35;font-size:12.5px;padding:8px 10px;" onclick="pickAndLogCurrentDetail()">
+            ${selectedSum > 0 ? `${esc(t("pickAndLog"))} (${formatRp(selectedSum)})` : esc(t("pickAndLog"))}
+          </button>
+        </div>
+      `;
+    }
+
+    function toggleDetailMenu(menuId) {
+      const i = state.selectedMenuIds.indexOf(menuId);
+      if (i >= 0) state.selectedMenuIds.splice(i, 1);
+      else state.selectedMenuIds.push(menuId);
+      render();
+    }
+
+    function openReviewModal(eateryId, idx, ev) {
+      if (ev) ev.stopPropagation();
+      const e = getEatery(eateryId);
+      const safeIdx = (idx >= 0 && idx < e.reviews.length) ? idx : 0;
+      const rv = e.reviews[safeIdx];
+      state.modal = {
+        type: "reviewPreview",
+        eateryId: e.id,
+        eateryName: e.name,
+        eateryImg: e.img,
+        eateryCat: e.category,
+        reviewIdx: safeIdx,
+        reviews: e.reviews,
+        review: rv
+      };
+      render();
+    }
+
+    function pickPlaceOnly(eateryId) {
+      recordDecision("solo", eateryId, state.lang === "id" ? "Pilihan Solo" : "Solo Pick", false);
+      showSnackbar(t("snackDecSaved"), t("fabAddExp"), () => {
+        const e = getEatery(eateryId);
+        openExpenseForm({ title: `${e.menus[0].name} — ${e.name}`, amount: e.avgPrice, category: e.category, source: "solo" });
+      });
+    }
+
+    function pickAndLogCurrentDetail() {
+      const e = getEatery(state.selectedEateryId);
+      const chosenMenus = e.menus.filter((m) => state.selectedMenuIds.includes(m.id));
+      const amount = chosenMenus.length > 0 ? chosenMenus.reduce((s, m) => s + m.price, 0) : e.avgPrice;
+      const title = chosenMenus.length > 0
+        ? `${chosenMenus.map((m) => m.name).join(" + ")} — ${e.name}`
+        : `${e.menus[0].name} — ${e.name}`;
+      recordDecision("solo", e.id, state.lang === "id" ? "Pilihan Solo" : "Solo Pick", true);
+      openExpenseForm({ title, amount, category: e.category, source: "solo" });
+    }
+
+    function renderSCR04() {
+      const g = state.groupSetup;
+      const eligible = getGroupEligibleEateries();
+      // Pastikan candidateIds hanya memuat yang valid di eligible (tapi tetap tampilkan pilihan user)
+      const selectedCount = g.candidateIds.filter((id) => eligible.some((e) => e.id === id)).length;
+
+      return `
+        <div class="topbar">
+          <div class="topbar-left">
+            <h1 class="topbar-title">${esc(t("groupTitle"))}</h1>
+          </div>
+          <span class="badge badge-real">${ICONS.group} &lt; 3m</span>
+        </div>
+
+        <div class="screen-scroll">
+          <div class="pad stack">
+            <div class="card-info">${esc(t("groupInfo"))}</div>
+
+            <!-- Riwayat Sesi Grup Terakhir -->
+            ${state.groupSessionsHistory.length > 0 ? `
+              <div>
+                <p class="t-section">${esc(t("groupRecent"))}</p>
+                <div class="stack" style="gap:8px;">
+                  ${state.groupSessionsHistory.slice(0, 2).map((s) => {
+                    const win = getEatery(s.winnerId);
+                    return `
+                      <div class="card card-clickable" style="padding:10px 12px;" onclick="viewPastGroupSession('${s.id}')">
+                        <div class="row-between">
+                          <div class="row" style="gap:10px;min-width:0;">
+                            ${renderFoodImg(win.img, win.name, win.category, "food-thumb-sm")}
+                            <div style="min-width:0;">
+                              <p class="t-sub" style="font-size:13.5px;">${esc(s.sessionName)}</p>
+                              <p class="t-muted">${esc(formatDayTime(s.daysAgo, s.time))} • ${s.membersCount} ${state.lang === "id" ? "orang" : "people"}</p>
+                              <p class="t-body" style="font-size:12px;margin-top:3px;font-weight:700;color:var(--md-primary);">🏆 ${esc(win.name)}</p>
+                            </div>
+                          </div>
+                          ${ICONS.chevron}
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            ` : ""}
+
+            <!-- Form Buat Sesi Group Poll Baru -->
+            <div class="card stack">
+              <p class="t-title">${esc(t("groupNewTitle"))}</p>
+
+              <div class="field">
+                <label class="field-label" for="grpSessionName">${esc(t("groupSessionName"))}</label>
+                <div class="input-wrap">
+                  <input id="grpSessionName" class="input-el" type="text" placeholder="${esc(t("groupSessionPh"))}" value="${esc(g.sessionName)}" oninput="state.groupSetup.sessionName=this.value" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label">${esc(t("groupMembersLabel"))} — ${g.members.length}</label>
+                <div class="row">
+                  <div class="input-wrap" style="flex:1;min-height:42px;">
+                    <input id="grpMemberInput" class="input-el" type="text" placeholder="${esc(t("groupMemberPh"))}" value="${esc(g.memberDraft)}"
+                      oninput="state.groupSetup.memberDraft=this.value"
+                      onkeydown="if(event.key==='Enter'){addGroupMember();}" />
+                  </div>
+                  <button class="btn btn-tonal btn-sm" style="min-height:42px;" onclick="addGroupMember()">${esc(t("groupAddMember"))}</button>
+                </div>
+                <div class="row-wrap" style="margin-top:6px;">
+                  ${g.members.map((m, idx) => `
+                    <button class="chip chip-remove" onclick="removeGroupMember(${idx})">${esc(m)} ✕</button>
+                  `).join("")}
+                </div>
+                <div class="row" style="margin-top:4px;flex-wrap:wrap;">
+                  <span class="t-muted" style="font-size:11px;">${esc(t("groupCountQuick"))}</span>
+                  ${[2, 4, 6].map((cnt) => `
+                    <button class="chip" style="min-height:28px;padding:2px 8px;font-size:11px;" onclick="quickSetGroupMembers(${cnt})">${cnt} ${state.lang === "id" ? "orang" : "ppl"}</button>
+                  `).join("")}
+                </div>
+                ${g.memberError ? `<span class="field-error">${esc(g.memberError)}</span>` : ""}
+              </div>
+
+              <div class="field">
+                <label class="field-label">${esc(t("groupBudget"))}</label>
+                <div class="scroll-row">
+                  ${[15000, 20000, 25000, 35000, 0].map((v) => `
+                    <button class="chip ${g.maxBudget === v ? "active" : ""}" onclick="setGroupBudget(${v})">
+                      ${v === 0 ? esc(t("anyBudget")) : "≤ " + (v / 1000) + "rb"}
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label">${esc(t("groupCategories"))}</label>
+                <div class="row-wrap">
+                  ${["soupy", "fried", "boiled", "grilled"].map((cid) => {
+                    const meta = getCatMeta(cid);
+                    const on = g.categories.includes(cid);
+                    return `<button class="chip ${on ? "active" : ""}" onclick="toggleGroupCategory('${cid}')">${on ? "✓ " : ""}${esc(meta.label)}</button>`;
+                  }).join("")}
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="row-between">
+                  <label class="field-label">${esc(t("groupCandidates"))}</label>
+                  <span class="badge badge-primary">${selectedCount}/5</span>
+                </div>
+                ${eligible.length < 2 ? `
+                  <p class="field-error">${esc(t("groupNeedCand"))}</p>
+                ` : `
+                  <div class="stack" style="gap:6px;max-height:220px;overflow-y:auto;padding-right:2px;">
+                    ${eligible.map((e) => {
+                      const sel = g.candidateIds.includes(e.id);
+                      const cat = getCatMeta(e.category);
+                      return `
+                        <div class="card card-clickable ${sel ? "card-selected" : ""}" style="padding:8px 10px;" onclick="toggleGroupCandidate('${e.id}')">
+                          <div class="row" style="gap:10px;align-items:center;">
+                            ${renderFoodImg(e.img, e.name, e.category, "food-thumb-sm")}
+                            <div style="flex:1;min-width:0;">
+                              <div class="t-sub" style="font-size:12.5px;">${sel ? "✓ " : ""}${esc(e.name)}</div>
+                              <div class="t-muted" style="font-size:11px;${sel ? "color:inherit;opacity:0.85;" : ""}">${esc(cat.label)} • ${esc(e.area)} • ${formatRp(e.minPrice)}–${formatRp(e.maxPrice)}</div>
+                            </div>
+                          </div>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                `}
+              </div>
+
+              <button class="btn btn-primary btn-full" onclick="startGroupPollSession(false)">
+                ${esc(t("groupStartBtn"))} (${g.members.length})
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addGroupMember() {
+      const g = state.groupSetup;
+      const name = (g.memberDraft || "").trim();
+      if (!name) return;
+      if (g.members.length >= 12) {
+        g.memberError = state.lang === "id" ? "Maksimal 12 anggota." : "Maximum 12 members.";
+        render();
+        return;
+      }
+      if (g.members.some((m) => m.toLowerCase() === name.toLowerCase())) {
+        g.memberError = t("errDupMember");
+        render();
+        return;
+      }
+      g.members.push(name);
+      g.memberDraft = "";
+      g.memberError = "";
+      render();
+    }
+
+    function removeGroupMember(idx) {
+      state.groupSetup.members.splice(idx, 1);
+      state.groupSetup.memberError = "";
+      render();
+    }
+
+    function quickSetGroupMembers(cnt) {
+      const presets = ["Andi", "Bela", "Candra", "Dina", "Eko", "Fira"];
+      state.groupSetup.members = presets.slice(0, cnt);
+      state.groupSetup.memberError = "";
+      render();
+    }
+
+    function setGroupBudget(v) {
+      state.groupSetup.maxBudget = v;
+      syncGroupCandidates();
+      render();
+    }
+
+    function toggleGroupCategory(cid) {
+      const cats = state.groupSetup.categories;
+      const idx = cats.indexOf(cid);
+      if (idx >= 0 && cats.length > 1) cats.splice(idx, 1);
+      else if (idx < 0) cats.push(cid);
+      syncGroupCandidates();
+      render();
+    }
+
+    function syncGroupCandidates() {
+      const eligible = getGroupEligibleEateries();
+      state.groupSetup.candidateIds = state.groupSetup.candidateIds.filter((id) => eligible.some((e) => e.id === id));
+      if (state.groupSetup.candidateIds.length < 3) {
+        for (const e of eligible) {
+          if (!state.groupSetup.candidateIds.includes(e.id) && state.groupSetup.candidateIds.length < 4) {
+            state.groupSetup.candidateIds.push(e.id);
+          }
+        }
+      }
+    }
+
+    function toggleGroupCandidate(id) {
+      const arr = state.groupSetup.candidateIds;
+      const idx = arr.indexOf(id);
+      if (idx >= 0) {
+        arr.splice(idx, 1);
+      } else {
+        if (arr.length >= 5) {
+          showSnackbar(state.lang === "id" ? "Maksimal 5 kandidat agar voting tetap < 3 menit." : "Max 5 candidates to keep polling < 3 min.");
+          return;
+        }
+        arr.push(id);
+      }
+      state.groupSetup.memberError = "";
+      render();
+    }
+
+    function viewPastGroupSession(sessionId) {
+      const s = state.groupSessionsHistory.find((x) => x.id === sessionId);
+      if (!s) return;
+      state.pollResult = {
+        sessionName: s.sessionName,
+        membersCount: s.membersCount,
+        candidateIds: [...s.candidateIds],
+        counts: { ...s.counts },
+        tiedIds: [],
+        winnerId: s.winnerId,
+        tieResolvedBy: ""
+      };
+      navigate("SCR-06");
+    }
+
+    function renderSCR05() {
+      const p = state.activePoll;
+      if (!p) return "";
+      const voterName = p.members[p.currentIdx];
+      const nextName = p.members[p.currentIdx + 1];
+      const pct = Math.round(((p.currentIdx + (p.phase === "vote" ? 0.5 : 0)) / p.members.length) * 100);
+
+      if (p.phase === "handoff") {
+        return `
+          <div class="topbar">
+            <button class="icon-btn" onclick="askCancelPoll()" aria-label="Cancel">${ICONS.close}</button>
+            <div style="flex:1;">
+              <div class="t-sub" style="font-size:13px;">${esc(p.sessionName)} • ${p.currentIdx + 1} ${esc(t("groupTurnOf"))} ${p.members.length}</div>
+              <div class="progress-track" style="height:6px;margin-top:4px;">
+                <div class="progress-fill" style="width:${pct}%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen-scroll">
+            <div class="handoff-box">
+              <div class="handoff-avatar">${esc(voterName.charAt(0).toUpperCase())}</div>
+              <p class="t-muted" style="font-size:14px;">${esc(t("groupHandoffTop"))}</p>
+              <h2 class="t-h1" style="font-size:32px;color:var(--md-primary);">${esc(voterName)}</h2>
+              <p class="t-muted" style="max-width:280px;">${esc(t("groupHandoffDesc"))}</p>
+              <button class="btn btn-primary btn-full" style="margin-top:14px;" onclick="state.activePoll.phase='vote'; render();">
+                ${esc(t("groupReadyBtn"))} — ${esc(voterName)}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Phase: vote
+      const candidates = p.candidateIds.map(getEatery);
+      return `
+        <div class="topbar">
+          <button class="icon-btn" onclick="askCancelPoll()" aria-label="Cancel">${ICONS.close}</button>
+          <div style="flex:1;">
+            <div class="t-sub" style="font-size:13px;">${esc(voterName)} (${p.currentIdx + 1}/${p.members.length})</div>
+            <div class="progress-track" style="height:6px;margin-top:4px;">
+              <div class="progress-fill" style="width:${pct}%;"></div>
+            </div>
+          </div>
+          <span class="badge badge-primary">${p.tempPicks.length}/2</span>
+        </div>
+
+        <div class="screen-scroll">
+          <div class="pad stack">
+            <p class="t-sub">${esc(t("groupVotePrompt"))}</p>
+            ${p.voteError ? `<span class="field-error">${esc(p.voteError)}</span>` : ""}
+
+            ${candidates.map((e) => {
+              const sel = p.tempPicks.includes(e.id);
+              const cat = getCatMeta(e.category);
+              return `
+                <div class="card card-clickable ${sel ? "card-selected" : ""}" onclick="togglePollPick('${e.id}')">
+                  <div class="row" style="align-items:flex-start;gap:10px;">
+                    ${renderFoodImg(e.img, e.name, e.category, "food-thumb-md")}
+                    <div style="flex:1;min-width:0;">
+                      <div class="row-between">
+                        <p class="t-title" style="font-size:14px;">${esc(e.name)}</p>
+                        <span style="font-weight:800;font-size:15px;">${sel ? "✓" : "○"}</span>
+                      </div>
+                      <p class="t-muted" style="margin-top:3px;${sel ? "color:inherit;opacity:0.85;" : ""}">
+                        ${esc(cat.label)} • ${esc(e.area)} • ${formatRp(e.minPrice)}–${formatRp(e.maxPrice)}
+                      </p>
+                      <p class="t-body" style="font-size:12px;margin-top:4px;${sel ? "color:inherit;" : ""}">
+                        ${esc(e.menus[0].name)} (${formatRp(e.menus[0].price)})
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+
+            <button class="btn btn-outline btn-full" onclick="pickRandomForVoter()">
+              ${ICONS.dice} ${esc(t("groupSurprise"))}
+            </button>
+          </div>
+        </div>
+
+        <div class="sticky-footer">
+          <button class="btn btn-primary btn-full" onclick="submitCurrentMemberVote()">
+            ${nextName ? `${esc(t("groupSubmitNext"))} ${esc(nextName)}` : esc(t("groupSubmitFinish"))}
+          </button>
+        </div>
+      `;
+    }
+
+    function togglePollPick(eateryId) {
+      const p = state.activePoll;
+      if (!p) return;
+      const idx = p.tempPicks.indexOf(eateryId);
+      if (idx >= 0) {
+        p.tempPicks.splice(idx, 1);
+      } else {
+        if (p.tempPicks.length >= 2) {
+          p.voteError = t("errMaxPick");
+          render();
+          return;
+        }
+        p.tempPicks.push(eateryId);
+      }
+      p.voteError = "";
+      render();
+    }
+
+    function pickRandomForVoter() {
+      const p = state.activePoll;
+      if (!p) return;
+      const randId = p.candidateIds[Math.floor(Math.random() * p.candidateIds.length)];
+      p.tempPicks = [randId];
+      p.voteError = "";
+      render();
+    }
+
+    function askCancelPoll() {
+      state.modal = {
+        type: "confirmDialog",
+        title: t("groupCancelTitle"),
+        desc: t("groupCancelDesc"),
+        confirmLabel: t("groupYesCancel"),
+        cancelLabel: t("groupKeepVoting"),
+        danger: true,
+        onConfirm: () => {
+          state.activePoll = null;
+          state.modal = null;
+          navigate("SCR-04");
+        }
+      };
+      render();
+    }
+
+    function renderSCR06() {
+      const r = state.pollResult;
+      const isTied = !r.winnerId && r.tiedIds && r.tiedIds.length > 1;
+      const winner = r.winnerId ? getEatery(r.winnerId) : null;
+      const sortedIds = [...r.candidateIds].sort((a, b) => (r.counts[b] || 0) - (r.counts[a] || 0));
+      const maxVotes = Math.max(1, ...sortedIds.map((id) => r.counts[id] || 0));
+
+      return `
+        <div class="topbar">
+          <h1 class="topbar-title">${esc(t("winnerTitle"))}</h1>
+          <button class="btn btn-text" onclick="navigate('SCR-04')">${esc(t("done"))}</button>
+        </div>
+
+        <div class="screen-scroll">
+          <div class="pad stack">
+            <p class="t-muted">${esc(r.sessionName)} • ${r.membersCount} ${state.lang === "id" ? "Anggota" : "Members"}</p>
+
+            ${isTied ? `
+              <div class="card" style="background:var(--sem-warn-bg);color:var(--sem-warn-fg);border-color:var(--md-tertiary);">
+                <div style="font-weight:800;font-size:15px;">⚖️ ${esc(t("tieBanner"))}</div>
+                <p style="font-size:12.5px;margin:6px 0 12px;line-height:1.4;">${esc(t("tieDesc"))}</p>
+                <div class="stack" style="gap:6px;margin-bottom:12px;">
+                  ${r.tiedIds.map((id) => {
+                    const e = getEatery(id);
+                    return `
+                      <button class="card card-clickable" style="text-align:left;padding:8px 10px;" onclick="pickTieManual('${id}')">
+                        <div class="row-between">
+                          <div class="row" style="gap:8px;min-width:0;">
+                            ${renderFoodImg(e.img, e.name, e.category, "food-thumb-xs")}
+                            <span class="t-sub" style="font-size:13px;">${esc(e.name)}</span>
+                          </div>
+                          <span class="badge badge-warn">${r.counts[id]} ${state.lang === "id" ? "suara" : "votes"}</span>
+                        </div>
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+                <button class="btn btn-tertiary btn-full" onclick="spinTieBreaker()">${ICONS.dice} ${esc(t("tieBtn"))}</button>
+              </div>
+            ` : `
+              <div class="card-highlight" style="text-align:center;">
+                <div style="margin-bottom:12px;">
+                  ${renderFoodImg(winner.img, winner.name, winner.category, "food-hero-compact")}
+                </div>
+                <div style="display:flex;justify-content:center;margin-bottom:4px;">${ICONS.trophy}</div>
+                <div style="font-size:11.5px;font-weight:800;letter-spacing:0.06em;">${esc(t("winnerBanner"))}</div>
+                <h2 class="t-h2" style="margin:6px 0 4px;">${esc(winner.name)}</h2>
+                <p style="font-size:12.5px;margin:0;opacity:0.9;">${esc(getCatMeta(winner.category).label)} • ${esc(winner.area)} • ${formatRp(winner.minPrice)}–${formatRp(winner.maxPrice)}</p>
+                <div class="row-wrap" style="justify-content:center;margin-top:10px;align-items:center;">
+                  <span class="badge badge-real">${esc(t("badgeReal"))}</span>
+                  <span class="badge" style="background:rgba(255,255,255,0.55);color:inherit;">
+                    ${r.counts[winner.id] || 0}/${r.membersCount} ${esc(t("winnerVotes"))}
+                  </span>
+                  <button class="tiktok-chip" onclick="openReviewModal('${winner.id}', 0, event)">
+                    ${ICONS.tiktok} ${esc(t("tiktokBtn"))} (${winner.reviews.length})
+                  </button>
+                </div>
+                ${r.tieResolvedBy ? `<p style="font-size:11.5px;font-weight:700;margin:8px 0 0;">🎲 ${esc(r.tieResolvedBy)}</p>` : ""}
+                <p style="font-size:11px;margin:8px 0 0;opacity:0.85;">✓ ${esc(t("winnerSaved"))}</p>
+              </div>
+            `}
+
+            <!-- Grafik Batang Perolehan Suara -->
+            <div class="card stack">
+              <p class="t-sub">${esc(t("voteBreakdown"))}</p>
+              ${sortedIds.map((id, i) => {
+                const e = getEatery(id);
+                const c = r.counts[id] || 0;
+                const w = Math.round((c / maxVotes) * 100);
+                return `
+                  <div class="bar-row">
+                    <div class="row-between" style="font-size:12.5px;">
+                      <span style="font-weight:${id === r.winnerId ? "800" : "500"};">${i + 1}. ${esc(e.name)}</span>
+                      <span style="font-weight:700;">${c}</span>
+                    </div>
+                    <div class="progress-track" style="height:8px;">
+                      <div class="progress-fill ${id === r.winnerId ? "" : "progress-safe"}" style="width:${w}%;opacity:${id === r.winnerId ? "1" : "0.55"};"></div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+
+            ${winner ? `
+              <button class="btn btn-primary btn-full" onclick="logExpenseFromWinner('${winner.id}')">
+                ${ICONS.wallet} ${esc(t("logMyExpense"))}
+              </button>
+              <div class="row">
+                <button class="btn btn-outline" style="flex:1;" onclick="openDetail('${winner.id}')">${esc(t("viewDetail"))}</button>
+                <button class="btn btn-tonal" style="flex:1;" onclick="navigate('SCR-04')">${esc(t("newPoll"))}</button>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function pickTieManual(eateryId) {
+      const r = state.pollResult;
+      r.winnerId = eateryId;
+      r.tiedIds = [];
+      r.tieResolvedBy = state.lang === "id" ? "Dipilih Manual oleh Host" : "Manually Selected by Host";
+      finalizeGroupWinner(eateryId, r.counts, r.sessionName, r.membersCount, r.candidateIds);
+      showSnackbar(t("snackTieDone"));
+    }
+
+    function logExpenseFromWinner(eateryId) {
+      const e = getEatery(eateryId);
+      openExpenseForm({
+        title: `${e.menus[0].name} — ${e.name}`,
+        amount: e.avgPrice,
+        category: e.category,
+        source: "group"
+      });
+    }
+
+    function renderSCR07() {
+      const period = state.expensePeriod;
+      const items = getExpensesByPeriod(period);
+      const total = items.reduce((s, ex) => s + ex.amount, 0);
+      const limit = period === "daily"
+        ? state.profile.dailyBudget
+        : period === "weekly"
+          ? state.profile.dailyBudget * 7
+          : state.profile.monthlyBudget;
+      const pct = limit > 0 ? Math.min(100, Math.round((total / limit) * 100)) : 0;
+      const ratio = limit > 0 ? total / limit : 0;
+      const statusCls = ratio >= 1 ? "over" : ratio >= 0.75 ? "warn" : "safe";
+      const totalLabel = period === "daily" ? t("totalDaily") : period === "weekly" ? t("totalWeekly") : t("totalMonthly");
+
+      // Breakdown per kategori
+      const catSums = {};
+      items.forEach((ex) => { catSums[ex.category] = (catSums[ex.category] || 0) + ex.amount; });
+      const catEntries = Object.entries(catSums).sort((a, b) => b[1] - a[1]);
+
+      return `
+        <div class="topbar">
+          <h1 class="topbar-title">${esc(t("expTitle"))}</h1>
+          <button class="btn btn-text" onclick="openBudgetEditModal()">${esc(t("expEditBudget"))}</button>
+        </div>
+
+        <div class="screen-scroll" style="padding-bottom:84px;">
+          <div class="pad stack">
+            <!-- Segmented Period -->
+            <div class="segmented">
+              <button class="seg-btn ${period === "daily" ? "active" : ""}" onclick="state.expensePeriod='daily'; render();">${esc(t("daily"))}</button>
+              <button class="seg-btn ${period === "weekly" ? "active" : ""}" onclick="state.expensePeriod='weekly'; render();">${esc(t("weekly"))}</button>
+              <button class="seg-btn ${period === "monthly" ? "active" : ""}" onclick="state.expensePeriod='monthly'; render();">${esc(t("monthly"))}</button>
+            </div>
+
+            <!-- Kartu Ringkasan Anggaran -->
+            <div class="card stack" style="gap:10px;padding:16px;">
+              <div class="row-between">
+                <span class="t-muted" style="font-weight:700;">${esc(totalLabel)}</span>
+                <span class="badge badge-${statusCls}">${Math.round(ratio * 100)}%</span>
+              </div>
+              <div class="t-h1" style="font-size:28px;">${formatRp(total)}</div>
+              <div class="progress-track">
+                <div class="progress-fill progress-${statusCls}" style="width:${pct}%;"></div>
+              </div>
+              <div class="row-between t-muted" style="font-weight:600;">
+                <span>${esc(t("limitLabel"))}: ${formatRp(limit)}</span>
+                <span>${total <= limit ? `${esc(t("leftLabel"))}: ${formatRp(limit - total)}` : `-${formatRp(total - limit)}`}</span>
+              </div>
+              <div class="badge badge-${statusCls}" style="padding:7px 10px;border-radius:10px;font-size:12px;white-space:normal;">
+                ${statusCls === "safe"
+                  ? `✓ ${esc(t("statusSafe"))}`
+                  : statusCls === "warn"
+                    ? `⚠ ${esc(t("statusWarn"))}`
+                    : `✕ ${esc(t("statusOver"))} ${formatRp(total - limit)}`}
+              </div>
+            </div>
+
+            <!-- Ringkasan per Kategori -->
+            ${catEntries.length > 0 ? `
+              <div class="card stack" style="gap:8px;">
+                <p class="t-sub">${esc(t("catBreakdown"))}</p>
+                ${catEntries.map(([catKey, sum]) => {
+                  const meta = getCatMeta(catKey);
+                  const w = total > 0 ? Math.round((sum / total) * 100) : 0;
+                  return `
+                    <div class="bar-row">
+                      <div class="row-between" style="font-size:12px;">
+                        <span class="badge ${meta.cls}">${esc(meta.label)}</span>
+                        <span style="font-weight:700;">${formatRp(sum)} (${w}%)</span>
+                      </div>
+                      <div class="progress-track" style="height:6px;">
+                        <div class="progress-fill" style="width:${w}%;"></div>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            ` : ""}
+
+            <!-- Daftar Pengeluaran -->
+            <div class="row-between">
+              <span class="t-sub">${esc(t("expListTitle"))} (${items.length} ${esc(t("entriesUnit"))})</span>
+            </div>
+
+            ${items.length === 0 ? `
+              <div class="empty-box">
+                <div class="empty-icon">${ICONS.wallet}</div>
+                <p class="t-title">${esc(t("emptyExpTitle"))}</p>
+                <p class="t-muted">${esc(t("emptyExpDesc"))}</p>
+                <button class="btn btn-primary btn-sm" onclick="openExpenseForm()">+ ${esc(t("fabAddExp"))}</button>
+              </div>
+            ` : items.map((ex) => {
+              const meta = getCatMeta(ex.category);
+              const srcLabel = ex.source === "solo" ? t("sourceSolo") : ex.source === "group" ? t("sourceGroup") : t("sourceManual");
+              const dayTxt = ex.daysAgo === 0 ? (state.lang === "id" ? "Hari ini" : "Today")
+                : ex.daysAgo === 1 ? (state.lang === "id" ? "Kemarin" : "Yesterday")
+                : (state.lang === "id" ? `${ex.daysAgo} hari lalu` : `${ex.daysAgo}d ago`);
+              return `
+                <div class="card card-clickable" onclick="openEditExpenseById('${ex.id}')">
+                  <div class="row" style="align-items:flex-start;">
+                    <div class="cat-thumb ${meta.cls}" style="width:42px;height:42px;">${meta.icon}</div>
+                    <div style="flex:1;min-width:0;">
+                      <div class="row-between" style="align-items:flex-start;">
+                        <p class="t-sub" style="font-size:13.5px;">${esc(ex.title)}</p>
+                        <span style="font-weight:800;font-size:14px;color:var(--md-primary);white-space:nowrap;">${formatRp(ex.amount)}</span>
+                      </div>
+                      <div class="row-between" style="margin-top:5px;">
+                        <div class="row" style="gap:5px;flex-wrap:wrap;">
+                          <span class="badge badge-neutral" style="font-size:10.5px;">${esc(srcLabel)}</span>
+                          <span class="t-muted" style="font-size:11px;">${esc(dayTxt)} • ${esc(ex.time)}</span>
+                        </div>
+                        <button class="icon-btn" style="width:34px;height:34px;min-width:34px;color:var(--md-error);" onclick="askDeleteExpense('${ex.id}', event)" aria-label="Delete">${ICONS.trash}</button>
+                      </div>
+                      ${ex.note ? `<p class="t-muted" style="font-size:11.5px;margin-top:2px;">"${esc(ex.note)}"</p>` : ""}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <button class="fab" onclick="openExpenseForm()">${ICONS.plus} ${esc(t("fabAddExp"))}</button>
+      `;
+    }
+
+    function openEditExpenseById(expId) {
+      const ex = state.expenses.find((x) => x.id === expId);
+      if (!ex) return;
+      openExpenseForm({
+        editId: ex.id,
+        title: ex.title,
+        amount: ex.amount,
+        category: ex.category,
+        source: ex.source,
+        note: ex.note || ""
+      });
+    }
+
+    function openBudgetEditModal() {
+      state.modal = {
+        type: "editBudget",
+        daily: String(state.profile.dailyBudget),
+        monthly: String(state.profile.monthlyBudget),
+        error: ""
+      };
+      render();
+    }
+
+    function renderSCR08() {
+      const tab = state.favHistTab;
+      const favEateries = state.favorites.map(getEatery);
+
+      return `
+        <div class="topbar">
+          <div class="topbar-left">
+            <button class="icon-btn" onclick="navigate('${state.prevScreen === "SCR-08" ? "SCR-09" : state.prevScreen}')" aria-label="Back">${ICONS.back}</button>
+            <h1 class="topbar-title">${esc(t("favHistTitle"))}</h1>
+          </div>
+        </div>
+
+        <div class="tab-row">
+          <button class="tab-btn ${tab === "favorites" ? "active" : ""}" onclick="state.favHistTab='favorites'; render();">
+            ${esc(t("tabFavorites"))} (${favEateries.length})
+          </button>
+          <button class="tab-btn ${tab === "history" ? "active" : ""}" onclick="state.favHistTab='history'; render();">
+            ${esc(t("tabHistory"))} (${state.decisionHistory.length})
+          </button>
+        </div>
+
+        <div class="screen-scroll">
+          <div class="pad stack">
+            ${tab === "favorites" ? (
+              favEateries.length === 0 ? `
+                <div class="empty-box">
+                  <div class="empty-icon">${ICONS.heart}</div>
+                  <p class="t-title">${esc(t("emptyFavTitle"))}</p>
+                  <p class="t-muted">${esc(t("emptyFavDesc"))}</p>
+                  <button class="btn btn-primary btn-sm" onclick="navigate('SCR-02')">${esc(t("exploreBtn"))}</button>
+                </div>
+              ` : favEateries.map((e) => renderEateryCard(e)).join("")
+            ) : (
+              state.decisionHistory.length === 0 ? `
+                <div class="empty-box">
+                  <div class="empty-icon">${ICONS.history}</div>
+                  <p class="t-title">${esc(t("emptyHistTitle"))}</p>
+                  <p class="t-muted">${esc(t("emptyHistDesc"))}</p>
+                  <button class="btn btn-primary btn-sm" onclick="navigate('SCR-02')">${esc(t("exploreBtn"))}</button>
+                </div>
+              ` : `
+                <div class="row-between">
+                  <span class="t-muted">${state.decisionHistory.length} ${esc(t("entriesUnit"))}</span>
+                  <button class="btn btn-text" style="color:var(--md-error);font-size:12.5px;" onclick="askClearHistory()">${esc(t("clearAll"))}</button>
+                </div>
+                ${state.decisionHistory.map((h) => {
+                  const e = getEatery(h.eateryId);
+                  return `
+                    <div class="card card-clickable" onclick="openDetail('${e.id}')">
+                      <div class="row" style="align-items:flex-start;gap:10px;">
+                        ${renderFoodImg(e.img, e.name, e.category, "food-thumb-sm")}
+                        <div style="flex:1;min-width:0;">
+                          <div class="row-between" style="align-items:flex-start;">
+                            <div style="min-width:0;">
+                              <div class="row" style="gap:6px;flex-wrap:wrap;">
+                                <span class="badge ${h.mode === "group" ? "badge-primary" : "badge-real"}">${h.mode === "group" ? esc(t("sourceGroup")) : esc(t("sourceSolo"))}</span>
+                                <span class="t-muted" style="font-size:11px;">${esc(formatDayTime(h.daysAgo, h.time))}</span>
+                              </div>
+                              <p class="t-sub" style="margin-top:4px;font-size:13.5px;">${esc(e.name)}</p>
+                              <p class="t-muted" style="font-size:11.5px;">${esc(h.label)} • ${esc(e.area)}</p>
+                            </div>
+                            <button class="icon-btn" style="width:34px;height:34px;min-width:34px;color:var(--md-error);" onclick="deleteHistoryItem('${h.id}', event)" aria-label="Delete">${ICONS.trash}</button>
+                          </div>
+                          <div style="margin-top:8px;">
+                            ${h.logged
+                              ? `<span class="badge badge-safe">✓ ${esc(t("loggedBadge"))}</span>`
+                              : `<button class="btn btn-tonal btn-sm" onclick="logExpenseFromHistory('${h.id}', event)">${esc(t("logFromHist"))}</button>`
+                            }
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              `
+            )}
+          </div>
+        </div>
+      `;
+    }
+
+    function logExpenseFromHistory(historyId, ev) {
+      if (ev) ev.stopPropagation();
+      const h = state.decisionHistory.find((x) => x.id === historyId);
+      if (!h) return;
+      const e = getEatery(h.eateryId);
+      openExpenseForm({
+        title: `${e.menus[0].name} — ${e.name}`,
+        amount: e.avgPrice,
+        category: e.category,
+        source: h.mode,
+        historyId: h.id
+      });
+    }
+
+    function deleteHistoryItem(id, ev) {
+      if (ev) ev.stopPropagation();
+      state.decisionHistory = state.decisionHistory.filter((h) => h.id !== id);
+      showSnackbar(state.lang === "id" ? "Riwayat dihapus." : "History entry deleted.");
+    }
+
+    function askClearHistory() {
+      state.modal = {
+        type: "confirmDialog",
+        title: t("clearHistTitle"),
+        desc: t("clearHistDesc"),
+        confirmLabel: t("clearAll"),
+        danger: true,
+        onConfirm: () => {
+          state.decisionHistory = [];
+          state.modal = null;
+          showSnackbar(state.lang === "id" ? "Semua riwayat keputusan dihapus." : "All decision history cleared.");
+        }
+      };
+      render();
+    }
+
+    function renderSCR09() {
+      const p = state.profile;
+      const d = state.profileDraft;
+      return `
+        <div class="topbar">
+          <h1 class="topbar-title">${esc(t("profTitle"))}</h1>
+        </div>
+
+        <div class="screen-scroll">
+          <div class="pad stack">
+            <!-- Kartu Identitas Lokal -->
+            <div class="card">
+              <div class="row" style="gap:12px;">
+                <div class="profile-avatar">${esc((p.name || "M").charAt(0).toUpperCase())}</div>
+                <div style="flex:1;min-width:0;">
+                  <p class="t-title" style="font-size:16.5px;">${esc(p.name)}</p>
+                  <p class="t-muted">${ICONS.pin} ${esc(p.area)}</p>
+                  <p class="t-muted" style="margin-top:2px;">${formatRp(p.dailyBudget)}/${state.lang === "id" ? "hari" : "day"} • ${formatRp(p.monthlyBudget)}/${state.lang === "id" ? "bln" : "mo"}</p>
+                </div>
+              </div>
+              <div style="margin-top:10px;">
+                <span class="badge badge-real">${esc(t("profBadge"))}</span>
+              </div>
+            </div>
+
+            <!-- Pintasan Favorit & Riwayat (SCR-08) -->
+            <div class="card card-clickable" onclick="navigate('SCR-08')">
+              <div class="row-between">
+                <div class="row" style="gap:10px;">
+                  <div class="cat-thumb badge-primary" style="width:42px;height:42px;">${ICONS.heartFill}</div>
+                  <div>
+                    <p class="t-sub">${esc(t("profShortcutTitle"))}</p>
+                    <p class="t-muted">${state.favorites.length} ${esc(t("tabFavorites"))} • ${state.decisionHistory.length} ${esc(t("tabHistory"))}</p>
+                  </div>
+                </div>
+                ${ICONS.chevron}
+              </div>
+            </div>
+
+            <!-- Pengalih Bahasa Real-time -->
+            <div class="card stack" style="gap:8px;">
+              <p class="t-sub">${esc(t("profLangTitle"))}</p>
+              <div class="segmented">
+                <button class="seg-btn ${state.lang === "id" ? "active" : ""}" onclick="setLanguage('id')">Bahasa Indonesia</button>
+                <button class="seg-btn ${state.lang === "en" ? "active" : ""}" onclick="setLanguage('en')">English</button>
+              </div>
+            </div>
+
+            <!-- Pengalih Tema Real-time -->
+            <div class="card stack" style="gap:8px;">
+              <p class="t-sub">${esc(t("profThemeTitle"))}</p>
+              <div class="segmented">
+                <button class="seg-btn ${state.theme === "light" ? "active" : ""}" onclick="setTheme('light')">${ICONS.sun} ${esc(t("light"))}</button>
+                <button class="seg-btn ${state.theme === "dark" ? "active" : ""}" onclick="setTheme('dark')">${ICONS.moon} ${esc(t("dark"))}</button>
+              </div>
+            </div>
+
+            <!-- Form Edit Profil & Bujet Lokal -->
+            <div class="card stack">
+              <p class="t-sub">${esc(t("profFormTitle"))}</p>
+
+              <div class="field">
+                <label class="field-label" for="profName">${esc(t("onbName"))}</label>
+                <div class="input-wrap">
+                  <input id="profName" class="input-el" type="text" value="${esc(d.name)}" oninput="state.profileDraft.name=this.value" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="profDaily">${esc(t("onbBudget"))}</label>
+                <div class="input-wrap">
+                  <span class="input-prefix">Rp</span>
+                  <input id="profDaily" class="input-el" type="number" value="${esc(d.dailyBudget)}" oninput="state.profileDraft.dailyBudget=this.value" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="profMonthly">${esc(t("profMonthly"))}</label>
+                <div class="input-wrap">
+                  <span class="input-prefix">Rp</span>
+                  <input id="profMonthly" class="input-el" type="number" value="${esc(d.monthlyBudget)}" oninput="state.profileDraft.monthlyBudget=this.value" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label">${esc(t("onbArea"))}</label>
+                <div class="row-wrap">
+                  ${AREAS.map((a) => `
+                    <button class="chip ${d.area === a ? "active" : ""}" onclick="state.profileDraft.area='${a}'; render();">${esc(a)}</button>
+                  `).join("")}
+                </div>
+              </div>
+
+              ${state.profileError ? `<span class="field-error">${esc(state.profileError)}</span>` : ""}
+
+              <button class="btn btn-primary btn-full" onclick="saveProfileForm()">${esc(t("saveProfile"))}</button>
+            </div>
+
+            <button class="btn btn-text" onclick="navigate('SCR-01')" style="font-size:12.5px;">
+              ↺ ${state.lang === "id" ? "Buka Ulang Layar Onboarding (SCR-01)" : "Re-open Onboarding Screen (SCR-01)"}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveProfileForm() {
+      const nameVal = String(state.profileDraft.name || "").trim();
+      const dailyVal = parseInt(String(state.profileDraft.dailyBudget || "").trim(), 10) || 0;
+      const monthlyVal = parseInt(String(state.profileDraft.monthlyBudget || "").trim(), 10) || 0;
+
+      if (!nameVal) {
+        state.profileError = t("errNameReq");
+        render();
+        return;
+      }
+      if (dailyVal < 5000 || monthlyVal < 5000) {
+        state.profileError = t("errBudgetMin");
+        render();
+        return;
+      }
+      state.profile.name = nameVal;
+      state.profile.area = state.profileDraft.area;
+      state.profile.dailyBudget = dailyVal;
+      state.profile.monthlyBudget = monthlyVal;
+      syncProfileDraft();
+      state.profileError = "";
+      showSnackbar(t("snackProfSaved"));
+    }
+
+    /* =====================================================================
+       9. BOTTOM NAV, MODALS & DIALOGS
+       ===================================================================== */
+    function renderBottomNav() {
+      const mainScreens = ["SCR-02", "SCR-04", "SCR-07", "SCR-09"];
+      if (!mainScreens.includes(state.screen)) return "";
+      const tabs = [
+        { id: "SCR-02", icon: ICONS.solo, label: t("navSolo") },
+        { id: "SCR-04", icon: ICONS.group, label: t("navGroup") },
+        { id: "SCR-07", icon: ICONS.wallet, label: t("navExpense") },
+        { id: "SCR-09", icon: ICONS.profile, label: t("navProfile") }
+      ];
+      return `
+        <nav class="bottom-nav">
+          ${tabs.map((tb) => `
+            <button class="nav-item ${state.screen === tb.id ? "active" : ""}" onclick="navigate('${tb.id}')">
+              <div class="nav-pill">${tb.icon}</div>
+              <span class="nav-label">${esc(tb.label)}</span>
+            </button>
+          `).join("")}
+        </nav>
+      `;
+    }
+
+    function renderModal() {
+      const m = state.modal;
+      if (!m) return "";
+
+      if (m.type === "quickPick") {
+        const e = getEatery(m.eateryId);
+        const cat = getCatMeta(e.category);
+        return `
+          <div class="overlay" onclick="if(event.target===this){state.modal=null;render();}">
+            <div class="bottom-sheet stack">
+              <div class="sheet-handle"></div>
+              <div class="row-between">
+                <p class="t-title">${esc(t("quickPickSheet"))}</p>
+                <span class="badge badge-dummy">${esc(t("badgeDummy"))}</span>
+              </div>
+              <div class="card" style="background:var(--md-primary-container);color:var(--md-on-primary-container);border-color:var(--md-primary);padding:12px;">
+                <div style="margin-bottom:10px;">
+                  ${renderFoodImg(e.img, e.name, e.category, "food-hero-compact")}
+                </div>
+                <p class="t-title">${esc(e.name)}</p>
+                <p style="font-size:12px;margin:2px 0 0;opacity:0.9;">${esc(cat.label)} • ${esc(e.area)} (${formatDist(e.distKm)})</p>
+                <p style="font-size:13px;font-weight:700;margin:8px 0 8px;">${esc(e.menus[0].name)} — ${formatRp(e.menus[0].price)}</p>
+                <div class="row-wrap" style="gap:6px;align-items:center;">
+                  <span class="badge badge-real">${esc(t("badgeReal"))}</span>
+                  <button class="tiktok-chip" onclick="openReviewModal('${e.id}', 0, event)">
+                    ${ICONS.tiktok} ${esc(t("tiktokBtn"))} (${e.reviews.length})
+                  </button>
+                </div>
+              </div>
+              <div class="row">
+                <button class="btn btn-outline" style="flex:1;" onclick="triggerQuickPick()">${ICONS.dice} ${esc(t("reroll"))}</button>
+                <button class="btn btn-tonal" style="flex:1;" onclick="openDetail('${e.id}')">${esc(t("viewDetail"))}</button>
+              </div>
+              <button class="btn btn-primary btn-full" onclick="pickAndLogQuickPick('${e.id}')">
+                ${esc(t("pickAndLog"))}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (m.type === "reviewPreview") {
+        const revList = m.reviews || [m.review];
+        return `
+          <div class="overlay center" onclick="if(event.target===this){state.modal=null;render();}">
+            <div class="dialog-card stack" style="gap:10px;">
+              <div class="row-between">
+                <span class="badge badge-tiktok" style="max-width:248px;overflow:hidden;text-overflow:ellipsis;">${ICONS.tiktok} ${esc(m.review.platform)} • ${esc(m.review.handle)}</span>
+                <button class="icon-btn" style="width:32px;height:32px;min-width:32px;" onclick="state.modal=null;render();">${ICONS.close}</button>
+              </div>
+              <div class="row" style="gap:10px;align-items:center;">
+                ${renderFoodImg(m.eateryImg, m.eateryName, m.eateryCat, "food-thumb-md")}
+                <div style="flex:1;min-width:0;">
+                  <p class="t-title" style="font-size:14.5px;">${esc(t("reviewModalTitle"))}</p>
+                  <p class="t-muted" style="font-size:11.5px;margin-top:2px;">${esc(m.eateryName)}</p>
+                </div>
+              </div>
+              ${revList.length > 1 ? `
+                <div class="row-wrap" style="gap:6px;">
+                  ${revList.map((rv, i) => `
+                    <button class="chip ${i === m.reviewIdx ? "active" : ""}" style="min-height:30px;padding:3px 9px;font-size:11px;" onclick="openReviewModal('${m.eateryId}', ${i})">
+                      TikTok ${i + 1}: ${esc(rv.handle)}
+                    </button>
+                  `).join("")}
+                </div>
+              ` : ""}
+              <p class="t-sub" style="font-size:13px;">"${esc(m.review.note)}"</p>
+              <div style="padding:8px 10px;border-radius:10px;background:var(--md-surface-low);font-size:10.5px;word-break:break-all;color:var(--md-on-surface-variant);">
+                ${esc(m.review.url)}
+              </div>
+              <a href="${esc(m.review.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-tiktok btn-full">
+                ${ICONS.tiktok} ${esc(t("openOnTiktok"))}
+              </a>
+              <p class="t-muted" style="font-size:11.5px;line-height:1.45;">${esc(t("reviewModalDesc"))}</p>
+              <div class="dialog-actions" style="margin-top:2px;">
+                <button class="btn btn-text" onclick="state.modal=null;render();">${esc(t("openSimulated"))}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (m.type === "expenseForm") {
+        return `
+          <div class="overlay" onclick="if(event.target===this){state.modal=null;render();}">
+            <div class="bottom-sheet stack">
+              <div class="sheet-handle"></div>
+              <div class="row-between">
+                <p class="t-title">${m.editId ? esc(t("editExpTitle")) : esc(t("addExpTitle"))}</p>
+                <button class="icon-btn" style="width:36px;height:36px;min-width:36px;" onclick="state.modal=null;render();">${ICONS.close}</button>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="expAmount">${esc(t("amountLabel"))}</label>
+                <div class="input-wrap ${m.errors.amount ? "error" : ""}">
+                  <span class="input-prefix">Rp</span>
+                  <input id="expAmount" class="input-el input-lg" type="number" min="1" step="500" placeholder="15000" value="${esc(m.amount)}"
+                    oninput="state.modal.amount=this.value; state.modal.errors.amount='';" />
+                </div>
+                ${m.errors.amount ? `<span class="field-error">${esc(m.errors.amount)}</span>` : ""}
+                <div class="row-wrap" style="margin-top:4px;">
+                  ${[5000, 10000, 15000, 20000].map((v) => `
+                    <button class="chip" onclick="addQuickExpenseAmount(${v})">+${v / 1000}rb</button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="expTitle">${esc(t("foodLabel"))}</label>
+                <div class="input-wrap ${m.errors.title ? "error" : ""}">
+                  <input id="expTitle" class="input-el" type="text" placeholder="${esc(t("foodPh"))}" value="${esc(m.title)}"
+                    oninput="state.modal.title=this.value; state.modal.errors.title='';" />
+                </div>
+                ${m.errors.title ? `<span class="field-error">${esc(m.errors.title)}</span>` : ""}
+              </div>
+
+              <div class="field">
+                <label class="field-label">${esc(t("filterCat"))}</label>
+                <div class="row-wrap">
+                  ${["soupy", "fried", "boiled", "grilled", "other"].map((cid) => `
+                    <button class="chip ${m.category === cid ? "active" : ""}" onclick="state.modal.category='${cid}'; render();">${esc(getCatMeta(cid).label)}</button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="expNote">${esc(t("notesLabel"))}</label>
+                <div class="input-wrap">
+                  <input id="expNote" class="input-el" type="text" placeholder="${esc(t("notesPh"))}" value="${esc(m.note)}"
+                    oninput="state.modal.note=this.value" />
+                </div>
+              </div>
+
+              <div class="row" style="margin-top:4px;">
+                ${m.editId ? `<button class="btn btn-outline" style="color:var(--md-error);border-color:var(--md-error);" onclick="askDeleteExpense('${m.editId}')">${ICONS.trash}</button>` : ""}
+                <button class="btn btn-primary" style="flex:1;" onclick="submitExpenseForm()">${esc(t("save"))}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (m.type === "editBudget") {
+        return `
+          <div class="overlay center" onclick="if(event.target===this){state.modal=null;render();}">
+            <div class="dialog-card stack">
+              <p class="t-title">${esc(t("expEditBudget"))}</p>
+              <div class="field">
+                <label class="field-label">${esc(t("onbBudget"))}</label>
+                <div class="input-wrap">
+                  <span class="input-prefix">Rp</span>
+                  <input class="input-el" type="number" value="${esc(m.daily)}" oninput="state.modal.daily=this.value; state.modal.error='';" />
+                </div>
+              </div>
+              <div class="field">
+                <label class="field-label">${esc(t("profMonthly"))}</label>
+                <div class="input-wrap">
+                  <span class="input-prefix">Rp</span>
+                  <input class="input-el" type="number" value="${esc(m.monthly)}" oninput="state.modal.monthly=this.value; state.modal.error='';" />
+                </div>
+              </div>
+              ${m.error ? `<span class="field-error">${esc(m.error)}</span>` : ""}
+              <div class="dialog-actions">
+                <button class="btn btn-text" onclick="state.modal=null;render();">${esc(t("cancel"))}</button>
+                <button class="btn btn-primary btn-sm" onclick="saveQuickBudgetModal()">${esc(t("save"))}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (m.type === "confirmDialog") {
+        return `
+          <div class="overlay center" onclick="if(event.target===this){state.modal=null;render();}">
+            <div class="dialog-card">
+              <p class="t-title" style="font-size:16.5px;">${esc(m.title)}</p>
+              <p class="t-muted" style="margin-top:8px;font-size:13px;">${esc(m.desc)}</p>
+              <div class="dialog-actions">
+                <button class="btn btn-text" onclick="state.modal=null;render();">${esc(m.cancelLabel || t("cancel"))}</button>
+                <button class="btn ${m.danger ? "btn-danger" : "btn-primary"} btn-sm" onclick="runModalConfirm()">${esc(m.confirmLabel)}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return "";
+    }
+
+    function pickAndLogQuickPick(eateryId) {
+      const e = getEatery(eateryId);
+      recordDecision("solo", e.id, state.lang === "id" ? "Acak Cepat Solo" : "Solo Quick Pick", true);
+      openExpenseForm({
+        title: `${e.menus[0].name} — ${e.name}`,
+        amount: e.avgPrice,
+        category: e.category,
+        source: "solo"
+      });
+    }
+
+    function addQuickExpenseAmount(delta) {
+      if (!state.modal || state.modal.type !== "expenseForm") return;
+      const cur = parseInt(String(state.modal.amount || "0").replace(/[^\d]/g, ""), 10) || 0;
+      state.modal.amount = String(cur + delta);
+      state.modal.errors.amount = "";
+      render();
+    }
+
+    function saveQuickBudgetModal() {
+      const m = state.modal;
+      const d = parseInt(m.daily, 10) || 0;
+      const mo = parseInt(m.monthly, 10) || 0;
+      if (d < 5000 || mo < 5000) {
+        m.error = t("errBudgetMin");
+        render();
+        return;
+      }
+      state.profile.dailyBudget = d;
+      state.profile.monthlyBudget = mo;
+      state.modal = null;
+      showSnackbar(t("snackProfSaved"));
+    }
+
+    function runModalConfirm() {
+      if (state.modal && typeof state.modal.onConfirm === "function") {
+        state.modal.onConfirm();
+      }
+    }
+
+    function runSnackAction() {
+      if (state.snackbar && typeof state.snackbar.onAction === "function") {
+        state.snackbar.onAction();
+      }
+    }
+
+    function renderSnackbar() {
+      if (!state.snackbar) return "";
+      const hasBottomNav = ["SCR-02", "SCR-04", "SCR-07", "SCR-09"].includes(state.screen);
+      return `
+        <div class="snackbar ${hasBottomNav ? "" : "low"}">
+          <span>${esc(state.snackbar.text)}</span>
+          ${state.snackbar.actionLabel ? `<button class="snack-action" onclick="runSnackAction()">${esc(state.snackbar.actionLabel)}</button>` : ""}
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       10. MAIN RENDER ORCHESTRATOR
+       ===================================================================== */
+    function render() {
+      const prevScroller = document.querySelector(".screen-scroll");
+      const savedScrollTop = (prevScroller && lastRenderedScreen === state.screen) ? prevScroller.scrollTop : 0;
+
+      renderControlPanel();
+      const vp = document.getElementById("appViewport");
+      let screenHtml = "";
+      switch (state.screen) {
+        case "SCR-01": screenHtml = renderSCR01(); break;
+        case "SCR-02": screenHtml = renderSCR02(); break;
+        case "SCR-03": screenHtml = renderSCR03(); break;
+        case "SCR-04": screenHtml = renderSCR04(); break;
+        case "SCR-05": screenHtml = renderSCR05(); break;
+        case "SCR-06": screenHtml = renderSCR06(); break;
+        case "SCR-07": screenHtml = renderSCR07(); break;
+        case "SCR-08": screenHtml = renderSCR08(); break;
+        case "SCR-09": screenHtml = renderSCR09(); break;
+        default: screenHtml = renderSCR02();
+      }
+      vp.innerHTML = screenHtml + renderBottomNav() + renderModal() + renderSnackbar();
+
+      const nextScroller = vp.querySelector(".screen-scroll");
+      if (nextScroller && savedScrollTop > 0) {
+        nextScroller.scrollTop = savedScrollTop;
+      }
+      lastRenderedScreen = state.screen;
+    }
+
+    // Boot awal
+    render();
+  </script>
+</body>
+</html>

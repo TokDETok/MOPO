@@ -1,0 +1,67 @@
+# ============================================================
+# .gitignore — Proyek MOPO (PT Sentat Sentut, Repo Mandiri)
+# ============================================================
+
+# --- Build & Output Sementara Gradle / Android ---
+*.iml
+.gradle/
+**/build/
+**/captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+
+# --- File Paket Android (Build Sementara) ---
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+
+# Pengecualian terkontrol: izinkan APK debug final yang sengaja ditaruh
+# di folder serah terima rilis proyek (pastikan ukuran < 100 MB untuk GitHub).
+!06-keamanan-rilis/apk/*.apk
+
+# --- Android Studio / IntelliJ IDEA ---
+.idea/
+*.ipr
+*.iws
+.navigation/
+.kotlin/
+
+# --- Keamanan & Rahasia (WAJIB DIABAIKAN) ---
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+.env
+.env.*
+secrets.properties
+google-services.json
+
+# --- Log, Cache & Profiler ---
+*.log
+*.hprof
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# --- Backend Lokal MOPO (Cache Python & DB Runtime Lokal) ---
+04-backend-lokal/__pycache__/
+04-backend-lokal/data/*.db
+04-backend-lokal/data/*.db-wal
+04-backend-lokal/data/*.db-shm
+04-backend-lokal/data/accounts/*.json
+!04-backend-lokal/data/.gitkeep
+
+# --- Sistem Operasi (Windows / macOS / Linux) ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+.AppleDouble
+.LSOverride
+._*

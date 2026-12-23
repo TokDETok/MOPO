@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MOPO</string>
+    <string name="nav_solo">Solo</string>
+    <string name="nav_group">Group</string>
+    <string name="nav_expenses">Expenses</string>
+    <string name="nav_profile">Profile</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_done">Done</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_reset_filter">Reset Filters</string>
+    <string name="badge_offline">100% Offline</string>
+    <string name="badge_real_price">Real Local Price</string>
+    <string name="badge_catalog_jogja">Yogyakarta Local Catalog</string>
+    <string name="onboarding_title">Not Sure What to Eat in Jogja?</string>
+    <string name="onboarding_subtitle">Decide where to eat fast &amp; track your meal spending — 100% offline on your phone.</string>
+    <string name="onboarding_cta_start">Start Using MOPO</string>
+    <string name="onboarding_privacy_note">Your data stays locally on your device. Sign in or register an offline account to keep it separate per account.</string>
+    <string name="cat_all">All</string>
+    <string name="cat_soupy">Soupy</string>
+    <string name="cat_fried">Fried</string>
+    <string name="cat_boiled">Boiled</string>
+    <string name="cat_grilled">Grilled</string>
+    <string name="cat_other">Other</string>
+    <string name="btn_quick_pick">Pick For Me! (Quick Random)</string>
+    <string name="detail_title">Eatery Details</string>
+    <string name="detail_menu_section">Food Menu Choice Cards</string>
+    <string name="detail_review_section">Jogja Food TikTok Reviews</string>
+    <string name="group_setup_title">Group Poll (Pass-the-Phone)</string>
+    <string name="expense_title">Food Expenses</string>
+    <string name="fav_history_title">Favorites &amp; Decision History</string>
+    <string name="profile_title">Profile &amp; Settings</string>
+    <string name="footer_app_info">MOPO v1.0 • 100% Local Offline App • Yogyakarta Local Catalog</string>
+</resources>

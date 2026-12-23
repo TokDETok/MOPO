@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Steam wisps -->
+    <path
+        android:fillColor="#FFDBD0"
+        android:pathData="M43,34 C41,31 44,27 42,24 C45,26 46,30 44,34 Z" />
+    <path
+        android:fillColor="#FFDBD0"
+        android:pathData="M54,32 C52,28 55,24 53,20 C57,23 58,28 55,32 Z" />
+    <path
+        android:fillColor="#FFDBD0"
+        android:pathData="M65,34 C63,31 66,27 64,24 C67,26 68,30 66,34 Z" />
+    <!-- Chopsticks -->
+    <path
+        android:fillColor="#FFFBF9"
+        android:pathData="M58,48 L79,30 L81,32 L61,50 Z" />
+    <path
+        android:fillColor="#FFDCBC"
+        android:pathData="M52,48 L75,26 L77,28 L55,50 Z" />
+    <!-- Bowl body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,50 L80,50 C80,66 69,76 54,76 C39,76 28,66 28,50 Z" />
+    <!-- Bowl rim accent -->
+    <path
+        android:fillColor="#2E6B46"
+        android:pathData="M31,52 L77,52 L77,56 L31,56 Z" />
+    <!-- Bowl base -->
+    <path
+        android:fillColor="#FFDBD0"
+        android:pathData="M43,76 L65,76 L62,82 L46,82 Z" />
+</vector>
